@@ -18,7 +18,7 @@ clear; clc; close all;
 % ==========================================================
 
 % 表示するセンサ：'x_lower', 'x_higher', 'y_lower', 'y_higher', 'z'
-selected_sensor = 'x_lower';
+selected_sensor = 'z';
 
 baseSize = 6;
 smallSize = baseSize / 3;
