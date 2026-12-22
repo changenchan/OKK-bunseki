@@ -43,12 +43,12 @@ clc;
 %   sensorCounts = [40];
 %   sensorCounts = [10, 20, 40, 80];
 
-sensorCounts = [40];
+sensorCounts = [20 40];
 
 % Displacement direction
 % Choose one of: 'x', 'y', 'z'
 
-selectedAxis = 'y';
+selectedAxis = 'z';
 
 % Input CSV filename template
 % Current GA output naming convention

@@ -1,4 +1,3 @@
-
 function plot_selected_sensor_placements()
 % plot_selected_sensor_placements.m
 %
@@ -17,7 +16,7 @@ function plot_selected_sensor_placements()
 %
 % Inputs:
 %   ../00_Core_Data/ModelInfo.mat
-%   ../00_Core_Data/sensor_coordinates.csv
+%   ../00_FEM_Export/ttt_mm.csv
 %   Results/weighted_objective/GA_センサ数40.csv
 %
 % GA CSV columns:
@@ -36,10 +35,10 @@ close all;
 % ==========================================================
 
 % Displacement direction
-selected_axis = 'y';  % 'x', 'y', or 'z'
+selected_axis = 'z';  % 'x', 'y', or 'z'
 
 % Number of selected sensors
-sensorCounts = [40];
+sensorCounts = [20 40];
 
 % Rows to display
 rowStart = 1;
@@ -80,7 +79,7 @@ modelFile = fullfile( ...
     coreDataDir, 'ModelInfo.mat');
 
 sensorFile = fullfile( ...
-    coreDataDir, 'sensor_coordinates.csv');
+    projectDir, '00_FEM_Export', 'ttt_mm.csv');
 
 resultDir = fullfile( ...
     scriptDir, 'Results', 'weighted_objective');
@@ -112,7 +111,7 @@ if ~isfile(modelFile)
 end
 
 if ~isfile(sensorFile)
-    error('sensor_coordinates.csv not found: %s', sensorFile);
+    error('ttt_mm.csv not found: %s', sensorFile);
 end
 
 %% =========================================================
@@ -180,7 +179,7 @@ elseif all(ismember({'x','y','z'}, varNames))
 
 else
 
-    error(['sensor_coordinates.csv requires ', ...
+    error(['ttt_mm.csv requires ', ...
            'X,Y,Z or x,y,z columns.']);
 
 end

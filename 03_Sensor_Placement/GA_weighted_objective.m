@@ -34,7 +34,7 @@ clear functions;
 
 % 最適化対象の変位方向
 % 'x', 'y', 'z' のいずれか
-selected_axis = 'z';
+selected_axis = 'x';
 
 selected_axis = lower(char(selected_axis));
 
@@ -471,7 +471,12 @@ function mutant = customMutation( ...
 end
 
 function children = customCrossover( ...
-    parents,options,nvars,fitnessFcn,state,population)
+    parents,options,nvars,problem,scores,population)
+
+    % 整数制約（intcon）付きの ga では、交叉関数の引数は
+    % (parents, options, nvars, problem, scores, population) になる。
+    % 4 番目は目的関数ではなく problem 構造体なので呼び出せない。
+    % 親の評価値は、ga が計算済みの scores から取り出す。
 
     numParents = length(parents);
 
@@ -479,14 +484,8 @@ function children = customCrossover( ...
 
     children = zeros(numChildren,nvars);
 
-    fitnessValues = zeros(1,numParents);
-
-    for i = 1:numParents
-
-        fitnessValues(i) = fitnessFcn( ...
-            population(parents(i),:));
-
-    end
+    fitnessValues = scores(parents);
+    fitnessValues = fitnessValues(:).';
 
     fitnessShift = ...
         fitnessValues-min(fitnessValues)+eps;

@@ -1,668 +1,938 @@
+%% main_analysis.m
+% ================================================================
+% Integrated Sensor Placement Analysis
+%
+% 実測データ（cfg.datasets）× センサ数（cfg.sensorCounts）× 方向（cfg.axes）の
+% すべての組み合わせについて、GA の 21 個の λ の配置を解析する。
+%   - 熱変位の推定（D_pred = Σ s_k ΔT_k）と実測との比較
+%   - 代表 λ（cfg.lambda.detail）の詳しい図
+%
+% 結果の保存先：
+%   Results/<データ名>/sensor<センサ数>/<方向>/...
+%   Results/<データ名>/sensor<センサ数>/Cross_Axis_Comparison/
+%   Results/<データ名>/sensor<センサ数>/Experimental_Data/
+%
+% Required MATLAB files:
+%   analysis_prepare_data.m
+%   analysis_error.m
+%   analysis_contribution.m
+%   analysis_dynamics.m
+%   analysis_spatial.m
+%   analysis_comparison.m
+%   analysis_CR.m
+%   analysis_sensitivity.m
+%   analysis_temperature.m
+%   analysis_plot_results.m
+% ================================================================
 
-function analysis_plot_results(mode,cfg,p)
-% Figures: representative 3 lambdas, overview and comparisons.
+clear;
+clc;
+close all;
 
-if ~cfg.output.saveFigures
-    return;
+scriptDir = fileparts(mfilename('fullpath'));
+projectRoot = fileparts(scriptDir);
+
+%% ================================================================
+% USER SETTINGS
+% 実行前に変更する場合は、この部分だけ編集してください。
+% ================================================================
+
+%% 1. Analysis axes
+
+cfg.axes = {'x','y','z'};
+
+%% 2. Sensor counts
+% 解析するセンサ数（GA の結果 GA_<方向>_センサ数<数>.csv があるもの）
+
+cfg.sensorCounts = [20 40];
+
+%% 3. Lambda settings
+
+% All 21 lambda values
+cfg.lambda.all = 0:0.05:1;
+
+% Representative lambda values for detailed figures
+cfg.lambda.detail = [0, 0.50, 1.00];
+
+cfg.lambda.tolerance = 1e-7;
+
+%% 4. Input files
+% パスは自動で作る。
+
+coreDir = fullfile(projectRoot,'00_Core_Data');
+
+cfg.files.model = fullfile( ...
+    coreDir,'ModelInfo.mat');
+
+cfg.files.rank = fullfile( ...
+    coreDir,'distance_rank_3d_from_ModelInfo.csv');
+
+% センサ座標（SensorID, X, Y, Z [mm]）。ID と座標が 1 対 1 の最新ファイル
+cfg.files.sensorLocation = fullfile( ...
+    projectRoot,'00_FEM_Export','ttt_mm.csv');
+
+% 実測データ（00_Core_Data/Experimental_Data/ に置く）
+%   必要な列：time [s]、X_Lower、Y_Lower、Z（大文字小文字は区別しない）、T1〜T398
+%   1 行目が基準（0）になる
+expDir = fullfile(coreDir,'Experimental_Data');
+
+cfg.datasets = { ...
+    '01_heating_merged_data.csv', ...
+    '04_heating_merged_data.csv', ...
+    'merged_displacement_temperature.csv'};
+
+%% 5. GA result CSV files
+%
+% Directory:
+% 03_Sensor_Placement/Results/weighted_objective/
+%
+% Filename:
+% GA_<方向>_センサ数<センサ数>.csv
+
+gaDir = fullfile( ...
+    projectRoot, ...
+    '03_Sensor_Placement', ...
+    'Results', ...
+    'weighted_objective');
+
+%% 6. Time settings
+
+cfg.time.column = '';
+
+cfg.time.sampleIntervalSec = [];
+
+cfg.time.zeroAtFirst = true;
+
+cfg.time.displayScale = 1e4;
+
+%% 7. Measured displacement columns
+% 温度影響度は ModelInfo.mat（lower）なので、実測も lower の変位計と比べる
+
+cfg.measuredColumn.x = 'X_Lower';
+cfg.measuredColumn.y = 'Y_Lower';
+cfg.measuredColumn.z = 'Z';
+
+%% 8. Time selection
+% 'auto'：データごとに時刻を自動で選ぶ（データによって行数が違うため）
+%
+% 'manual' : use specified rows
+% 'auto'   : automatic selection
+% 'both'   : combine manual and automatic selection
+
+cfg.select.mode = 'auto';
+
+% Original manual rows
+cfg.select.manualRows = [94 182 272 357 450 626];
+
+cfg.select.manualTimesSec = [];
+
+% Automatic selection parameters
+% mode = 'auto' のときに使う。
+
+cfg.select.nAuto = 5;
+
+cfg.select.minGapSamples = 100;
+
+%% 9. Error analysis settings
+
+cfg.error.smoothSamples = 11;
+
+cfg.error.slopeThresholdFrac = 0.05;
+
+cfg.error.minOppositeRunSamples = 5;
+
+cfg.error.rollingRMSamples = 101;
+
+cfg.error.temperatureSlopeThresholdFrac = 0.05;
+
+%% 10. Contribution analysis settings
+
+cfg.contrib.topK = 10;
+
+%% 11. Dynamics analysis settings
+
+cfg.dynamics.maxLagSamples = 200;
+
+cfg.dynamics.minOverlapFraction = 0.70;
+
+cfg.dynamics.peakNeighborhood = 60;
+
+cfg.dynamics.peakProminenceFrac = 0.04;
+
+cfg.dynamics.peakMatchSamples = 200;
+
+cfg.dynamics.windowMode = 'selected';
+
+cfg.dynamics.manualWindowsRows = [];
+
+cfg.dynamics.manualWindowsSec = [];
+
+cfg.dynamics.halfWindowSamples = 100;
+
+cfg.dynamics.maxWindows = 4;
+
+cfg.dynamics.topK = 6;
+
+cfg.dynamics.maxOppositePlots = 2;
+
+%% 12. Spatial analysis settings
+
+cfg.spatial.topK = 6;
+
+cfg.spatial.maxTimePlots = 3;
+
+cfg.spatial.maxBackgroundNodes = 4000;
+
+cfg.spatial.maxNodesPerRegion = 350;
+
+%% 13. Placement comparison
+% Disabled by default.
+
+cfg.compare.enabled = false;
+
+cfg.compare.randomSeed = 20261105;
+
+cfg.compare.conventionalIDs = [ ...
+    306 304 55 101 109 138 54 107 225 384 ...
+    58 344 338 110 257 249 102 193 113 320 ...
+    295 69 124 255 316 267 166 270 156 254 ...
+    205 47 142 94 129 187 208 34 266 44];
+
+%% 14. Analysis switches
+
+cfg.run.sensitivity = true;
+
+cfg.run.temperature = true;
+
+%% 15. Output settings
+
+cfg.output.saveCSV = true;
+
+cfg.output.saveFigures = true;
+
+cfg.output.figureVisible = 'off';
+
+cfg.output.rootDir = fullfile( ...
+    scriptDir,'Results');
+
+cfg.output.saveAllTimeSeries = true;
+
+%% ================================================================
+% END USER SETTINGS
+% 以下は変更不要
+% ================================================================
+
+addpath(scriptDir);
+
+ensure_dir(cfg.output.rootDir);
+
+%% ================================================================
+% Validate user settings
+% ================================================================
+
+assert( ...
+    all(ismember(cfg.axes,{'x','y','z'})), ...
+    'cfg.axes must contain x, y or z.');
+
+assert( ...
+    numel(unique(cfg.axes)) == numel(cfg.axes), ...
+    'Duplicate axes are not allowed.');
+
+assert( ...
+    numel(unique(cfg.lambda.all)) == ...
+    numel(cfg.lambda.all), ...
+    'Repeated lambda values.');
+
+assert( ...
+    all(cfg.lambda.all >= 0 & cfg.lambda.all <= 1), ...
+    'Lambda must be between 0 and 1.');
+
+assert( ...
+    all(arrayfun(@(v) ...
+    any(abs(cfg.lambda.all-v) < cfg.lambda.tolerance), ...
+    cfg.lambda.detail)), ...
+    'Detailed lambda values must exist in lambda.all.');
+
+%% ================================================================
+% Validate input files
+% 全部の組み合わせを先に確認し、足りなければ解析を始める前に止める
+% ================================================================
+
+requiredFiles = { ...
+    cfg.files.model, ...
+    cfg.files.rank, ...
+    cfg.files.sensorLocation};
+
+for i = 1:numel(requiredFiles)
+    if ~isfile(requiredFiles{i})
+        error('Required input file not found:\n%s',requiredFiles{i});
+    end
 end
 
-vis=cfg.output.figureVisible;
-folder=p.figureDir;
-
-if ~exist(folder,'dir')
-    mkdir(folder);
+for d = 1:numel(cfg.datasets)
+    f = fullfile(expDir,cfg.datasets{d});
+    if ~isfile(f)
+        error('Experimental data not found:\n%s',f);
+    end
 end
 
-switch lower(mode)
-
-    %% Representative placement figures
-    case 'detail'
-        d=p.data;
-        e=p.error;
-        c=p.contribution;
-        y=p.dynamics;
-        s=p.spatial;
-
-        tag=sprintf('%s  lambda=%.2f', ...
-            upper(d.axis),p.lambda);
-
-        % 01: Estimation and residual
-        f=newfig(vis,[100 100 1100 670]);
-
-        subplot(2,1,1);
-        plot(d.tPlot,d.D_meas,'k','LineWidth',1.5);
-        hold on;
-        plot(d.tPlot,d.D_pred,'b','LineWidth',1.3);
-
-        if ~isempty(e.selectedRows)
-            scatter( ...
-                d.tPlot(e.selectedRows), ...
-                d.D_pred(e.selectedRows), ...
-                28,'r','filled');
+for n = cfg.sensorCounts
+    for a = 1:numel(cfg.axes)
+        f = fullfile(gaDir,sprintf('GA_%s_センサ数%d.csv',cfg.axes{a},n));
+        if ~isfile(f)
+            error(['GA result CSV not found:\n%s\n' ...
+                   'Check 03_Sensor_Placement/Results/weighted_objective.'],f);
         end
-
-        grid on;
-        xlabel(d.xLabel);
-        ylabel('Displacement [source unit]');
-        title(['Measured vs predicted: ' tag]);
-        legend({'Measured','Predicted','Selected rows'}, ...
-            'Location','best');
-
-        subplot(2,1,2);
-        plot(d.tPlot,e.residual,'r','LineWidth',1.2);
-        hold on;
-        plot(d.tPlot,e.rollingRMSE,'m--','LineWidth',1.2);
-        yline(0,'k:');
-        grid on;
-
-        xlabel(d.xLabel);
-        ylabel('Predicted - measured');
-        title(sprintf('RMSE=%.4f; r=%.4f',e.RMSE,e.r));
-        legend({'Residual','Rolling RMSE','Zero'}, ...
-            'Location','best');
-
-        save_fig(f,folder,'01_estimation.png');
-
-        % 02: Positive/negative contributions
-        f=newfig(vis,[100 100 1100 520]);
-
-        plot(d.tPlot,c.positive,'r','LineWidth',1.1);
-        hold on;
-        plot(d.tPlot,c.negative,'b','LineWidth',1.1);
-        plot(d.tPlot,c.net,'k','LineWidth',1.6);
-
-        grid on;
-        xlabel(d.xLabel);
-        ylabel('Displacement contribution');
-
-        legend({'Positive','Negative','Net'}, ...
-            'Location','best');
-        title(['Sensor contribution cancellation: ' tag]);
-
-        save_fig(f,folder,'02_contribution_sums.png');
-
-        % 03: Selected time contributions
-        if ~isempty(e.selectedRows)
-            [~,ix]=sort( ...
-                mean(abs(d.contributions),1),'descend');
-
-            ix=ix(1:min(cfg.contrib.topK,numel(ix)));
-
-            f=newfig(vis,[100 100 1150 580]);
-
-            bar(d.contributions(e.selectedRows,ix),'grouped');
-
-            legend(cellstr(string(d.sensorIDs(ix))), ...
-                'Location','eastoutside');
-
-            set(gca, ...
-                'XTick',1:numel(e.selectedRows), ...
-                'XTickLabel',cellstr(string(e.selectedRows)));
-
-            grid on;
-            xlabel('Selected sample row');
-            ylabel('Individual contribution');
-            title(['Top sensor contributions: ' tag]);
-
-            save_fig(f,folder,'03_selected_contributions.png');
-
-            % Signed stacked contributions
-            f=newfig(vis,[100 100 1150 580]);
-
-            bar(d.contributions(e.selectedRows,ix),'stacked');
-
-            legend(cellstr(string(d.sensorIDs(ix))), ...
-                'Location','eastoutside');
-
-            set(gca, ...
-                'XTick',1:numel(e.selectedRows), ...
-                'XTickLabel',cellstr(string(e.selectedRows)));
-
-            grid on;
-            xlabel('Selected sample row');
-            ylabel('Signed contributions');
-            title(['Stacked sensor contributions: ' tag]);
-
-            save_fig( ...
-                f,folder,'03b_selected_stacked_contributions.png');
-        end
-
-        % 04: Cross-correlation
-        f=newfig(vis,[100 100 850 440]);
-
-        plot( ...
-            y.lagTable.LagSamples, ...
-            y.lagTable.Correlation, ...
-            'LineWidth',1.5);
-
-        grid on;
-        xlabel('Lag [samples]; positive = prediction delayed');
-        ylabel('Normalized cross-correlation');
-
-        title(sprintf( ...
-            '%s: best lag %g samples, best r %.3f', ...
-            tag,y.bestLagSamples,y.bestCorrelation));
-
-        save_fig(f,folder,'04_lag_correlation.png');
-
-        % 05: TE sensitivity and selected sensor positions
-        f=newfig(vis,[100 100 1050 760]);
-
-        nNode=size(d.XYZ_TE,1);
-        sample=unique(round(linspace( ...
-            1,nNode, ...
-            min(cfg.spatial.maxBackgroundNodes,nNode))));
-
-        scatter3( ...
-            d.XYZ_TE(sample,1), ...
-            d.XYZ_TE(sample,2), ...
-            d.XYZ_TE(sample,3), ...
-            8,d.Sd_rel(sample),'filled');
-
-        hold on;
-
-        coords=d.sensorXYZ(d.sensorIDs,:);
-        absent=~all(isfinite(coords),2);
-
-        % If sensor centroid is unavailable, use region centroid.
-        coords(absent,:)=s.centroids(absent,:);
-        good=all(isfinite(coords),2);
-
-        scatter3( ...
-            coords(good,1), ...
-            coords(good,2), ...
-            coords(good,3), ...
-            55,'k','filled','MarkerEdgeColor','w');
-
-        ix=find(good);
-
-        for k=1:numel(ix)
-            j=ix(k);
-
-            text( ...
-                coords(j,1),coords(j,2),coords(j,3), ...
-                sprintf(' %d',d.sensorIDs(j)), ...
-                'FontSize',7);
-        end
-
-        colorbar;
-        axis equal;
-        grid on;
-        view(3);
-
-        xlabel('X [model unit]');
-        ylabel('Y [model unit]');
-        zlabel('Z [model unit]');
-        title(['Sd + selected sensors: ' tag]);
-
-        save_fig(f,folder,'05_sensor_placement_3d.png');
-
-        % 06: Region sensitivity cancellation
-        [~,ix]=sort( ...
-            s.regionTable.AbsWeight,'descend');
-
-        ix=ix(1:min(cfg.spatial.topK,numel(ix)));
-
-        f=newfig(vis,[100 100 1040 560]);
-
-        subplot(1,2,1);
-
-        barh([ ...
-            s.regionTable.SignedWeight(ix), ...
-            s.regionTable.AbsWeight(ix)]);
-
-        set(gca, ...
-            'YTick',1:numel(ix), ...
-            'YTickLabel',cellstr(string(d.sensorIDs(ix))), ...
-            'YDir','reverse');
-
-        legend({'Signed','Absolute'},'Location','best');
-        xlabel('Region Sd sum');
-        ylabel('Sensor ID');
-        grid on;
-
-        subplot(1,2,2);
-
-        barh(s.regionTable.WithinRegionCancelRatio(ix));
-
-        set(gca, ...
-            'YTick',1:numel(ix), ...
-            'YTickLabel',cellstr(string(d.sensorIDs(ix))), ...
-            'YDir','reverse');
-
-        xlim([0,1.05]);
-        xlabel('|sum(Sd)| / sum(|Sd|)');
-        grid on;
-
-        title(['Region sensitivity cancellation: ' tag]);
-
-        save_fig(f,folder,'06_region_cancellation.png');
-
-        % 07: TE regions of the most influential sensors
-        nTop=min(cfg.spatial.topK,numel(ix));
-
-        if nTop>0
-            f=newfig(vis,[100 100 1160 700]);
-
-            nCols=ceil(sqrt(nTop));
-            nRows=ceil(nTop/nCols);
-
-            for k=1:nTop
-                j=ix(k);
-                rows=find(d.assigned==d.sensorIDs(j));
-
-                if isempty(rows)
-                    continue;
-                end
-
-                nKeep=min( ...
-                    cfg.spatial.maxNodesPerRegion,numel(rows));
-
-                rows=rows(unique(round(linspace( ...
-                    1,numel(rows),nKeep))));
-
-                subplot(nRows,nCols,k);
-
-                scatter3( ...
-                    d.XYZ_TE(rows,1), ...
-                    d.XYZ_TE(rows,2), ...
-                    d.XYZ_TE(rows,3), ...
-                    12,d.Sd_rel(rows),'filled');
-
-                grid on;
-                axis equal;
-                view(3);
-
-                title(sprintf('Sensor %d',d.sensorIDs(j)));
-                xlabel('X');
-                ylabel('Y');
-                zlabel('Z');
-            end
-
-            save_fig(f,folder,'07_top_sensor_regions_3d.png');
-        end
-
-        % 08: Selected time windows
-        if ~isempty(y.windowTable)
-            nW=min(height(y.windowTable),4);
-
-            f=newfig(vis,[100 100 1150 750]);
-
-            for k=1:nW
-                subset=y.windowSensorTable( ...
-                    y.windowSensorTable.WindowID==k,:);
-
-                [~,ord]=sort( ...
-                    subset.TotalContributionVariation,'descend');
-
-                subset=subset( ...
-                    ord(1:min(cfg.dynamics.topK,numel(ord))),:);
-
-                subplot(ceil(nW/2),2,k);
-
-                bar(subset.DeltaContribution);
-
-                set(gca, ...
-                    'XTick',1:height(subset), ...
-                    'XTickLabel',cellstr(string(subset.SensorID)));
-
-                grid on;
-                xlabel('Sensor ID');
-                ylabel('Delta contribution');
-
-                title(sprintf( ...
-                    'Window %d: rows %d-%d', ...
-                    k, ...
-                    y.windowTable.StartRow(k), ...
-                    y.windowTable.EndRow(k)));
-            end
-
-            save_fig(f,folder,'08_dynamics_windows.png');
-        end
-
-        % 09: Spatial snapshots at selected sample rows
-        nSnap=min( ...
-            cfg.spatial.maxTimePlots,numel(e.selectedRows));
-
-        for snap=1:nSnap
-            row=e.selectedRows(snap);
-            f=newfig(vis,[100 100 1030 730]);
-
-            scatter3( ...
-                d.XYZ_TE(sample,1), ...
-                d.XYZ_TE(sample,2), ...
-                d.XYZ_TE(sample,3), ...
-                7,d.Sd_rel(sample),'filled');
-
-            hold on;
-
-            selectedC=d.contributions(row,:).';
-
-            scatter3( ...
-                coords(good,1), ...
-                coords(good,2), ...
-                coords(good,3), ...
-                65,selectedC(good), ...
-                'filled','MarkerEdgeColor','k');
-
-            [~,topOrder]=sort(abs(selectedC),'descend');
-
-            for k=1:min( ...
-                    cfg.spatial.topK,numel(topOrder))
-
-                j=topOrder(k);
-
-                if good(j)
-                    text( ...
-                        coords(j,1),coords(j,2),coords(j,3), ...
-                        sprintf(' %d',d.sensorIDs(j)), ...
-                        'FontWeight','bold');
-                end
-            end
-
-            colorbar;
-            axis equal;
-            grid on;
-            view(3);
-
-            xlabel('X');
-            ylabel('Y');
-            zlabel('Z');
-
-            title(sprintf( ...
-                '%s: spatial snapshot at row %d',tag,row));
-
-            save_fig(f,folder, ...
-                sprintf('09_snapshot_row_%06d.png',row));
-        end
-
-        % 10: Opposite-motion intervals
-        opp=y.oppositeTable;
-
-        if ~isempty(opp)
-            [~,oppOrder]=sort( ...
-                abs(opp.ChangeDifference),'descend');
-
-            for k=1:min( ...
-                    cfg.dynamics.maxOppositePlots,numel(oppOrder))
-
-                j=oppOrder(k);
-                a=opp.StartRow(j);
-                b=opp.EndRow(j);
-
-                change=d.contributions(b,:) - ...
-                    d.contributions(a,:);
-
-                [~,ii]=sort(abs(change),'descend');
-
-                ii=ii(1:min( ...
-                    cfg.dynamics.topK,numel(ii)));
-
-                f=newfig(vis,[100 100 1000 630]);
-
-                subplot(2,1,1);
-
-                plot( ...
-                    d.tPlot(a:b),d.D_meas(a:b), ...
-                    'k','LineWidth',1.4);
-
-                hold on;
-
-                plot( ...
-                    d.tPlot(a:b),d.D_pred(a:b), ...
-                    'b','LineWidth',1.4);
-
-                grid on;
-                xlabel(d.xLabel);
-                ylabel('Displacement');
-
-                title(sprintf( ...
-                    '%s: opposite-slope interval %d',tag,j));
-
-                legend({'Measured','Predicted'}, ...
-                    'Location','best');
-
-                subplot(2,1,2);
-                bar(change(ii));
-
-                set(gca, ...
-                    'XTick',1:numel(ii), ...
-                    'XTickLabel',cellstr(string(d.sensorIDs(ii))));
-
-                xlabel('Sensor ID');
-                ylabel('Contribution change');
-                grid on;
-
-                save_fig(f,folder, ...
-                    sprintf('10_opposite_interval_%03d.png',j));
-            end
-        end
-
-    %% Overview of all 21 lambda values
-    case 'overview'
-        T=p.summary;
-
-        f=newfig(vis,[100 100 1080 780]);
-
-        subplot(2,2,1);
-
-        plot(T.Lambda,T.C,'o-','LineWidth',1.4);
-        hold on;
-        plot(T.Lambda,T.R,'s-','LineWidth',1.4);
-
-        legend({'C','R'},'Location','best');
-        xlabel('Lambda');
-        grid on;
-
-        subplot(2,2,2);
-        plot(T.Lambda,T.RMSE,'o-','LineWidth',1.4);
-        xlabel('Lambda');
-        ylabel('RMSE');
-        grid on;
-
-        subplot(2,2,3);
-        plot(T.Lambda,T.Corr,'o-','LineWidth',1.4);
-        xlabel('Lambda');
-        ylabel('Correlation');
-        grid on;
-
-        subplot(2,2,4);
-        plot(T.C,T.R,'o-','LineWidth',1.4);
-        xlabel('C');
-        ylabel('R');
-        grid on;
-
-        for z=1:numel(cfg.lambda.detail)
-            j=find( ...
-                abs(T.Lambda-cfg.lambda.detail(z)) ...
-                <cfg.lambda.tolerance,1);
-
-            if ~isempty(j)
-                hold on;
-                plot( ...
-                    T.C(j),T.R(j),'kp', ...
-                    'MarkerSize',12, ...
-                    'MarkerFaceColor','y');
-            end
-        end
-
-        sgtitle(sprintf( ...
-            '%s: all 21 GA lambda placements',upper(p.axis)));
-
-        save_fig(f,folder,'lambda_overview.png');
-
-        if isfield(p.sensitivity,'cumulative')
-            f=newfig(vis,[100 100 750 470]);
-
-            plot( ...
-                p.sensitivity.cumulative.FractionNodes*100, ...
-                p.sensitivity.cumulative.FractionAbsSensitivity*100, ...
-                'LineWidth',1.7);
-
-            xlabel('Top fraction of TE nodes [%]');
-            ylabel('Cumulative share of |Sd| [%]');
-
-            title(sprintf( ...
-                '%s sensitivity concentration',upper(p.axis)));
-
-            grid on;
-            save_fig(f,folder,'sensitivity_cumulative.png');
-        end
-
-    %% Placement method comparison
-    case 'comparison'
-        T=p.comparison.timeseries;
-
-        f=newfig(vis,[100 100 1200 680]);
-
-        plot(T.PlotX,T.Measured,'k','LineWidth',2);
-        hold on;
-
-        labels={'Measured'};
-        other=T.Properties.VariableNames;
-
-        other=other(~ismember( ...
-            other,{'SampleIndex','TimeSec','PlotX','Measured'}));
-
-        for j=1:numel(other)
-            plot( ...
-                T.PlotX,T.(other{j}), ...
-                'LineWidth',1.1);
-
-            labels{end+1}=strrep(other{j},'_',' ');
-        end
-
-        grid on;
-        xlabel(p.comparison.xLabel);
-        ylabel('Displacement [source unit]');
-
-        title(sprintf( ...
-            '%s: GA 3 lambdas vs 3 baselines',upper(p.axis)));
-
-        legend(labels,'Location','eastoutside');
-
-        save_fig(f,folder,'comparison_displacement.png');
-
-        f=newfig(vis,[100 100 1070 500]);
-
-        bar(p.comparison.summary.RMSE);
-
-        set(gca, ...
-            'XTick',1:height(p.comparison.summary), ...
-            'XTickLabel',cellstr(p.comparison.summary.Case));
-
-        xtickangle(30);
-        grid on;
-        ylabel('RMSE');
-
-        title(sprintf( ...
-            '%s: estimation RMSE by placement',upper(p.axis)));
-
-        save_fig(f,folder,'comparison_rmse.png');
-
-    %% Experimental data figures
-    case 'experimental'
-        t=p.temperature.timeTable;
-
-        f=newfig(vis,[100 100 950 540]);
-
-        plot(t.PlotX,t.MeanDeltaT,'k','LineWidth',1.7);
-        hold on;
-        plot(t.PlotX,t.MaxDeltaT,'r','LineWidth',1.2);
-        plot(t.PlotX,t.MinDeltaT,'b','LineWidth',1.2);
-
-        grid on;
-        xlabel(p.temperature.xLabel);
-        ylabel('Delta temperature [source unit]');
-
-        legend({'Mean','Maximum','Minimum'}, ...
-            'Location','best');
-
-        title('Measured temperature statistics');
-
-        save_fig(f,folder,'temperature_overview.png');
-
-        d=p.temperature.displacementTable;
-
-        f=newfig(vis,[100 100 950 540]);
-
-        plot(d.PlotX,d.MeasuredX,'r','LineWidth',1.2);
-        hold on;
-        plot(d.PlotX,d.MeasuredY,'g','LineWidth',1.2);
-        plot(d.PlotX,d.MeasuredZ,'b','LineWidth',1.2);
-
-        grid on;
-        xlabel(p.temperature.xLabel);
-        ylabel('Measured displacement [source unit]');
-
-        legend({'X Higher','Y Higher','Z'}, ...
-            'Location','best');
-
-        title('Measured displacement changes from first sample');
-
-        save_fig(f,folder,'measured_displacement_xyz.png');
-
-    %% Cross-axis comparisons
-    case 'cross_axis'
-        T=p.summary;
-
-        f=newfig(vis,[100 100 1000 540]);
-
-        for ax={'x','y','z'}
-            ix=string(T.Axis)==string(ax{1});
-
-            if any(ix)
-                plot( ...
-                    T.Lambda(ix),T.RMSE(ix), ...
-                    'o-','LineWidth',1.3);
-                hold on;
-            end
-        end
-
-        xlabel('Lambda');
-        ylabel('RMSE [source unit]');
-        grid on;
-
-        title('RMSE across axes');
-        legend({'X','Y','Z'},'Location','best');
-
-        save_fig(f,folder,'all_axes_rmse.png');
-
-        f=newfig(vis,[100 100 1000 540]);
-
-        for ax={'x','y','z'}
-            ix=string(T.Axis)==string(ax{1});
-
-            if any(ix)
-                plot( ...
-                    T.C(ix),T.R(ix), ...
-                    'o-','LineWidth',1.3);
-                hold on;
-            end
-        end
-
-        xlabel('C');
-        ylabel('R');
-        grid on;
-
-        title('C-R tradeoff across X/Y/Z');
-        legend({'X','Y','Z'},'Location','best');
-
-        save_fig(f,folder,'all_axes_CR.png');
-
-    otherwise
-        error('Unknown plot mode: %s',mode);
-end
+    end
 end
 
-function f=newfig(vis,position)
-f=figure( ...
-    'Color','w', ...
-    'Visible',vis, ...
-    'Position',position);
+%% ================================================================
+% Run all combinations: dataset × sensor count
+% ================================================================
+
+for d = 1:numel(cfg.datasets)
+
+    [~,dataName] = fileparts(cfg.datasets{d});
+
+    for n = cfg.sensorCounts
+
+        c = cfg;
+        c.files.merged = fullfile(expDir,cfg.datasets{d});
+        c.sensorCount = n;
+        c.dataName = dataName;
+        c.output.dir = fullfile(cfg.output.rootDir,dataName,sprintf('sensor%d',n));
+        for a = 1:numel(cfg.axes)
+            ax = cfg.axes{a};
+            c.files.ga.(ax) = fullfile(gaDir, ...
+                sprintf('GA_%s_センサ数%d.csv',ax,n));
+        end
+
+        fprintf('\n################################################\n');
+        fprintf(' DATA: %s  |  SENSORS: %d\n',dataName,n);
+        fprintf('################################################\n');
+
+        run_analysis(c);
+
+    end
+
 end
 
-function save_fig(f,folder,name)
-saveas(f,fullfile(folder,name));
-close(f);
+fprintf('\n');
+fprintf('========================================\n');
+fprintf(' ALL ANALYSES FINISHED\n');
+fprintf('========================================\n');
+fprintf('Results directory:\n%s\n',cfg.output.rootDir);
+
+%% ================================================================
+% LOCAL FUNCTIONS
+% ================================================================
+
+%% 1 つのデータ・1 つのセンサ数について、全方向を解析する
+function run_analysis(cfg)
+
+ensure_dir(cfg.output.dir);
+
+for a = 1:numel(cfg.axes)
+    ax = cfg.axes{a};
+    fprintf('GA file [%s]: %s\n',upper(ax),cfg.files.ga.(ax));
+end
+
+if cfg.output.saveCSV
+    save(fullfile(cfg.output.dir,'analysis_config.mat'),'cfg');
+end
+
+core = [];
+
+axisSummaries = cell(numel(cfg.axes),1);
+
+for a = 1:numel(cfg.axes)
+
+    axisName = lower(cfg.axes{a});
+
+    fprintf('\n');
+    fprintf('========================================\n');
+    fprintf(' ANALYSIS AXIS: %s (%d/%d)\n', ...
+        upper(axisName),a,numel(cfg.axes));
+    fprintf('========================================\n');
+
+    gaFile = cfg.files.ga.(axisName);
+
+    GA = load_ga_table(gaFile,cfg);
+
+    nCases = size(GA,1);
+
+    %% Output directories
+
+    axDir = fullfile( ...
+        cfg.output.dir,axisName);
+
+    allDir = fullfile( ...
+        axDir,'All_21_Lambdas');
+
+    repDir = fullfile( ...
+        axDir,'Representative_3');
+
+    compareDir = fullfile( ...
+        axDir,'Placement_Comparison');
+
+    ensure_dir(allDir);
+    ensure_dir(repDir);
+
+    if cfg.compare.enabled
+        ensure_dir(compareDir);
+    end
+
+    %% Initialize result containers
+
+    summaryCells = cell(nCases,1);
+
+    sensorCells = cell(nCases,1);
+
+    temporalCells = cell(nCases,1);
+
+    spatialCells = cell(nCases,1);
+
+    selectedContribCells = cell(nCases,1);
+
+    phaseCells = cell(nCases,1);
+
+    timeCells = cell(nCases,1);
+
+    selectedCells = cell(nCases,1);
+
+    rep = struct( ...
+        'name',{}, ...
+        'lambda',{}, ...
+        'D_pred',{}, ...
+        'RMSE',{}, ...
+        'r',{}, ...
+        'C',{}, ...
+        'R',{});
+
+    %% ============================================================
+    % Analyze all lambda values
+    % ============================================================
+
+    for k = 1:nCases
+
+        lambda = GA(k,1);
+
+        sensorIDs = GA(k,6:end).';
+
+        %% Prepare data
+
+        [data,core] = analysis_prepare_data( ...
+            cfg,axisName,sensorIDs,core);
+
+        %% Run numerical analyses
+
+        cr = analysis_CR(data);
+
+        er = analysis_error(data,cfg);
+
+        co = analysis_contribution(data,cfg,er);
+
+        dy = analysis_dynamics(data,cfg,er);
+
+        sp = analysis_spatial(data);
+
+        %% Determine representative lambda
+
+        isDetail = any( ...
+            abs(lambda-cfg.lambda.detail) ...
+            < cfg.lambda.tolerance);
+
+        %% Verify C and R
+
+        dC = cr.C-GA(k,2);
+
+        dR = cr.R-GA(k,4);
+
+        if max(abs([dC dR])) > cfg.lambda.tolerance
+
+            error( ...
+                ['GA C/R mismatch: %s, lambda %.2f ' ...
+                 '(dC=%.4g, dR=%.4g).'], ...
+                axisName,lambda,dC,dR);
+
+        end
+
+        %% Summary metrics
+
+        summaryCells{k} = table( ...
+            string(axisName), ...
+            string(gaFile), ...
+            lambda, ...
+            cfg.sensorCount, ...
+            cr.C,cr.R, ...
+            lambda*cr.C+(1-lambda)*cr.R, ...
+            GA(k,2),GA(k,4),GA(k,5), ...
+            cr.Gamma,cr.Sigma, ...
+            er.RMSE,er.MAE,er.Bias,er.r, ...
+            er.maxAbsError, ...
+            er.oppositeFraction, ...
+            co.meanCancelRatio, ...
+            co.top20pctShare, ...
+            co.low1pctCount, ...
+            dy.bestLagSamples, ...
+            dy.bestLagSeconds, ...
+            dy.bestCorrelation, ...
+            dy.peakCount, ...
+            sp.meanRMSRadius, ...
+            sp.meanSensorDistance, ...
+            'VariableNames',{ ...
+            'Axis','GASourceFile', ...
+            'Lambda','SensorCount', ...
+            'C','R','J', ...
+            'GA_C','GA_R','GA_J', ...
+            'Gamma','Sigma', ...
+            'RMSE','MAE','Bias','Corr', ...
+            'MaxAbsError', ...
+            'OppositeFraction', ...
+            'MeanCrossSensorCancelRatio', ...
+            'Top20pctRegionShare', ...
+            'Low1pctRegionCount', ...
+            'BestLagSamples', ...
+            'BestLagSeconds', ...
+            'BestLagCorrelation', ...
+            'MatchedPeakCount', ...
+            'MeanRegionRMSRadius', ...
+            'MeanNodeToSensorDistance'});
+
+        %% Store numerical results
+
+        sensorCells{k} = add_keys( ...
+            co.sensorTable,axisName,lambda);
+
+        selectedContribCells{k} = add_keys( ...
+            co.selectedSensorTable,axisName,lambda);
+
+        spatialCells{k} = add_keys( ...
+            sp.regionTable,axisName,lambda);
+
+        temporalCells{k} = add_keys( ...
+            dy.windowTable,axisName,lambda);
+
+        phaseCells{k} = add_keys( ...
+            er.phaseTable,axisName,lambda);
+
+        selectedCells{k} = add_keys( ...
+            er.selectedTable,axisName,lambda);
+
+        if cfg.output.saveAllTimeSeries
+
+            timeCells{k} = add_keys( ...
+                er.timeTable,axisName,lambda);
+
+        end
+
+        %% ========================================================
+        % Detailed analysis for representative lambdas
+        % ========================================================
+
+        if isDetail
+
+            folder = fullfile( ...
+                repDir, ...
+                sprintf('lambda_%0.2f',lambda));
+
+            csvDir = fullfile(folder,'CSV');
+
+            figDir = fullfile(folder,'Figures');
+
+            ensure_dir(csvDir);
+
+            ensure_dir(figDir);
+
+            %% Detailed CSV
+
+            save_table(er.timeTable,csvDir, ...
+                'estimation_timeseries.csv',cfg);
+
+            save_table(er.selectedTable,csvDir, ...
+                'selected_times.csv',cfg);
+
+            save_table(er.phaseTable,csvDir, ...
+                'error_thermal_phases.csv',cfg);
+
+            save_table(co.sensorTable,csvDir, ...
+                'sensor_contribution.csv',cfg);
+
+            save_table(co.selectedSensorTable,csvDir, ...
+                'selected_time_sensor_contributions.csv',cfg);
+
+            save_table(co.timeTable,csvDir, ...
+                'contribution_timeseries.csv',cfg);
+
+            save_table(sp.regionTable,csvDir, ...
+                'sensor_regions.csv',cfg);
+
+            save_table(dy.lagTable,csvDir, ...
+                'lag_correlation.csv',cfg);
+
+            save_table(dy.peakTable,csvDir, ...
+                'matched_peaks.csv',cfg);
+
+            save_table(dy.oppositeTable,csvDir, ...
+                'opposite_intervals.csv',cfg);
+
+            save_table(dy.windowTable,csvDir, ...
+                'error_windows.csv',cfg);
+
+            save_table(dy.windowSensorTable,csvDir, ...
+                'window_sensor_changes.csv',cfg);
+
+            save_table( ...
+                table(sensorIDs, ...
+                'VariableNames',{'SensorID'}), ...
+                csvDir, ...
+                'selected_sensor_ids.csv',cfg);
+
+            %% Detailed figures
+
+            if cfg.output.saveFigures
+
+                p = struct( ...
+                    'data',data, ...
+                    'error',er, ...
+                    'contribution',co, ...
+                    'dynamics',dy, ...
+                    'spatial',sp, ...
+                    'figureDir',figDir, ...
+                    'lambda',lambda);
+
+                analysis_plot_results( ...
+                    'detail',cfg,p);
+
+            end
+
+            %% Store representative placement
+
+            rep(end+1) = struct( ...
+                'name',sprintf( ...
+                    'GA_lambda_%0.2f',lambda), ...
+                'lambda',lambda, ...
+                'D_pred',data.D_pred, ...
+                'RMSE',er.RMSE, ...
+                'r',er.r, ...
+                'C',cr.C, ...
+                'R',cr.R);
+
+        end
+
+        fprintf( ...
+            ['%s %02d/%02d  lambda=%.2f ' ...
+             'C=%.4f R=%.4f ' ...
+             'RMSE=%.4f r=%.4f\n'], ...
+            upper(axisName), ...
+            k,nCases,lambda, ...
+            cr.C,cr.R, ...
+            er.RMSE,er.r);
+
+    end
+
+    %% ============================================================
+    % Save all-lambda results
+    % ============================================================
+
+    summary = vertcat(summaryCells{:});
+
+    axisSummaries{a} = summary;
+
+    save_table(summary,allDir, ...
+        'summary.csv',cfg);
+
+    save_table(vertcat(sensorCells{:}),allDir, ...
+        'sensor_metrics.csv',cfg);
+
+    save_table( ...
+        vertcat(selectedContribCells{:}),allDir, ...
+        'selected_time_sensor_contributions.csv',cfg);
+
+    save_table(vertcat(spatialCells{:}),allDir, ...
+        'spatial_metrics.csv',cfg);
+
+    save_table(vertcat(temporalCells{:}),allDir, ...
+        'temporal_metrics.csv',cfg);
+
+    save_table(vertcat(phaseCells{:}),allDir, ...
+        'thermal_phase_metrics.csv',cfg);
+
+    save_table(vertcat(selectedCells{:}),allDir, ...
+        'selected_times.csv',cfg);
+
+    if cfg.output.saveAllTimeSeries
+
+        save_table(vertcat(timeCells{:}),allDir, ...
+            'estimation_timeseries.csv',cfg);
+
+    end
+
+    %% Global sensitivity statistics
+
+    if cfg.run.sensitivity
+
+        ss = analysis_sensitivity( ...
+            core.Sd.(axisName));
+
+        save_table(ss.summary,allDir, ...
+            'global_sensitivity.csv',cfg);
+
+        save_table(ss.cumulative,allDir, ...
+            'sensitivity_cumulative.csv',cfg);
+
+    else
+
+        ss = struct();
+
+    end
+
+    %% ============================================================
+    % Placement comparison (disabled by default)
+    % ============================================================
+
+    if cfg.compare.enabled
+
+        cmp = analysis_comparison( ...
+            cfg,axisName,core,rep);
+
+        save_table(cmp.summary,compareDir, ...
+            'comparison_metrics.csv',cfg);
+
+        save_table(cmp.timeseries,compareDir, ...
+            'comparison_timeseries.csv',cfg);
+
+        save_table(cmp.sensorIDs,compareDir, ...
+            'baseline_sensor_ids.csv',cfg);
+
+        save_table(cmp.all398Weights,compareDir, ...
+            'all398_sensor_sensitivity.csv',cfg);
+
+        if cfg.output.saveFigures
+
+            analysis_plot_results( ...
+                'comparison',cfg, ...
+                struct( ...
+                'comparison',cmp, ...
+                'figureDir',compareDir, ...
+                'axis',axisName));
+
+        end
+
+    end
+
+    %% Overview figures
+
+    if cfg.output.saveFigures
+
+        analysis_plot_results( ...
+            'overview',cfg, ...
+            struct( ...
+            'summary',summary, ...
+            'sensitivity',ss, ...
+            'figureDir',allDir, ...
+            'axis',axisName));
+
+    end
+
+end
+
+%% ================================================================
+% Experimental data analysis
+% ================================================================
+
+if cfg.run.temperature
+
+    exDir = fullfile( ...
+        cfg.output.dir, ...
+        'Experimental_Data');
+
+    ensure_dir(exDir);
+
+    te = analysis_temperature(core);
+
+    save_table(te.sensorTable,exDir, ...
+        'temperature_sensor_metrics.csv',cfg);
+
+    save_table(te.timeTable,exDir, ...
+        'temperature_timeseries.csv',cfg);
+
+    save_table(te.displacementTable,exDir, ...
+        'measured_displacement_xyz.csv',cfg);
+
+    if cfg.output.saveFigures
+
+        analysis_plot_results( ...
+            'experimental',cfg, ...
+            struct( ...
+            'temperature',te, ...
+            'figureDir',exDir));
+
+    end
+
+end
+
+%% ================================================================
+% Cross-axis comparison
+% ================================================================
+
+crossDir = fullfile( ...
+    cfg.output.dir, ...
+    'Cross_Axis_Comparison');
+
+ensure_dir(crossDir);
+
+allSummary = vertcat(axisSummaries{:});
+
+save_table(allSummary,crossDir, ...
+    'all_axes_summary.csv',cfg);
+
+if cfg.output.saveFigures
+
+    analysis_plot_results( ...
+        'cross_axis',cfg, ...
+        struct( ...
+        'summary',allSummary, ...
+        'figureDir',crossDir));
+
+end
+
+%% Save final configuration
+
+if cfg.output.saveCSV
+    save(fullfile(cfg.output.dir,'analysis_config.mat'),'cfg');
+end
+
+fprintf('Results: %s\n',cfg.output.dir);
+
+end
+
+
+function ensure_dir(p)
+
+if ~exist(p,'dir')
+    mkdir(p);
+end
+
+end
+
+%% Save table
+function save_table(T,d,f,cfg)
+
+if cfg.output.saveCSV && ~isempty(T)
+
+    writetable(T,fullfile(d,f));
+
+end
+
+end
+
+%% Add axis and lambda columns
+function T = add_keys(T,ax,lam)
+
+T.Axis = repmat( ...
+    string(ax),height(T),1);
+
+T.Lambda = repmat( ...
+    lam,height(T),1);
+
+T = movevars( ...
+    T,{'Axis','Lambda'},'Before',1);
+
+end
+
+%% ================================================================
+% Load and validate GA result table
+% ================================================================
+
+function GA = load_ga_table(filename,cfg)
+
+GA = readmatrix(filename);
+
+expectedCols = 5 + cfg.sensorCount;
+
+%% Validate matrix size
+
+if size(GA,2) ~= expectedCols || ...
+        size(GA,1) ~= numel(cfg.lambda.all) || ...
+        any(~isfinite(GA(:)))
+
+    error( ...
+        ['Invalid GA CSV format:\n%s\n' ...
+         'Expected %d rows x %d numeric columns.'], ...
+        filename, ...
+        numel(cfg.lambda.all), ...
+        expectedCols);
+
+end
+
+%% Sort by lambda
+
+[~,ord] = sort(GA(:,1));
+
+GA = GA(ord,:);
+
+%% Validate lambda, weight and objective
+
+if any( ...
+        abs(GA(:,1)-cfg.lambda.all(:)) ...
+        > cfg.lambda.tolerance)
+
+    error( ...
+        'GA lambda values do not match cfg.lambda.all.');
+
+end
+
+if any( ...
+        abs(GA(:,3)-(1-GA(:,1))) ...
+        > cfg.lambda.tolerance)
+
+    error( ...
+        'GA weight columns do not satisfy w2 = 1-lambda.');
+
+end
+
+calculatedJ = ...
+    GA(:,1).*GA(:,2) + ...
+    GA(:,3).*GA(:,4);
+
+if any( ...
+        abs(GA(:,5)-calculatedJ) ...
+        > cfg.lambda.tolerance)
+
+    error( ...
+        'GA objective values do not match lambda*C+(1-lambda)*R.');
+
+end
+
+%% Validate sensor IDs
+
+ids = GA(:,6:end);
+
+if any(ids(:) ~= round(ids(:))) || ...
+        any(ids(:)<1 | ids(:)>398)
+
+    error( ...
+        'Invalid sensor IDs in GA CSV: %s', ...
+        filename);
+
+end
+
+for k = 1:size(ids,1)
+
+    if numel(unique(ids(k,:))) ~= cfg.sensorCount
+
+        error( ...
+            ['Duplicate sensor IDs in GA CSV.\n' ...
+             'Row: %d\nFile: %s'], ...
+            k,filename);
+
+    end
+
+end
+
+fprintf( ...
+    'Loaded GA results: %d lambda values, %d sensors\n', ...
+    size(GA,1),cfg.sensorCount);
+
 end

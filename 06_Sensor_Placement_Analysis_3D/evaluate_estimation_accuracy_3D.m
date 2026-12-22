@@ -1,4 +1,3 @@
-
 %% 07_evaluate_estimation_accuracy_3D.m
 %
 % 3D thermal displacement estimation accuracy
@@ -52,8 +51,8 @@ wz = 1/3;
 
 lambdaExpected = (0:0.05:1)';
 
-measuredColumn.x = 'X_Higher';
-measuredColumn.y = 'Y_Higher';
+measuredColumn.x = 'X_Lower';
+measuredColumn.y = 'Y_Lower';
 measuredColumn.z = 'Z';
 
 timeColumn = '';

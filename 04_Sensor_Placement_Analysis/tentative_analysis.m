@@ -1,4 +1,3 @@
-
 %% tentative_analysis.m
 % ================================================================
 % Temporary analysis of manually selected sensors
@@ -102,8 +101,8 @@ cfg.time.displayScale = 1e4;
 
 %% Measured displacement columns
 
-cfg.measuredColumn.x = 'X_Higher';
-cfg.measuredColumn.y = 'Y_Higher';
+cfg.measuredColumn.x = 'X_Lower';
+cfg.measuredColumn.y = 'Y_Lower';
 cfg.measuredColumn.z = 'Z';
 
 %% Selected times

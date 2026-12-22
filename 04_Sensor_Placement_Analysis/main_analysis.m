@@ -1,12 +1,16 @@
-
 %% main_analysis.m
 % ================================================================
 % Integrated Sensor Placement Analysis
 %
-% 1. Analyze all 21 lambda values for X, Y and Z.
-% 2. Save numerical results for all placements.
-% 3. Generate detailed figures for representative lambda values.
-% 4. Use only this file to configure and execute the analysis.
+% 実測データ（cfg.datasets）× センサ数（cfg.sensorCounts）× 方向（cfg.axes）の
+% すべての組み合わせについて、GA の 21 個の λ の配置を解析する。
+%   - 熱変位の推定（D_pred = Σ s_k ΔT_k）と実測との比較
+%   - 代表 λ（cfg.lambda.detail）の詳しい図
+%
+% 結果の保存先：
+%   Results/<データ名>/sensor<センサ数>/<方向>/...
+%   Results/<データ名>/sensor<センサ数>/Cross_Axis_Comparison/
+%   Results/<データ名>/sensor<センサ数>/Experimental_Data/
 %
 % Required MATLAB files:
 %   analysis_prepare_data.m
@@ -37,9 +41,10 @@ projectRoot = fileparts(scriptDir);
 
 cfg.axes = {'x','y','z'};
 
-%% 2. Sensor count
+%% 2. Sensor counts
+% 解析するセンサ数（GA の結果 GA_<方向>_センサ数<数>.csv があるもの）
 
-cfg.sensorCount = 40;
+cfg.sensorCounts = [20 40];
 
 %% 3. Lambda settings
 
@@ -52,22 +57,29 @@ cfg.lambda.detail = [0, 0.50, 1.00];
 cfg.lambda.tolerance = 1e-7;
 
 %% 4. Input files
-% All paths are automatically constructed.
-% No manual input is required.
+% パスは自動で作る。
 
 coreDir = fullfile(projectRoot,'00_Core_Data');
 
 cfg.files.model = fullfile( ...
     coreDir,'ModelInfo.mat');
 
-cfg.files.merged = fullfile( ...
-    coreDir,'merged_displacement_temperature.csv');
-
 cfg.files.rank = fullfile( ...
     coreDir,'distance_rank_3d_from_ModelInfo.csv');
 
+% センサ座標（SensorID, X, Y, Z [mm]）。ID と座標が 1 対 1 の最新ファイル
 cfg.files.sensorLocation = fullfile( ...
-    coreDir,'id_location_from_ttt.csv');
+    projectRoot,'00_FEM_Export','ttt_mm.csv');
+
+% 実測データ（00_Core_Data/Experimental_Data/ に置く）
+%   必要な列：time [s]、X_Lower、Y_Lower、Z（大文字小文字は区別しない）、T1〜T398
+%   1 行目が基準（0）になる
+expDir = fullfile(coreDir,'Experimental_Data');
+
+cfg.datasets = { ...
+    '01_heating_merged_data.csv', ...
+    '04_heating_merged_data.csv', ...
+    'merged_displacement_temperature.csv'};
 
 %% 5. GA result CSV files
 %
@@ -75,30 +87,13 @@ cfg.files.sensorLocation = fullfile( ...
 % 03_Sensor_Placement/Results/weighted_objective/
 %
 % Filename:
-% GA_x_センサ数40.csv
-% GA_y_センサ数40.csv
-% GA_z_センサ数40.csv
-%
-% Sensor count and axis are automatically reflected.
+% GA_<方向>_センサ数<センサ数>.csv
 
 gaDir = fullfile( ...
     projectRoot, ...
     '03_Sensor_Placement', ...
     'Results', ...
     'weighted_objective');
-
-for a = 1:numel(cfg.axes)
-
-    ax = cfg.axes{a};
-
-    gaFilename = sprintf( ...
-        'GA_%s_センサ数%d.csv', ...
-        ax,cfg.sensorCount);
-
-    cfg.files.ga.(ax) = fullfile( ...
-        gaDir,gaFilename);
-
-end
 
 %% 6. Time settings
 
@@ -111,19 +106,20 @@ cfg.time.zeroAtFirst = true;
 cfg.time.displayScale = 1e4;
 
 %% 7. Measured displacement columns
+% 温度影響度は ModelInfo.mat（lower）なので、実測も lower の変位計と比べる
 
-cfg.measuredColumn.x = 'X_Higher';
-cfg.measuredColumn.y = 'Y_Higher';
+cfg.measuredColumn.x = 'X_Lower';
+cfg.measuredColumn.y = 'Y_Lower';
 cfg.measuredColumn.z = 'Z';
 
 %% 8. Time selection
-% Manual selection is enabled by default.
+% 'auto'：データごとに時刻を自動で選ぶ（データによって行数が違うため）
 %
 % 'manual' : use specified rows
 % 'auto'   : automatic selection
 % 'both'   : combine manual and automatic selection
 
-cfg.select.mode = 'manual';
+cfg.select.mode = 'auto';
 
 % Original manual rows
 cfg.select.manualRows = [94 182 272 357 450 626];
@@ -131,7 +127,7 @@ cfg.select.manualRows = [94 182 272 357 450 626];
 cfg.select.manualTimesSec = [];
 
 % Automatic selection parameters
-% These are inactive when mode = 'manual'.
+% mode = 'auto' のときに使う。
 
 cfg.select.nAuto = 5;
 
@@ -216,7 +212,7 @@ cfg.output.saveFigures = true;
 
 cfg.output.figureVisible = 'off';
 
-cfg.output.dir = fullfile( ...
+cfg.output.rootDir = fullfile( ...
     scriptDir,'Results');
 
 cfg.output.saveAllTimeSeries = true;
@@ -228,7 +224,7 @@ cfg.output.saveAllTimeSeries = true;
 
 addpath(scriptDir);
 
-ensure_dir(cfg.output.dir);
+ensure_dir(cfg.output.rootDir);
 
 %% ================================================================
 % Validate user settings
@@ -259,74 +255,91 @@ assert( ...
 
 %% ================================================================
 % Validate input files
+% 全部の組み合わせを先に確認し、足りなければ解析を始める前に止める
 % ================================================================
 
 requiredFiles = { ...
     cfg.files.model, ...
-    cfg.files.merged, ...
-    cfg.files.rank};
+    cfg.files.rank, ...
+    cfg.files.sensorLocation};
 
 for i = 1:numel(requiredFiles)
-
     if ~isfile(requiredFiles{i})
+        error('Required input file not found:\n%s',requiredFiles{i});
+    end
+end
 
-        error( ...
-            'Required input file not found:\n%s', ...
-            requiredFiles{i});
+for d = 1:numel(cfg.datasets)
+    f = fullfile(expDir,cfg.datasets{d});
+    if ~isfile(f)
+        error('Experimental data not found:\n%s',f);
+    end
+end
+
+for n = cfg.sensorCounts
+    for a = 1:numel(cfg.axes)
+        f = fullfile(gaDir,sprintf('GA_%s_センサ数%d.csv',cfg.axes{a},n));
+        if ~isfile(f)
+            error(['GA result CSV not found:\n%s\n' ...
+                   'Check 03_Sensor_Placement/Results/weighted_objective.'],f);
+        end
+    end
+end
+
+%% ================================================================
+% Run all combinations: dataset × sensor count
+% ================================================================
+
+for d = 1:numel(cfg.datasets)
+
+    [~,dataName] = fileparts(cfg.datasets{d});
+
+    for n = cfg.sensorCounts
+
+        c = cfg;
+        c.files.merged = fullfile(expDir,cfg.datasets{d});
+        c.sensorCount = n;
+        c.dataName = dataName;
+        c.output.dir = fullfile(cfg.output.rootDir,dataName,sprintf('sensor%d',n));
+        for a = 1:numel(cfg.axes)
+            ax = cfg.axes{a};
+            c.files.ga.(ax) = fullfile(gaDir, ...
+                sprintf('GA_%s_センサ数%d.csv',ax,n));
+        end
+
+        fprintf('\n################################################\n');
+        fprintf(' DATA: %s  |  SENSORS: %d\n',dataName,n);
+        fprintf('################################################\n');
+
+        run_analysis(c);
 
     end
 
 end
 
-if ~isfile(cfg.files.sensorLocation)
-
-    warning( ...
-        'Sensor coordinate file not found:\n%s', ...
-        cfg.files.sensorLocation);
-
-end
+fprintf('\n');
+fprintf('========================================\n');
+fprintf(' ALL ANALYSES FINISHED\n');
+fprintf('========================================\n');
+fprintf('Results directory:\n%s\n',cfg.output.rootDir);
 
 %% ================================================================
-% Validate GA result CSV files
+% LOCAL FUNCTIONS
 % ================================================================
+
+%% 1 つのデータ・1 つのセンサ数について、全方向を解析する
+function run_analysis(cfg)
+
+ensure_dir(cfg.output.dir);
 
 for a = 1:numel(cfg.axes)
-
     ax = cfg.axes{a};
-
-    gaFile = cfg.files.ga.(ax);
-
-    if ~isfile(gaFile)
-
-        error( ...
-            ['GA result CSV not found for axis %s:\n%s\n' ...
-             'Check 03_Sensor_Placement/Results/weighted_objective.'], ...
-            upper(ax),gaFile);
-
-    end
-
-    fprintf( ...
-        'GA file [%s]: %s\n', ...
-        upper(ax),gaFile);
-
+    fprintf('GA file [%s]: %s\n',upper(ax),cfg.files.ga.(ax));
 end
-
-%% ================================================================
-% Save initial configuration
-% ================================================================
 
 if cfg.output.saveCSV
-
-    save( ...
-        fullfile(cfg.output.dir, ...
-        'analysis_config.mat'), ...
-        'cfg');
-
+    save(fullfile(cfg.output.dir,'analysis_config.mat'),'cfg');
 end
-
-%% ================================================================
-% Main analysis
-% ================================================================
 
 core = [];
 
@@ -784,28 +797,16 @@ if cfg.output.saveFigures
 
 end
 
-%% ================================================================
-% Save final configuration
-% ================================================================
+%% Save final configuration
 
 if cfg.output.saveCSV
+    save(fullfile(cfg.output.dir,'analysis_config.mat'),'cfg');
+end
 
-    save( ...
-        fullfile(cfg.output.dir, ...
-        'analysis_config.mat'), ...
-        'cfg');
+fprintf('Results: %s\n',cfg.output.dir);
 
 end
 
-fprintf('\n');
-fprintf('========================================\n');
-fprintf(' ALL ANALYSES FINISHED\n');
-fprintf('========================================\n');
-fprintf('Results directory:\n%s\n',cfg.output.dir);
-
-%% ================================================================
-% LOCAL FUNCTIONS
-% ================================================================
 
 function ensure_dir(p)
 

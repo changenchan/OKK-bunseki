@@ -1,4 +1,3 @@
-
 function [data,core] = analysis_prepare_data(cfg,axisName,ids,core)
 % Common input loading + exact nearest-selected-sensor assignment.
 Ns = 398;
@@ -147,8 +146,9 @@ if nargin<4 || isempty(core)
             'PreserveVariableNames',true);
         n=L.Properties.VariableNames;
 
-        idCol=find(strcmpi( ...
-            strtrim(n),'No in simulation'),1);
+        % ID の列：ttt_mm.csv は SensorID、旧 id_location は No in simulation
+        idCol=find(strcmpi(strtrim(n),'SensorID') | ...
+            strcmpi(strtrim(n),'No in simulation'),1);
         ix=find(strcmpi(n,'X'),1);
         iy=find(strcmpi(n,'Y'),1);
         iz=find(strcmpi(n,'Z'),1);
