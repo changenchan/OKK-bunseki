@@ -3,7 +3,7 @@
 % Integrated Sensor Placement Analysis
 %
 % 実測データ（cfg.datasets）× センサ数（cfg.sensorCounts）× 方向（cfg.axes）の
-% すべての組み合わせについて、GA の 21 個の λ の配置を解析する。
+% すべての組み合わせについて、GA† の 21 個の λ の配置を解析する。
 %   - 熱変位の推定（D_pred = Σ s_k ΔT_k）と実測との比較
 %   - 代表 λ（cfg.lambda.detail）の詳しい図
 %
@@ -76,10 +76,12 @@ cfg.files.sensorLocation = fullfile( ...
 %   1 行目が基準（0）になる
 expDir = fullfile(coreDir,'Experimental_Data');
 
-cfg.datasets = { ...
-    '01_heating_merged_data.csv', ...
-    '04_heating_merged_data.csv', ...
-    'merged_displacement_temperature.csv'};
+% to do あとで直す
+% cfg.datasets = { ...
+%     '01_heating_merged_data.csv', ...
+%     '04_heating_merged_data.csv', ...
+%     'merged_displacement_temperature.csv'};
+cfg.datasets = {'merged_displacement_temperature.csv'};
 
 %% 5. GA result CSV files
 %
