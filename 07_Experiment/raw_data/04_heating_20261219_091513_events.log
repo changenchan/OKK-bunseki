@@ -1,0 +1,2085 @@
+﻿2026-12-19 09:15:13.864 [     0.001s] START    session 04_heating_20261219_091513  (started 2026-12-19 09:15:13)
+2026-12-19 09:15:13.864 [     0.001s] SETTING  save_dir=C:/Users/mfg/Desktop/OKK実験結果
+2026-12-19 09:15:13.864 [     0.001s] SETTING  baud=115200  valid range -40.0..125.0 C  max jump 5.0 C  cycle gap 5.0 s  rows per file 2000
+2026-12-19 09:15:13.865 [     0.001s] SETTING  Port1: COM5  ID start 1
+2026-12-19 09:15:13.865 [     0.001s] SETTING  Port2: COM15  ID start 80
+2026-12-19 09:15:13.865 [     0.001s] SETTING  Port3: COM12  ID start 169
+2026-12-19 09:15:13.867 [     0.004s] SETTING  Port4: COM16  ID start 229
+2026-12-19 09:15:13.867 [     0.004s] SETTING  Port5: COM13  ID start 257
+2026-12-19 09:15:13.867 [     0.004s] SETTING  Port6: COM14  ID start 347
+2026-12-19 09:15:13.867 [     0.004s] SETTING  DAQ: Dev1  terminal config RSE  X_Higher=ai1, Y_Higher=ai4, X_Lower=ai0, Y_Lower=ai3, Z=ai5  rate 1000.0 Hz  1000 samples/read  scale -94.2, 132, -89, 139.9, 131.8
+2026-12-19 09:15:13.877 [     0.014s] DAQ      task started on Dev1 (RSE)
+2026-12-19 09:15:13.975 [     0.112s] PORT3    opened COM12
+2026-12-19 09:15:13.976 [     0.112s] PORT1    opened COM5
+2026-12-19 09:15:13.976 [     0.112s] PORT2    opened COM15
+2026-12-19 09:15:14.016 [     0.153s] PORT5    opened COM13
+2026-12-19 09:15:14.016 [     0.153s] PORT4    opened COM16
+2026-12-19 09:15:14.022 [     0.158s] PORT6    opened COM14
+2026-12-19 09:15:14.896 [     1.032s] FILE     writing 04_heating_20261219_091513_displacement_001.csv
+2026-12-19 09:15:16.130 [     2.266s] PORT2    synchronized with the cycle (0 lines of the cycle in progress were skipped)
+2026-12-19 09:15:16.910 [     3.046s] PORT3    synchronized with the cycle (0 lines of the cycle in progress were skipped)
+2026-12-19 09:15:17.157 [     3.294s] PORT6    synchronized with the cycle (0 lines of the cycle in progress were skipped)
+2026-12-19 09:15:17.687 [     3.823s] PORT1    synchronized with the cycle (0 lines of the cycle in progress were skipped)
+2026-12-19 09:15:19.385 [     5.522s] PORT3    first cycle: 60 sensors, positions 1-60 (ID 169-228)
+2026-12-19 09:15:19.479 [     5.615s] PORT6    first cycle: 58 sensors, positions 1-58 (ID 347-404)
+2026-12-19 09:15:19.714 [     5.851s] PORT2    first cycle: 89 sensors, positions 1-89 (ID 80-168)
+2026-12-19 09:15:20.887 [     7.024s] PORT1    first cycle: 79 sensors, positions 1-79 (ID 1-79)
+2026-12-19 09:15:24.350 [    10.487s] PORT4    synchronized with the cycle (28 lines of the cycle in progress were skipped)
+2026-12-19 09:15:24.793 [    10.930s] PORT5    synchronized with the cycle (90 lines of the cycle in progress were skipped)
+2026-12-19 09:15:25.429 [    11.566s] PORT4    first cycle: 28 sensors, positions 1-28 (ID 229-256)
+2026-12-19 09:15:28.479 [    14.615s] PORT5    first cycle: 90 sensors, positions 1-90 (ID 257-346)
+2026-12-19 09:15:28.480 [    14.617s] FILE     writing 04_heating_20261219_091513_temperature_001.csv
+2026-12-19 09:18:40.714 [   206.851s] PORT2    line rejected: "...."
+2026-12-19 09:18:52.918 [   219.055s] PORT2    line rejected: "."
+2026-12-19 09:18:55.062 [   221.199s] PORT2    no valid data for 19 s, although something is being received (wrong baud rate?)
+2026-12-19 09:19:01.534 [   227.670s] PORT2    data is arriving again
+2026-12-19 09:19:03.168 [   229.305s] PORT2    missing 36-89 (35 of 89 received)
+2026-12-19 09:19:06.781 [   232.918s] PORT2    all 89 sensors received again
+2026-12-19 09:22:21.574 [   427.710s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 09:22:31.490 [   437.626s] PORT1    all 79 sensors received again
+2026-12-19 09:22:50.917 [   457.053s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 09:23:00.845 [   466.982s] PORT1    all 79 sensors received again
+2026-12-19 09:25:08.022 [   594.158s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 09:25:17.694 [   603.831s] PORT1    all 79 sensors received again
+2026-12-19 09:27:21.241 [   727.378s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 09:27:31.018 [   737.154s] PORT3    all 60 sensors received again
+2026-12-19 09:28:30.074 [   796.210s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 09:28:39.831 [   805.968s] PORT4    all 28 sensors received again
+2026-12-19 09:28:42.637 [   808.774s] PORT6    missing 52 (57 of 58 received)
+2026-12-19 09:28:52.421 [   818.558s] PORT6    all 58 sensors received again
+2026-12-19 09:29:19.030 [   845.166s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 09:29:28.869 [   855.006s] PORT4    all 28 sensors received again
+2026-12-19 09:33:07.079 [  1073.215s] PORT6    missing 51 (57 of 58 received)
+2026-12-19 09:33:16.910 [  1083.047s] PORT6    all 58 sensors received again
+2026-12-19 09:35:38.897 [  1225.034s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 09:35:48.599 [  1234.736s] PORT3    all 60 sensors received again
+2026-12-19 09:37:16.428 [  1322.565s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 09:37:26.141 [  1332.278s] PORT3    all 60 sensors received again
+2026-12-19 09:37:35.874 [  1342.011s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 09:37:55.430 [  1361.566s] PORT3    all 60 sensors received again
+2026-12-19 09:38:49.789 [  1415.925s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 09:38:59.469 [  1425.606s] PORT1    all 79 sensors received again
+2026-12-19 09:41:55.963 [  1602.100s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 09:42:05.788 [  1611.924s] PORT6    all 58 sensors received again
+2026-12-19 09:42:54.325 [  1660.462s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 09:43:03.991 [  1670.128s] PORT2    all 89 sensors received again
+2026-12-19 09:43:32.256 [  1698.392s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 09:43:33.511 [  1699.648s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 09:43:42.082 [  1708.219s] PORT4    all 28 sensors received again
+2026-12-19 09:43:43.314 [  1709.451s] PORT1    all 79 sensors received again
+2026-12-19 09:44:13.103 [  1739.239s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 09:44:32.684 [  1758.820s] PORT6    all 58 sensors received again
+2026-12-19 09:44:45.214 [  1771.350s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 09:44:54.916 [  1781.053s] PORT3    all 60 sensors received again
+2026-12-19 09:45:39.720 [  1825.856s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 09:45:49.553 [  1835.690s] PORT4    all 28 sensors received again
+2026-12-19 09:46:10.649 [  1856.786s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 09:46:20.435 [  1866.571s] PORT6    all 58 sensors received again
+2026-12-19 09:46:30.210 [  1876.347s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 09:46:49.843 [  1895.980s] PORT6    all 58 sensors received again
+2026-12-19 09:49:16.817 [  2042.954s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 09:49:26.519 [  2052.655s] PORT6    all 58 sensors received again
+2026-12-19 09:53:12.486 [  2278.623s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 09:53:22.225 [  2288.362s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 09:53:31.982 [  2298.119s] PORT3    all 60 sensors received again
+2026-12-19 09:54:40.348 [  2366.485s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 09:54:50.042 [  2376.178s] PORT3    all 60 sensors received again
+2026-12-19 09:56:17.846 [  2463.982s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 09:56:27.630 [  2473.766s] PORT6    all 58 sensors received again
+2026-12-19 09:57:45.657 [  2551.793s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 09:57:55.442 [  2561.579s] PORT3    all 60 sensors received again
+2026-12-19 09:59:03.680 [  2629.817s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 09:59:13.430 [  2639.566s] PORT3    all 60 sensors received again
+2026-12-19 10:00:32.491 [  2718.628s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:00:42.270 [  2728.407s] PORT6    all 58 sensors received again
+2026-12-19 10:03:28.798 [  2894.934s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 10:03:38.575 [  2904.712s] PORT6    all 58 sensors received again
+2026-12-19 10:04:17.744 [  2943.880s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:04:27.549 [  2953.685s] PORT6    all 58 sensors received again
+2026-12-19 10:06:25.053 [  3071.190s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:06:34.882 [  3081.018s] PORT6    all 58 sensors received again
+2026-12-19 10:10:30.421 [  3316.558s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 10:10:40.217 [  3326.354s] PORT4    all 28 sensors received again
+2026-12-19 10:11:18.890 [  3365.027s] PORT6    missing 56 (57 of 58 received)
+2026-12-19 10:11:28.705 [  3374.842s] PORT6    all 58 sensors received again
+2026-12-19 10:14:05.532 [  3531.668s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:14:15.248 [  3541.384s] PORT6    all 58 sensors received again
+2026-12-19 10:14:44.651 [  3570.788s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:14:54.437 [  3580.573s] PORT6    all 58 sensors received again
+2026-12-19 10:15:11.419 [  3597.556s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 10:15:21.205 [  3607.342s] PORT1    all 79 sensors received again
+2026-12-19 10:15:43.387 [  3629.523s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:15:53.173 [  3639.309s] PORT6    all 58 sensors received again
+2026-12-19 10:20:51.002 [  3937.138s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 10:21:00.736 [  3946.872s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 10:21:10.510 [  3956.647s] PORT3    all 60 sensors received again
+2026-12-19 10:22:41.515 [  4047.652s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 10:22:51.317 [  4057.454s] PORT1    all 79 sensors received again
+2026-12-19 10:25:50.630 [  4236.767s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:26:00.385 [  4246.522s] PORT6    all 58 sensors received again
+2026-12-19 10:27:01.747 [  4307.884s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 10:27:11.471 [  4317.607s] PORT3    all 60 sensors received again
+2026-12-19 10:29:26.073 [  4452.209s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:29:35.863 [  4462.000s] PORT6    all 58 sensors received again
+2026-12-19 10:30:15.049 [  4501.186s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:30:24.844 [  4510.981s] PORT6    all 58 sensors received again
+2026-12-19 10:31:05.658 [  4551.795s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 10:31:15.400 [  4561.537s] PORT3    all 60 sensors received again
+2026-12-19 10:34:59.845 [  4785.982s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 10:35:09.549 [  4795.686s] PORT3    all 60 sensors received again
+2026-12-19 10:35:18.656 [  4804.792s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:35:28.457 [  4814.594s] PORT6    all 58 sensors received again
+2026-12-19 10:40:27.932 [  5114.068s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 10:40:37.717 [  5123.853s] PORT1    all 79 sensors received again
+2026-12-19 10:40:51.002 [  5137.139s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 10:41:00.882 [  5147.019s] PORT3    all 60 sensors received again
+2026-12-19 10:42:52.221 [  5258.357s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 10:43:01.999 [  5268.136s] PORT4    all 28 sensors received again
+2026-12-19 10:43:18.591 [  5284.728s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:43:28.375 [  5294.511s] PORT6    all 58 sensors received again
+2026-12-19 10:43:43.678 [  5309.815s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 10:43:53.570 [  5319.707s] PORT1    all 79 sensors received again
+2026-12-19 10:45:33.915 [  5420.051s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 10:45:43.650 [  5429.787s] PORT3    all 60 sensors received again
+2026-12-19 10:47:50.493 [  5556.630s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 10:48:00.237 [  5566.373s] PORT3    all 60 sensors received again
+2026-12-19 10:48:06.003 [  5572.140s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 10:48:15.829 [  5581.966s] PORT4    all 28 sensors received again
+2026-12-19 10:50:00.160 [  5686.296s] PORT6    missing 51 (57 of 58 received)
+2026-12-19 10:50:09.949 [  5696.085s] PORT6    all 58 sensors received again
+2026-12-19 10:50:15.024 [  5701.160s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 10:50:24.754 [  5710.890s] PORT1    all 79 sensors received again
+2026-12-19 10:51:18.568 [  5764.705s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:51:28.272 [  5774.408s] PORT6    all 58 sensors received again
+2026-12-19 10:51:47.989 [  5794.125s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:51:57.683 [  5803.820s] PORT6    all 58 sensors received again
+2026-12-19 10:52:36.865 [  5843.001s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:52:46.632 [  5852.769s] PORT6    all 58 sensors received again
+2026-12-19 10:54:44.194 [  5970.330s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 10:54:53.977 [  5980.114s] PORT6    all 58 sensors received again
+2026-12-19 10:55:28.084 [  6014.220s] PORT1    missing 72 (78 of 79 received)
+2026-12-19 10:55:37.831 [  6023.968s] PORT1    all 79 sensors received again
+2026-12-19 10:56:27.519 [  6073.656s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 10:56:37.379 [  6083.515s] PORT3    all 60 sensors received again
+2026-12-19 11:00:02.172 [  6288.309s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 11:00:11.930 [  6298.067s] PORT3    all 60 sensors received again
+2026-12-19 11:03:42.912 [  6509.048s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:03:52.617 [  6518.753s] PORT6    all 58 sensors received again
+2026-12-19 11:05:20.856 [  6606.992s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:05:30.573 [  6616.709s] PORT6    all 58 sensors received again
+2026-12-19 11:06:23.532 [  6669.668s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 11:06:29.316 [  6675.452s] PORT6    missing 56 (57 of 58 received)
+2026-12-19 11:06:33.337 [  6679.473s] PORT1    all 79 sensors received again
+2026-12-19 11:06:39.153 [  6685.290s] PORT6    all 58 sensors received again
+2026-12-19 11:08:09.998 [  6776.135s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 11:08:11.196 [  6777.333s] PORT1    missing 73 (78 of 79 received)
+2026-12-19 11:08:19.722 [  6785.859s] PORT3    all 60 sensors received again
+2026-12-19 11:08:20.956 [  6787.092s] PORT1    all 79 sensors received again
+2026-12-19 11:08:36.650 [  6802.786s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:08:46.470 [  6812.607s] PORT6    all 58 sensors received again
+2026-12-19 11:09:08.489 [  6834.626s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 11:09:18.252 [  6844.388s] PORT3    all 60 sensors received again
+2026-12-19 11:10:39.386 [  6925.523s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 11:10:49.222 [  6935.359s] PORT4    all 28 sensors received again
+2026-12-19 11:12:04.125 [  7010.261s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 11:12:13.844 [  7019.980s] PORT3    all 60 sensors received again
+2026-12-19 11:12:15.835 [  7021.972s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 11:12:25.569 [  7031.706s] PORT1    all 79 sensors received again
+2026-12-19 11:13:50.093 [  7116.229s] PORT6    missing 50 (57 of 58 received)
+2026-12-19 11:13:53.578 [  7119.715s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 11:13:59.868 [  7126.004s] PORT6    all 58 sensors received again
+2026-12-19 11:14:03.350 [  7129.487s] PORT1    all 79 sensors received again
+2026-12-19 11:18:49.739 [  7415.876s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 11:18:59.555 [  7425.692s] PORT4    all 28 sensors received again
+2026-12-19 11:21:40.267 [  7586.404s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:21:49.995 [  7596.131s] PORT6    all 58 sensors received again
+2026-12-19 11:23:50.457 [  7716.594s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 11:24:00.113 [  7726.249s] PORT1    all 79 sensors received again
+2026-12-19 11:26:03.049 [  7849.186s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 11:26:12.809 [  7858.946s] PORT3    all 60 sensors received again
+2026-12-19 11:32:20.750 [  8226.887s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 11:32:30.512 [  8236.649s] PORT2    all 89 sensors received again
+2026-12-19 11:37:06.399 [  8512.536s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 11:37:16.289 [  8522.426s] PORT3    all 60 sensors received again
+2026-12-19 11:38:16.867 [  8583.004s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 11:38:26.646 [  8592.783s] PORT4    all 28 sensors received again
+2026-12-19 11:51:12.949 [  9359.085s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:51:22.735 [  9368.872s] PORT6    all 58 sensors received again
+2026-12-19 11:53:28.926 [  9495.062s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 11:53:38.720 [  9504.857s] PORT4    all 28 sensors received again
+2026-12-19 11:53:39.878 [  9506.014s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:53:49.652 [  9515.789s] PORT6    all 58 sensors received again
+2026-12-19 11:56:07.805 [  9653.941s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 11:56:17.557 [  9663.694s] PORT3    all 60 sensors received again
+2026-12-19 11:57:15.321 [  9721.458s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 11:57:25.116 [  9731.253s] PORT6    all 58 sensors received again
+2026-12-19 11:58:34.152 [  9800.289s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 11:58:43.902 [  9810.039s] PORT3    all 60 sensors received again
+2026-12-19 11:59:21.931 [  9848.068s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 11:59:31.763 [  9857.899s] PORT4    all 28 sensors received again
+2026-12-19 12:00:21.417 [  9907.554s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:00:31.213 [  9917.349s] PORT6    all 58 sensors received again
+2026-12-19 12:04:15.591 [ 10141.727s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 12:04:25.342 [ 10151.478s] PORT3    all 60 sensors received again
+2026-12-19 12:05:34.837 [ 10220.973s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:05:44.649 [ 10230.786s] PORT6    all 58 sensors received again
+2026-12-19 12:06:33.662 [ 10279.798s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:06:43.377 [ 10289.513s] PORT6    all 58 sensors received again
+2026-12-19 12:07:20.930 [ 10327.067s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:07:30.693 [ 10336.830s] PORT3    all 60 sensors received again
+2026-12-19 12:07:50.203 [ 10356.340s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 12:07:59.992 [ 10366.129s] PORT3    all 60 sensors received again
+2026-12-19 12:09:20.110 [ 10446.247s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:09:29.917 [ 10456.053s] PORT6    all 58 sensors received again
+2026-12-19 12:10:58.033 [ 10544.169s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 12:11:07.815 [ 10553.951s] PORT6    all 58 sensors received again
+2026-12-19 12:11:44.350 [ 10590.486s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:11:54.113 [ 10600.250s] PORT3    all 60 sensors received again
+2026-12-19 12:12:36.046 [ 10642.183s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:12:45.760 [ 10651.897s] PORT6    all 58 sensors received again
+2026-12-19 12:19:47.857 [ 11073.994s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 12:19:57.623 [ 11083.759s] PORT4    all 28 sensors received again
+2026-12-19 12:23:07.335 [ 11273.472s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:23:16.996 [ 11283.132s] PORT3    all 60 sensors received again
+2026-12-19 12:23:55.975 [ 11322.111s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:24:01.557 [ 11327.693s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:24:05.762 [ 11331.898s] PORT3    all 60 sensors received again
+2026-12-19 12:24:11.359 [ 11337.496s] PORT6    all 58 sensors received again
+2026-12-19 12:24:25.265 [ 11351.401s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 12:24:35.076 [ 11361.212s] PORT3    all 60 sensors received again
+2026-12-19 12:24:44.848 [ 11370.984s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 12:24:54.523 [ 11380.660s] PORT3    all 60 sensors received again
+2026-12-19 12:25:50.602 [ 11436.738s] PORT2    missing 83 (88 of 89 received)
+2026-12-19 12:26:00.408 [ 11446.545s] PORT2    all 89 sensors received again
+2026-12-19 12:26:12.618 [ 11458.754s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:26:17.419 [ 11463.555s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 12:26:22.326 [ 11468.463s] PORT3    all 60 sensors received again
+2026-12-19 12:26:27.190 [ 11473.326s] PORT1    all 79 sensors received again
+2026-12-19 12:27:46.821 [ 11552.958s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:27:56.615 [ 11562.752s] PORT6    all 58 sensors received again
+2026-12-19 12:29:13.583 [ 11639.720s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 12:29:23.185 [ 11649.322s] PORT1    all 79 sensors received again
+2026-12-19 12:31:02.710 [ 11748.846s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:31:12.496 [ 11758.632s] PORT6    all 58 sensors received again
+2026-12-19 12:31:30.409 [ 11776.545s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 12:31:34.542 [ 11780.679s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 12:31:40.172 [ 11786.309s] PORT1    all 79 sensors received again
+2026-12-19 12:31:44.233 [ 11790.370s] PORT3    all 60 sensors received again
+2026-12-19 12:32:58.483 [ 11864.620s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 12:33:08.260 [ 11874.397s] PORT1    all 79 sensors received again
+2026-12-19 12:34:30.082 [ 11956.219s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 12:34:39.935 [ 11966.072s] PORT3    all 60 sensors received again
+2026-12-19 12:34:46.095 [ 11972.232s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 12:34:49.581 [ 11975.718s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:34:55.871 [ 11982.008s] PORT1    all 79 sensors received again
+2026-12-19 12:34:57.776 [ 11983.912s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:34:59.390 [ 11985.527s] PORT3    all 60 sensors received again
+2026-12-19 12:35:17.380 [ 12003.516s] PORT6    all 58 sensors received again
+2026-12-19 12:35:38.429 [ 12024.566s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:35:48.151 [ 12034.288s] PORT3    all 60 sensors received again
+2026-12-19 12:36:33.691 [ 12079.828s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 12:36:36.906 [ 12083.042s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 12:36:43.513 [ 12089.650s] PORT1    all 79 sensors received again
+2026-12-19 12:36:46.651 [ 12092.787s] PORT3    all 60 sensors received again
+2026-12-19 12:40:50.335 [ 12336.471s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:41:00.224 [ 12346.361s] PORT6    all 58 sensors received again
+2026-12-19 12:41:29.554 [ 12375.691s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:41:39.321 [ 12385.458s] PORT6    all 58 sensors received again
+2026-12-19 12:41:49.116 [ 12395.252s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:41:56.549 [ 12402.686s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 12:41:58.912 [ 12405.049s] PORT6    all 58 sensors received again
+2026-12-19 12:42:06.334 [ 12412.470s] PORT1    all 79 sensors received again
+2026-12-19 12:42:38.203 [ 12444.340s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:42:47.904 [ 12454.040s] PORT6    all 58 sensors received again
+2026-12-19 12:43:27.084 [ 12493.220s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:43:36.857 [ 12502.993s] PORT6    all 58 sensors received again
+2026-12-19 12:44:05.748 [ 12531.884s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 12:44:15.442 [ 12541.579s] PORT3    all 60 sensors received again
+2026-12-19 12:44:54.441 [ 12580.578s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 12:44:58.084 [ 12584.221s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 12:45:04.199 [ 12590.335s] PORT3    all 60 sensors received again
+2026-12-19 12:45:07.864 [ 12594.001s] PORT4    all 28 sensors received again
+2026-12-19 12:46:12.555 [ 12658.692s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 12:46:22.227 [ 12668.364s] PORT3    all 60 sensors received again
+2026-12-19 12:48:40.455 [ 12806.592s] PORT6    missing 51 (57 of 58 received)
+2026-12-19 12:48:50.265 [ 12816.402s] PORT6    all 58 sensors received again
+2026-12-19 12:52:15.924 [ 13022.060s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:52:25.716 [ 13031.853s] PORT6    all 58 sensors received again
+2026-12-19 12:52:52.425 [ 13058.562s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:53:02.238 [ 13068.375s] PORT3    all 60 sensors received again
+2026-12-19 12:53:14.680 [ 13080.816s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 12:53:24.494 [ 13090.631s] PORT6    all 58 sensors received again
+2026-12-19 12:53:45.783 [ 13111.920s] PORT5    missing 83 (89 of 90 received)
+2026-12-19 12:53:55.567 [ 13121.704s] PORT5    all 90 sensors received again
+2026-12-19 12:54:59.225 [ 13185.362s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 12:55:09.074 [ 13195.210s] PORT3    all 60 sensors received again
+2026-12-19 12:56:56.357 [ 13302.494s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 12:57:06.100 [ 13312.237s] PORT3    all 60 sensors received again
+2026-12-19 12:57:35.335 [ 13341.472s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 12:57:35.834 [ 13341.970s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 12:57:39.139 [ 13345.276s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:57:45.119 [ 13351.256s] PORT3    all 60 sensors received again
+2026-12-19 12:57:45.566 [ 13351.702s] PORT1    all 79 sensors received again
+2026-12-19 12:57:48.943 [ 13355.080s] PORT6    all 58 sensors received again
+2026-12-19 12:57:52.820 [ 13358.957s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 12:57:58.781 [ 13364.917s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 12:58:02.622 [ 13368.758s] PORT4    all 28 sensors received again
+2026-12-19 12:58:05.074 [ 13371.211s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 12:58:08.539 [ 13374.676s] PORT6    all 58 sensors received again
+2026-12-19 12:58:14.861 [ 13380.997s] PORT1    all 79 sensors received again
+2026-12-19 12:59:21.040 [ 13447.177s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 12:59:30.919 [ 13457.055s] PORT4    all 28 sensors received again
+2026-12-19 13:03:07.095 [ 13673.231s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 13:03:16.732 [ 13682.868s] PORT3    all 60 sensors received again
+2026-12-19 13:03:51.305 [ 13717.442s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 13:04:01.118 [ 13727.255s] PORT6    all 58 sensors received again
+2026-12-19 13:04:36.485 [ 13762.622s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 13:04:46.187 [ 13772.324s] PORT1    all 79 sensors received again
+2026-12-19 13:07:42.281 [ 13948.417s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 13:07:52.057 [ 13958.194s] PORT1    all 79 sensors received again
+2026-12-19 13:10:42.672 [ 14128.808s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:10:52.489 [ 14138.625s] PORT6    all 58 sensors received again
+2026-12-19 13:11:34.396 [ 14180.533s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 13:11:44.057 [ 14190.193s] PORT3    all 60 sensors received again
+2026-12-19 13:12:45.590 [ 14251.727s] PORT1    missing 72 (78 of 79 received)
+2026-12-19 13:12:55.396 [ 14261.533s] PORT1    all 79 sensors received again
+2026-12-19 13:14:07.329 [ 14333.466s] PORT2    missing 83 (88 of 89 received)
+2026-12-19 13:14:17.029 [ 14343.166s] PORT2    all 89 sensors received again
+2026-12-19 13:14:59.199 [ 14385.335s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 13:15:08.914 [ 14395.051s] PORT3    all 60 sensors received again
+2026-12-19 13:21:33.936 [ 14780.073s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 13:21:38.848 [ 14784.985s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:21:39.067 [ 14785.204s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 13:21:43.612 [ 14789.748s] PORT1    all 79 sensors received again
+2026-12-19 13:21:48.677 [ 14794.813s] PORT6    all 58 sensors received again
+2026-12-19 13:21:48.843 [ 14794.980s] PORT3    all 60 sensors received again
+2026-12-19 13:25:30.228 [ 15016.364s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 13:25:40.086 [ 15026.223s] PORT4    all 28 sensors received again
+2026-12-19 13:27:31.457 [ 15137.594s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:27:41.255 [ 15147.392s] PORT6    all 58 sensors received again
+2026-12-19 13:27:55.504 [ 15161.640s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 13:28:05.315 [ 15171.451s] PORT1    all 79 sensors received again
+2026-12-19 13:29:48.568 [ 15274.705s] PORT6    missing 54 (57 of 58 received)
+2026-12-19 13:29:58.371 [ 15284.508s] PORT6    all 58 sensors received again
+2026-12-19 13:30:08.171 [ 15294.308s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:30:17.932 [ 15304.069s] PORT6    all 58 sensors received again
+2026-12-19 13:32:51.557 [ 15457.693s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 13:33:01.402 [ 15467.539s] PORT4    all 28 sensors received again
+2026-12-19 13:35:25.551 [ 15611.688s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 13:35:35.218 [ 15621.354s] PORT1    all 79 sensors received again
+2026-12-19 13:37:42.426 [ 15748.562s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 13:37:52.256 [ 15758.393s] PORT1    all 79 sensors received again
+2026-12-19 13:39:22.367 [ 15848.503s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 13:39:32.089 [ 15858.226s] PORT3    all 60 sensors received again
+2026-12-19 13:41:29.220 [ 15975.356s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 13:41:38.878 [ 15985.015s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 13:41:48.650 [ 15994.787s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 13:41:58.418 [ 16004.555s] PORT3    all 60 sensors received again
+2026-12-19 13:42:08.194 [ 16014.331s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 13:42:17.940 [ 16024.076s] PORT3    all 60 sensors received again
+2026-12-19 13:42:22.783 [ 16028.920s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:42:32.536 [ 16038.672s] PORT6    all 58 sensors received again
+2026-12-19 13:42:52.242 [ 16058.379s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:43:01.913 [ 16068.049s] PORT6    all 58 sensors received again
+2026-12-19 13:43:09.429 [ 16075.565s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 13:43:19.252 [ 16085.388s] PORT4    all 28 sensors received again
+2026-12-19 13:45:38.616 [ 16224.752s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:45:48.441 [ 16234.578s] PORT6    all 58 sensors received again
+2026-12-19 13:46:30.672 [ 16276.809s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 13:46:40.439 [ 16286.576s] PORT1    all 79 sensors received again
+2026-12-19 13:47:39.802 [ 16345.939s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 13:47:49.577 [ 16355.714s] PORT3    all 60 sensors received again
+2026-12-19 13:48:25.155 [ 16391.291s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:48:34.955 [ 16401.092s] PORT6    all 58 sensors received again
+2026-12-19 13:51:21.442 [ 16567.579s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:51:31.226 [ 16577.362s] PORT6    all 58 sensors received again
+2026-12-19 13:53:58.186 [ 16724.323s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 13:54:07.916 [ 16734.052s] PORT6    all 58 sensors received again
+2026-12-19 13:54:27.540 [ 16753.676s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 13:54:37.324 [ 16763.461s] PORT6    all 58 sensors received again
+2026-12-19 13:55:28.049 [ 16814.186s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 13:55:37.767 [ 16823.903s] PORT3    all 60 sensors received again
+2026-12-19 13:56:04.266 [ 16850.403s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 13:56:14.073 [ 16860.210s] PORT4    all 28 sensors received again
+2026-12-19 13:58:03.080 [ 16969.217s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:58:12.806 [ 16978.942s] PORT6    all 58 sensors received again
+2026-12-19 13:59:01.792 [ 17027.929s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 13:59:11.567 [ 17037.704s] PORT6    all 58 sensors received again
+2026-12-19 14:04:15.649 [ 17340.734s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 14:04:25.480 [ 17350.566s] PORT4    all 28 sensors received again
+2026-12-19 14:09:39.499 [ 17664.584s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:09:49.289 [ 17674.375s] PORT6    all 58 sensors received again
+2026-12-19 14:12:16.279 [ 17821.365s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 14:12:26.014 [ 17831.099s] PORT4    all 28 sensors received again
+2026-12-19 14:18:18.595 [ 18183.681s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:18:28.364 [ 18193.449s] PORT6    all 58 sensors received again
+2026-12-19 14:20:50.766 [ 18335.851s] PORT3    missing 53 (59 of 60 received)
+2026-12-19 14:21:00.545 [ 18345.631s] PORT3    all 60 sensors received again
+2026-12-19 14:23:07.302 [ 18472.388s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 14:23:17.189 [ 18482.274s] PORT3    all 60 sensors received again
+2026-12-19 14:23:32.540 [ 18497.625s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 14:23:42.320 [ 18507.406s] PORT1    all 79 sensors received again
+2026-12-19 14:24:16.324 [ 18541.409s] PORT2    missing 83 (88 of 89 received)
+2026-12-19 14:24:21.019 [ 18546.104s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:24:26.184 [ 18551.269s] PORT2    all 89 sensors received again
+2026-12-19 14:24:30.819 [ 18555.904s] PORT6    all 58 sensors received again
+2026-12-19 14:24:41.033 [ 18566.118s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 14:24:50.800 [ 18575.886s] PORT1    all 79 sensors received again
+2026-12-19 14:26:22.462 [ 18667.547s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 14:26:32.149 [ 18677.234s] PORT3    all 60 sensors received again
+2026-12-19 14:27:59.965 [ 18765.050s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 14:28:09.707 [ 18774.793s] PORT3    all 60 sensors received again
+2026-12-19 14:28:55.486 [ 18820.572s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 14:29:05.256 [ 18830.341s] PORT1    all 79 sensors received again
+2026-12-19 14:30:24.822 [ 18909.907s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 14:30:34.623 [ 18919.708s] PORT4    all 28 sensors received again
+2026-12-19 14:31:34.561 [ 18979.646s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 14:31:44.342 [ 18989.428s] PORT3    all 60 sensors received again
+2026-12-19 14:32:11.055 [ 19016.140s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 14:32:20.840 [ 19025.925s] PORT1    all 79 sensors received again
+2026-12-19 14:33:31.163 [ 19096.248s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 14:33:40.948 [ 19106.033s] PORT4    all 28 sensors received again
+2026-12-19 14:34:57.682 [ 19182.768s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:35:07.411 [ 19192.496s] PORT6    all 58 sensors received again
+2026-12-19 14:40:30.668 [ 19515.754s] FILE     switched to file number 002
+2026-12-19 14:40:31.540 [ 19516.625s] FILE     writing 04_heating_20261219_091513_displacement_002.csv
+2026-12-19 14:40:40.418 [ 19525.504s] FILE     writing 04_heating_20261219_091513_temperature_002.csv
+2026-12-19 14:41:48.990 [ 19594.076s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:41:58.777 [ 19603.863s] PORT6    all 58 sensors received again
+2026-12-19 14:43:17.128 [ 19682.213s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:43:26.923 [ 19692.009s] PORT6    all 58 sensors received again
+2026-12-19 14:43:55.443 [ 19720.529s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 14:43:55.969 [ 19721.054s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 14:44:05.242 [ 19730.327s] PORT1    all 79 sensors received again
+2026-12-19 14:44:05.652 [ 19730.737s] PORT3    all 60 sensors received again
+2026-12-19 14:45:23.685 [ 19808.770s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 14:45:33.498 [ 19818.583s] PORT3    all 60 sensors received again
+2026-12-19 14:45:52.812 [ 19837.897s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 14:45:53.846 [ 19838.931s] PORT6    missing 54 (57 of 58 received)
+2026-12-19 14:46:02.679 [ 19847.764s] PORT1    all 79 sensors received again
+2026-12-19 14:46:03.655 [ 19848.741s] PORT6    all 58 sensors received again
+2026-12-19 14:46:51.464 [ 19896.550s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 14:47:01.301 [ 19906.386s] PORT3    all 60 sensors received again
+2026-12-19 14:47:34.530 [ 19939.615s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 14:47:44.344 [ 19949.429s] PORT4    all 28 sensors received again
+2026-12-19 14:51:53.831 [ 20198.916s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 14:52:03.607 [ 20208.692s] PORT3    all 60 sensors received again
+2026-12-19 14:52:15.823 [ 20220.908s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 14:52:25.648 [ 20230.734s] PORT6    all 58 sensors received again
+2026-12-19 14:55:25.497 [ 20410.582s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 14:55:35.309 [ 20420.394s] PORT2    all 89 sensors received again
+2026-12-19 14:55:59.399 [ 20444.484s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 14:56:09.296 [ 20454.381s] PORT1    all 79 sensors received again
+2026-12-19 14:56:26.946 [ 20472.031s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 14:56:36.711 [ 20481.796s] PORT3    all 60 sensors received again
+2026-12-19 14:58:04.479 [ 20569.565s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 14:58:14.370 [ 20579.455s] PORT3    all 60 sensors received again
+2026-12-19 14:59:56.173 [ 20681.258s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 15:00:05.979 [ 20691.064s] PORT6    all 58 sensors received again
+2026-12-19 15:00:50.410 [ 20735.495s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:01:00.079 [ 20745.164s] PORT3    all 60 sensors received again
+2026-12-19 15:02:11.207 [ 20816.292s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 15:02:20.989 [ 20826.074s] PORT1    all 79 sensors received again
+2026-12-19 15:05:03.913 [ 20988.999s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:05:13.692 [ 20998.778s] PORT3    all 60 sensors received again
+2026-12-19 15:05:23.432 [ 21008.518s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:05:33.182 [ 21018.267s] PORT3    all 60 sensors received again
+2026-12-19 15:06:08.352 [ 21053.437s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 15:06:18.184 [ 21063.270s] PORT6    all 58 sensors received again
+2026-12-19 15:09:04.655 [ 21229.740s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 15:09:14.435 [ 21239.520s] PORT6    all 58 sensors received again
+2026-12-19 15:11:09.303 [ 21354.388s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 15:11:19.102 [ 21364.187s] PORT1    all 79 sensors received again
+2026-12-19 15:11:31.581 [ 21376.667s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 15:11:41.358 [ 21386.443s] PORT6    all 58 sensors received again
+2026-12-19 15:12:22.867 [ 21427.953s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 15:12:32.610 [ 21437.695s] PORT3    all 60 sensors received again
+2026-12-19 15:14:57.297 [ 21582.382s] PORT6    missing 56 (57 of 58 received)
+2026-12-19 15:15:07.039 [ 21592.125s] PORT6    all 58 sensors received again
+2026-12-19 15:15:16.935 [ 21602.021s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 15:15:26.673 [ 21611.758s] PORT6    all 58 sensors received again
+2026-12-19 15:16:49.947 [ 21695.033s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 15:16:59.753 [ 21704.839s] PORT4    all 28 sensors received again
+2026-12-19 15:17:35.080 [ 21740.165s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:17:44.757 [ 21749.843s] PORT3    all 60 sensors received again
+2026-12-19 15:17:55.988 [ 21761.074s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 15:18:05.837 [ 21770.922s] PORT2    all 89 sensors received again
+2026-12-19 15:18:43.371 [ 21808.457s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 15:18:53.006 [ 21818.092s] PORT3    all 60 sensors received again
+2026-12-19 15:18:58.965 [ 21824.050s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 15:19:08.654 [ 21833.740s] PORT1    all 79 sensors received again
+2026-12-19 15:19:27.862 [ 21852.947s] PORT5    missing 86 (89 of 90 received)
+2026-12-19 15:19:37.572 [ 21862.657s] PORT5    all 90 sensors received again
+2026-12-19 15:22:13.591 [ 22018.677s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 15:22:23.402 [ 22028.487s] PORT4    all 28 sensors received again
+2026-12-19 15:25:03.717 [ 22188.803s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 15:25:13.486 [ 22198.571s] PORT3    all 60 sensors received again
+2026-12-19 15:25:23.255 [ 22208.340s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:25:32.963 [ 22218.048s] PORT3    all 60 sensors received again
+2026-12-19 15:28:18.746 [ 22383.831s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 15:28:28.496 [ 22393.581s] PORT3    all 60 sensors received again
+2026-12-19 15:28:38.268 [ 22403.353s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:28:48.042 [ 22413.128s] PORT3    all 60 sensors received again
+2026-12-19 15:29:56.330 [ 22481.415s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 15:30:06.060 [ 22491.145s] PORT3    all 60 sensors received again
+2026-12-19 15:30:15.789 [ 22500.874s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:30:25.563 [ 22510.649s] PORT3    all 60 sensors received again
+2026-12-19 15:34:28.503 [ 22753.589s] PORT5    missing 86 (89 of 90 received)
+2026-12-19 15:34:38.150 [ 22763.235s] PORT5    all 90 sensors received again
+2026-12-19 15:35:27.907 [ 22812.992s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 15:35:37.714 [ 22822.799s] PORT3    all 60 sensors received again
+2026-12-19 15:36:25.688 [ 22870.774s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 15:36:35.542 [ 22880.627s] PORT1    all 79 sensors received again
+2026-12-19 15:36:55.693 [ 22900.779s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:37:05.503 [ 22910.588s] PORT3    all 60 sensors received again
+2026-12-19 15:38:58.388 [ 23023.474s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 15:39:08.224 [ 23033.309s] PORT2    all 89 sensors received again
+2026-12-19 15:39:23.317 [ 23048.402s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 15:39:33.129 [ 23058.214s] PORT4    all 28 sensors received again
+2026-12-19 15:40:16.700 [ 23101.785s] PORT2    missing 83 (88 of 89 received)
+2026-12-19 15:40:26.515 [ 23111.600s] PORT2    all 89 sensors received again
+2026-12-19 15:43:46.131 [ 23311.216s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 15:43:55.726 [ 23320.811s] PORT1    all 79 sensors received again
+2026-12-19 15:44:43.954 [ 23369.039s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 15:44:53.635 [ 23378.721s] PORT3    all 60 sensors received again
+2026-12-19 15:45:32.730 [ 23417.816s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 15:45:42.440 [ 23427.525s] PORT3    all 60 sensors received again
+2026-12-19 15:50:15.521 [ 23700.606s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 15:50:25.266 [ 23710.352s] PORT3    all 60 sensors received again
+2026-12-19 15:51:53.083 [ 23798.168s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 15:52:02.883 [ 23807.968s] PORT3    all 60 sensors received again
+2026-12-19 15:52:30.065 [ 23835.151s] PORT6    missing 54 (57 of 58 received)
+2026-12-19 15:52:39.866 [ 23844.951s] PORT6    all 58 sensors received again
+2026-12-19 15:55:16.516 [ 24001.602s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 15:55:26.301 [ 24011.386s] PORT6    all 58 sensors received again
+2026-12-19 15:56:29.237 [ 24074.322s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 15:56:38.973 [ 24084.059s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 15:56:48.655 [ 24093.741s] PORT1    all 79 sensors received again
+2026-12-19 15:58:22.609 [ 24187.694s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 15:58:32.400 [ 24197.485s] PORT6    all 58 sensors received again
+2026-12-19 15:59:21.769 [ 24246.854s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 15:59:31.572 [ 24256.658s] PORT3    all 60 sensors received again
+2026-12-19 15:59:41.273 [ 24266.358s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 15:59:51.090 [ 24276.176s] PORT3    all 60 sensors received again
+2026-12-19 16:00:49.566 [ 24334.651s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 16:00:59.312 [ 24344.397s] PORT3    all 60 sensors received again
+2026-12-19 16:02:40.851 [ 24445.936s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 16:02:50.651 [ 24455.736s] PORT1    all 79 sensors received again
+2026-12-19 16:02:56.345 [ 24461.431s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:03:06.111 [ 24471.196s] PORT3    all 60 sensors received again
+2026-12-19 16:03:26.233 [ 24491.318s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 16:03:36.062 [ 24501.147s] PORT6    all 58 sensors received again
+2026-12-19 16:03:59.130 [ 24524.215s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 16:04:08.895 [ 24533.980s] PORT1    all 79 sensors received again
+2026-12-19 16:04:24.132 [ 24549.218s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 16:04:33.927 [ 24559.012s] PORT3    all 60 sensors received again
+2026-12-19 16:05:52.001 [ 24637.086s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 16:06:01.679 [ 24646.764s] PORT3    all 60 sensors received again
+2026-12-19 16:07:09.977 [ 24715.063s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 16:07:19.800 [ 24724.886s] PORT3    all 60 sensors received again
+2026-12-19 16:09:21.940 [ 24847.025s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 16:09:31.746 [ 24856.831s] PORT1    all 79 sensors received again
+2026-12-19 16:12:54.346 [ 25059.431s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:13:03.676 [ 25068.761s] PORT2    missing 83 (88 of 89 received)
+2026-12-19 16:13:04.125 [ 25069.210s] PORT6    all 58 sensors received again
+2026-12-19 16:13:13.467 [ 25078.552s] PORT2    all 89 sensors received again
+2026-12-19 16:15:17.728 [ 25202.813s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 16:15:27.499 [ 25212.585s] PORT3    all 60 sensors received again
+2026-12-19 16:16:25.994 [ 25271.079s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:16:35.758 [ 25280.844s] PORT3    all 60 sensors received again
+2026-12-19 16:16:39.626 [ 25284.711s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:16:49.383 [ 25294.468s] PORT6    all 58 sensors received again
+2026-12-19 16:17:14.765 [ 25319.851s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 16:17:24.547 [ 25329.633s] PORT3    all 60 sensors received again
+2026-12-19 16:20:54.277 [ 25539.362s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:21:04.026 [ 25549.111s] PORT6    all 58 sensors received again
+2026-12-19 16:21:08.890 [ 25553.975s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:21:13.834 [ 25558.920s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:21:18.660 [ 25563.745s] PORT3    all 60 sensors received again
+2026-12-19 16:21:23.656 [ 25568.741s] PORT6    all 58 sensors received again
+2026-12-19 16:22:05.239 [ 25610.325s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 16:22:14.935 [ 25620.020s] PORT1    all 79 sensors received again
+2026-12-19 16:22:52.032 [ 25657.118s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 16:22:56.212 [ 25661.298s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 16:23:01.797 [ 25666.882s] PORT4    all 28 sensors received again
+2026-12-19 16:23:05.963 [ 25671.048s] PORT3    all 60 sensors received again
+2026-12-19 16:23:11.395 [ 25676.480s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:23:40.743 [ 25705.828s] PORT6    all 58 sensors received again
+2026-12-19 16:24:53.226 [ 25778.311s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:25:03.016 [ 25788.101s] PORT3    all 60 sensors received again
+2026-12-19 16:25:28.476 [ 25813.561s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:25:38.298 [ 25823.383s] PORT6    all 58 sensors received again
+2026-12-19 16:26:09.670 [ 25854.755s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 16:26:19.519 [ 25864.604s] PORT1    all 79 sensors received again
+2026-12-19 16:27:29.327 [ 25934.412s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:27:39.098 [ 25944.183s] PORT3    all 60 sensors received again
+2026-12-19 16:28:18.095 [ 25983.181s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 16:28:27.856 [ 25992.941s] PORT3    all 60 sensors received again
+2026-12-19 16:28:46.218 [ 26011.303s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 16:28:56.158 [ 26021.243s] PORT1    all 79 sensors received again
+2026-12-19 16:31:51.351 [ 26196.436s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 16:32:01.171 [ 26206.256s] PORT4    all 28 sensors received again
+2026-12-19 16:34:48.205 [ 26373.290s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 16:34:58.007 [ 26383.092s] PORT1    all 79 sensors received again
+2026-12-19 16:35:07.843 [ 26392.928s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 16:35:17.605 [ 26402.690s] PORT3    all 60 sensors received again
+2026-12-19 16:37:04.836 [ 26509.921s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:37:14.626 [ 26519.712s] PORT3    all 60 sensors received again
+2026-12-19 16:37:33.279 [ 26538.364s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:37:43.085 [ 26548.170s] PORT6    all 58 sensors received again
+2026-12-19 16:42:07.508 [ 26812.593s] PORT6    missing 54 (57 of 58 received)
+2026-12-19 16:42:17.486 [ 26822.571s] PORT6    all 58 sensors received again
+2026-12-19 16:43:16.086 [ 26881.171s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 16:43:25.886 [ 26890.972s] PORT6    all 58 sensors received again
+2026-12-19 16:44:04.328 [ 26929.413s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:44:14.099 [ 26939.184s] PORT3    all 60 sensors received again
+2026-12-19 16:44:36.273 [ 26961.359s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 16:44:46.090 [ 26971.175s] PORT4    all 28 sensors received again
+2026-12-19 16:45:41.829 [ 27026.914s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 16:45:51.708 [ 27036.794s] PORT3    all 60 sensors received again
+2026-12-19 16:46:02.607 [ 27047.692s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 16:46:12.392 [ 27057.477s] PORT6    all 58 sensors received again
+2026-12-19 16:50:58.754 [ 27343.839s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 16:51:08.560 [ 27353.645s] PORT4    all 28 sensors received again
+2026-12-19 16:51:33.046 [ 27378.132s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:51:42.781 [ 27387.867s] PORT3    all 60 sensors received again
+2026-12-19 16:58:52.019 [ 27817.104s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 16:59:01.752 [ 27826.837s] PORT3    all 60 sensors received again
+2026-12-19 16:59:45.193 [ 27870.278s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 16:59:54.883 [ 27879.969s] PORT1    all 79 sensors received again
+2026-12-19 17:02:44.837 [ 28049.922s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 17:02:54.647 [ 28059.732s] PORT4    all 28 sensors received again
+2026-12-19 17:06:30.529 [ 28275.615s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 17:06:40.254 [ 28285.339s] PORT3    all 60 sensors received again
+2026-12-19 17:12:47.756 [ 28652.842s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 17:12:57.563 [ 28662.649s] PORT1    all 79 sensors received again
+2026-12-19 17:13:28.036 [ 28693.121s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 17:13:37.829 [ 28702.914s] PORT6    all 58 sensors received again
+2026-12-19 17:14:30.934 [ 28756.019s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 17:14:40.757 [ 28765.842s] PORT4    all 28 sensors received again
+2026-12-19 17:15:34.236 [ 28819.322s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 17:15:43.912 [ 28828.997s] PORT1    all 79 sensors received again
+2026-12-19 17:15:53.714 [ 28838.799s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 17:16:03.517 [ 28848.602s] PORT1    all 79 sensors received again
+2026-12-19 17:16:24.347 [ 28869.432s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 17:16:34.159 [ 28879.245s] PORT6    all 58 sensors received again
+2026-12-19 17:16:38.448 [ 28883.533s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 17:16:48.253 [ 28893.338s] PORT4    all 28 sensors received again
+2026-12-19 17:17:33.858 [ 28938.943s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 17:17:43.608 [ 28948.693s] PORT3    all 60 sensors received again
+2026-12-19 17:18:00.919 [ 28966.004s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 17:18:10.660 [ 28975.745s] PORT1    all 79 sensors received again
+2026-12-19 17:18:51.244 [ 29016.329s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 17:19:01.031 [ 29026.116s] PORT6    all 58 sensors received again
+2026-12-19 17:22:05.407 [ 29210.493s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 17:22:07.204 [ 29212.289s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 17:22:15.289 [ 29220.374s] PORT1    all 79 sensors received again
+2026-12-19 17:22:16.931 [ 29222.016s] PORT6    all 58 sensors received again
+2026-12-19 17:22:36.286 [ 29241.371s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 17:22:46.000 [ 29251.085s] PORT3    all 60 sensors received again
+2026-12-19 17:23:44.540 [ 29309.625s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 17:23:54.303 [ 29319.388s] PORT3    all 60 sensors received again
+2026-12-19 17:24:22.406 [ 29347.491s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 17:24:23.665 [ 29348.751s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 17:24:32.175 [ 29357.261s] PORT1    all 79 sensors received again
+2026-12-19 17:24:33.325 [ 29358.410s] PORT3    all 60 sensors received again
+2026-12-19 17:28:14.745 [ 29579.830s] PORT4    missing 22 (27 of 28 received)
+2026-12-19 17:28:24.533 [ 29589.618s] PORT4    all 28 sensors received again
+2026-12-19 17:32:53.573 [ 29858.658s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 17:33:03.395 [ 29868.480s] PORT6    all 58 sensors received again
+2026-12-19 17:33:29.832 [ 29894.917s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 17:33:39.602 [ 29904.687s] PORT3    all 60 sensors received again
+2026-12-19 17:35:26.259 [ 30011.344s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 17:35:36.057 [ 30021.142s] PORT4    all 28 sensors received again
+2026-12-19 17:35:59.692 [ 30044.777s] PORT6    missing 51 (57 of 58 received)
+2026-12-19 17:36:09.516 [ 30054.602s] PORT6    all 58 sensors received again
+2026-12-19 17:37:14.200 [ 30119.285s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 17:37:23.979 [ 30129.064s] PORT3    all 60 sensors received again
+2026-12-19 17:40:00.814 [ 30285.900s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 17:40:10.630 [ 30295.715s] PORT4    all 28 sensors received again
+2026-12-19 17:41:59.092 [ 30404.177s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 17:42:08.819 [ 30413.904s] PORT1    all 79 sensors received again
+2026-12-19 17:43:30.250 [ 30495.335s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 17:43:40.034 [ 30505.119s] PORT6    all 58 sensors received again
+2026-12-19 17:44:03.907 [ 30528.993s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 17:44:13.627 [ 30538.713s] PORT3    all 60 sensors received again
+2026-12-19 17:47:28.782 [ 30733.867s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 17:47:35.163 [ 30740.248s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 17:47:38.523 [ 30743.608s] PORT3    all 60 sensors received again
+2026-12-19 17:47:44.920 [ 30750.005s] PORT6    all 58 sensors received again
+2026-12-19 17:51:49.763 [ 30994.848s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 17:51:59.540 [ 31004.625s] PORT6    all 58 sensors received again
+2026-12-19 17:54:06.876 [ 31131.961s] PORT6    missing 54 (57 of 58 received)
+2026-12-19 17:54:16.661 [ 31141.746s] PORT6    all 58 sensors received again
+2026-12-19 17:55:26.766 [ 31211.851s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 17:55:36.516 [ 31221.601s] PORT3    all 60 sensors received again
+2026-12-19 17:56:25.273 [ 31270.358s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 17:56:35.038 [ 31280.123s] PORT3    all 60 sensors received again
+2026-12-19 17:57:23.913 [ 31328.999s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 17:57:33.604 [ 31338.689s] PORT3    all 60 sensors received again
+2026-12-19 18:01:37.548 [ 31582.633s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 18:01:47.205 [ 31592.290s] PORT3    all 60 sensors received again
+2026-12-19 18:04:22.021 [ 31747.106s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 18:04:31.853 [ 31756.938s] PORT4    all 28 sensors received again
+2026-12-19 18:04:41.722 [ 31766.808s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 18:04:51.458 [ 31776.543s] PORT4    all 28 sensors received again
+2026-12-19 18:09:06.214 [ 32031.300s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 18:09:15.955 [ 32041.040s] PORT3    all 60 sensors received again
+2026-12-19 18:10:04.829 [ 32089.914s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 18:10:14.483 [ 32099.568s] PORT3    all 60 sensors received again
+2026-12-19 18:13:25.753 [ 32290.838s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 18:13:35.596 [ 32300.681s] PORT2    all 89 sensors received again
+2026-12-19 18:15:04.947 [ 32390.032s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 18:15:14.804 [ 32399.889s] PORT1    all 79 sensors received again
+2026-12-19 18:16:38.586 [ 32483.671s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:16:48.296 [ 32493.381s] PORT6    all 58 sensors received again
+2026-12-19 18:17:43.284 [ 32548.369s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 18:17:52.975 [ 32558.060s] PORT3    all 60 sensors received again
+2026-12-19 18:22:15.465 [ 32820.550s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 18:22:25.373 [ 32830.458s] PORT1    all 79 sensors received again
+2026-12-19 18:23:39.667 [ 32904.753s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:23:49.439 [ 32914.525s] PORT6    all 58 sensors received again
+2026-12-19 18:30:14.802 [ 33299.887s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 18:30:24.601 [ 33309.686s] PORT1    all 79 sensors received again
+2026-12-19 18:32:11.432 [ 33416.518s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 18:32:21.159 [ 33426.244s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 18:32:30.963 [ 33436.048s] PORT3    all 60 sensors received again
+2026-12-19 18:37:43.204 [ 33748.290s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 18:37:52.885 [ 33757.970s] PORT3    all 60 sensors received again
+2026-12-19 18:38:22.175 [ 33787.260s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 18:38:31.894 [ 33796.980s] PORT3    all 60 sensors received again
+2026-12-19 18:39:01.272 [ 33826.357s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 18:39:10.927 [ 33836.012s] PORT3    all 60 sensors received again
+2026-12-19 18:39:22.769 [ 33847.855s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 18:39:29.714 [ 33854.799s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:39:32.541 [ 33857.626s] PORT1    all 79 sensors received again
+2026-12-19 18:39:39.550 [ 33864.635s] PORT6    all 58 sensors received again
+2026-12-19 18:43:54.172 [ 34119.257s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:44:03.967 [ 34129.052s] PORT6    all 58 sensors received again
+2026-12-19 18:44:42.614 [ 34167.699s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 18:44:52.356 [ 34177.442s] PORT3    all 60 sensors received again
+2026-12-19 18:50:25.965 [ 34511.050s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:50:35.754 [ 34520.839s] PORT6    all 58 sensors received again
+2026-12-19 18:51:12.830 [ 34557.916s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 18:51:22.612 [ 34567.697s] PORT3    all 60 sensors received again
+2026-12-19 18:51:32.329 [ 34577.414s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 18:51:42.099 [ 34587.184s] PORT3    all 60 sensors received again
+2026-12-19 18:52:03.896 [ 34608.982s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:52:13.681 [ 34618.766s] PORT6    all 58 sensors received again
+2026-12-19 18:53:12.510 [ 34677.595s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:53:22.269 [ 34687.354s] PORT6    all 58 sensors received again
+2026-12-19 18:56:38.203 [ 34883.288s] PORT6    missing 51 (57 of 58 received)
+2026-12-19 18:56:47.955 [ 34893.040s] PORT6    all 58 sensors received again
+2026-12-19 18:57:07.509 [ 34912.594s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 18:57:17.339 [ 34922.424s] PORT6    all 58 sensors received again
+2026-12-19 19:00:24.789 [ 35109.874s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 19:00:34.685 [ 35119.770s] PORT1    all 79 sensors received again
+2026-12-19 19:00:48.486 [ 35133.571s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 19:00:58.128 [ 35143.213s] PORT3    all 60 sensors received again
+2026-12-19 19:03:05.005 [ 35270.090s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 19:03:14.737 [ 35279.822s] PORT3    all 60 sensors received again
+2026-12-19 19:03:19.802 [ 35284.887s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:03:29.539 [ 35294.625s] PORT6    all 58 sensors received again
+2026-12-19 19:05:27.067 [ 35412.152s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:05:36.882 [ 35421.967s] PORT6    all 58 sensors received again
+2026-12-19 19:06:06.237 [ 35451.322s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:06:16.020 [ 35461.105s] PORT6    all 58 sensors received again
+2026-12-19 19:08:23.632 [ 35588.717s] PORT2    missing 85 (88 of 89 received)
+2026-12-19 19:08:33.409 [ 35598.494s] PORT2    all 89 sensors received again
+2026-12-19 19:09:41.732 [ 35666.817s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:09:51.508 [ 35676.593s] PORT6    all 58 sensors received again
+2026-12-19 19:12:50.366 [ 35855.451s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 19:13:00.106 [ 35865.191s] PORT3    all 60 sensors received again
+2026-12-19 19:14:35.603 [ 35960.689s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:14:45.340 [ 35970.425s] PORT6    all 58 sensors received again
+2026-12-19 19:15:04.950 [ 35990.036s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:15:14.723 [ 35999.809s] PORT6    all 58 sensors received again
+2026-12-19 19:16:15.134 [ 36060.219s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 19:16:24.905 [ 36069.990s] PORT3    all 60 sensors received again
+2026-12-19 19:18:11.124 [ 36176.210s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 19:18:20.896 [ 36185.981s] PORT1    all 79 sensors received again
+2026-12-19 19:19:58.750 [ 36283.835s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 19:20:08.550 [ 36293.635s] PORT1    all 79 sensors received again
+2026-12-19 19:20:28.070 [ 36313.156s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 19:20:37.921 [ 36323.006s] PORT1    all 79 sensors received again
+2026-12-19 19:22:55.090 [ 36460.175s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 19:23:04.874 [ 36469.959s] PORT3    all 60 sensors received again
+2026-12-19 19:23:14.630 [ 36479.715s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 19:23:24.376 [ 36489.462s] PORT3    all 60 sensors received again
+2026-12-19 19:25:11.680 [ 36596.765s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 19:25:12.217 [ 36597.303s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:25:21.466 [ 36606.551s] PORT3    all 60 sensors received again
+2026-12-19 19:25:22.027 [ 36607.112s] PORT6    all 58 sensors received again
+2026-12-19 19:28:26.825 [ 36791.910s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 19:28:36.568 [ 36801.653s] PORT3    all 60 sensors received again
+2026-12-19 19:31:01.072 [ 36946.157s] PORT5    missing 85 (89 of 90 received)
+2026-12-19 19:31:10.811 [ 36955.897s] PORT5    all 90 sensors received again
+2026-12-19 19:32:32.017 [ 37037.102s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 19:32:41.898 [ 37046.983s] PORT1    all 79 sensors received again
+2026-12-19 19:33:00.044 [ 37065.130s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 19:33:09.733 [ 37074.818s] PORT3    all 60 sensors received again
+2026-12-19 19:34:20.718 [ 37145.803s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:34:30.544 [ 37155.630s] PORT6    all 58 sensors received again
+2026-12-19 19:38:14.449 [ 37379.534s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 19:38:24.281 [ 37389.366s] PORT1    all 79 sensors received again
+2026-12-19 19:39:49.697 [ 37474.782s] PORT3    missing 53 (59 of 60 received)
+2026-12-19 19:39:59.476 [ 37484.561s] PORT3    all 60 sensors received again
+2026-12-19 19:40:21.648 [ 37506.733s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 19:40:31.391 [ 37516.476s] PORT1    all 79 sensors received again
+2026-12-19 19:42:30.554 [ 37635.640s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:42:40.344 [ 37645.429s] PORT6    all 58 sensors received again
+2026-12-19 19:45:21.403 [ 37806.488s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 19:45:31.154 [ 37816.239s] PORT3    all 60 sensors received again
+2026-12-19 19:46:05.940 [ 37851.026s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:46:15.746 [ 37860.832s] PORT6    all 58 sensors received again
+2026-12-19 19:50:04.387 [ 38089.472s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 19:50:08.704 [ 38093.789s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 19:50:14.104 [ 38099.189s] PORT3    all 60 sensors received again
+2026-12-19 19:50:18.383 [ 38103.468s] PORT1    all 79 sensors received again
+2026-12-19 19:54:25.529 [ 38350.614s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:54:35.281 [ 38360.366s] PORT6    all 58 sensors received again
+2026-12-19 19:56:44.310 [ 38489.395s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 19:56:54.069 [ 38499.154s] PORT3    all 60 sensors received again
+2026-12-19 19:57:41.423 [ 38546.509s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 19:57:51.136 [ 38556.221s] PORT6    all 58 sensors received again
+2026-12-19 19:58:51.158 [ 38616.244s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 19:59:00.986 [ 38626.071s] PORT3    all 60 sensors received again
+2026-12-19 19:59:06.701 [ 38631.786s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 19:59:16.531 [ 38641.616s] PORT4    all 28 sensors received again
+2026-12-19 20:05:39.041 [ 39024.126s] FILE     switched to file number 003
+2026-12-19 20:05:39.734 [ 39024.819s] FILE     writing 04_heating_20261219_091513_displacement_003.csv
+2026-12-19 20:05:48.789 [ 39033.874s] FILE     writing 04_heating_20261219_091513_temperature_003.csv
+2026-12-19 20:10:23.386 [ 39308.471s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 20:10:33.196 [ 39318.281s] PORT4    all 28 sensors received again
+2026-12-19 20:12:19.613 [ 39424.698s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 20:12:29.406 [ 39434.491s] PORT2    all 89 sensors received again
+2026-12-19 20:12:48.969 [ 39454.055s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 20:12:58.884 [ 39463.969s] PORT2    all 89 sensors received again
+2026-12-19 20:15:38.741 [ 39623.827s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 20:15:48.580 [ 39633.666s] PORT6    all 58 sensors received again
+2026-12-19 20:16:53.690 [ 39698.775s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 20:17:03.500 [ 39708.586s] PORT2    all 89 sensors received again
+2026-12-19 20:18:15.474 [ 39780.559s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 20:18:25.271 [ 39790.357s] PORT6    all 58 sensors received again
+2026-12-19 20:19:14.324 [ 39839.409s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 20:19:24.029 [ 39849.114s] PORT6    all 58 sensors received again
+2026-12-19 20:19:39.818 [ 39864.904s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 20:19:49.605 [ 39874.690s] PORT3    all 60 sensors received again
+2026-12-19 20:21:56.320 [ 40001.406s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 20:22:06.130 [ 40011.215s] PORT1    all 79 sensors received again
+2026-12-19 20:22:20.433 [ 40025.518s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 20:22:30.121 [ 40035.206s] PORT6    all 58 sensors received again
+2026-12-19 20:24:08.073 [ 40133.158s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 20:24:17.912 [ 40142.997s] PORT6    all 58 sensors received again
+2026-12-19 20:29:15.327 [ 40440.412s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 20:29:25.223 [ 40450.308s] PORT3    all 60 sensors received again
+2026-12-19 20:30:04.125 [ 40489.210s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 20:30:13.911 [ 40498.996s] PORT3    all 60 sensors received again
+2026-12-19 20:30:52.930 [ 40538.016s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 20:31:02.809 [ 40547.895s] PORT3    all 60 sensors received again
+2026-12-19 20:32:23.282 [ 40628.368s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 20:32:33.072 [ 40638.158s] PORT2    all 89 sensors received again
+2026-12-19 20:33:19.219 [ 40684.304s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 20:33:28.989 [ 40694.074s] PORT3    all 60 sensors received again
+2026-12-19 20:38:49.588 [ 41014.674s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 20:38:59.419 [ 41024.504s] PORT6    all 58 sensors received again
+2026-12-19 20:42:09.464 [ 41214.549s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 20:42:19.390 [ 41224.475s] PORT1    all 79 sensors received again
+2026-12-19 20:42:25.690 [ 41230.775s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 20:42:35.518 [ 41240.604s] PORT4    all 28 sensors received again
+2026-12-19 20:44:22.610 [ 41347.695s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 20:44:32.451 [ 41357.536s] PORT6    all 58 sensors received again
+2026-12-19 20:45:32.035 [ 41417.120s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 20:45:41.844 [ 41426.930s] PORT4    all 28 sensors received again
+2026-12-19 20:48:40.896 [ 41605.981s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 20:48:50.610 [ 41615.695s] PORT1    all 79 sensors received again
+2026-12-19 20:54:56.785 [ 41981.870s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 20:55:06.417 [ 41991.503s] PORT3    all 60 sensors received again
+2026-12-19 20:59:37.584 [ 42262.669s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 20:59:46.104 [ 42271.189s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 20:59:47.372 [ 42272.457s] PORT2    all 89 sensors received again
+2026-12-19 20:59:55.890 [ 42280.976s] PORT1    all 79 sensors received again
+2026-12-19 21:02:49.487 [ 42454.572s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:02:59.166 [ 42464.252s] PORT6    all 58 sensors received again
+2026-12-19 21:11:12.202 [ 42957.287s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 21:11:22.024 [ 42967.110s] PORT3    all 60 sensors received again
+2026-12-19 21:12:27.283 [ 43032.368s] PORT6    missing 56 (57 of 58 received)
+2026-12-19 21:12:37.061 [ 43042.146s] PORT6    all 58 sensors received again
+2026-12-19 21:15:36.696 [ 43221.781s] PORT4    missing 25 (27 of 28 received)
+2026-12-19 21:15:43.167 [ 43228.252s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:15:46.528 [ 43231.613s] PORT4    all 28 sensors received again
+2026-12-19 21:15:52.963 [ 43238.048s] PORT6    all 58 sensors received again
+2026-12-19 21:16:53.488 [ 43298.573s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 21:17:03.188 [ 43308.273s] PORT1    all 79 sensors received again
+2026-12-19 21:22:48.224 [ 43653.309s] PORT4    missing 26 (27 of 28 received)
+2026-12-19 21:22:58.061 [ 43663.146s] PORT4    all 28 sensors received again
+2026-12-19 21:24:22.284 [ 43747.369s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:24:32.079 [ 43757.164s] PORT6    all 58 sensors received again
+2026-12-19 21:25:44.757 [ 43829.842s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 21:25:54.581 [ 43839.667s] PORT4    all 28 sensors received again
+2026-12-19 21:28:26.292 [ 43991.377s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 21:28:36.012 [ 44001.097s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 21:28:45.813 [ 44010.899s] PORT3    all 60 sensors received again
+2026-12-19 21:29:24.824 [ 44049.910s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 21:29:34.601 [ 44059.686s] PORT3    all 60 sensors received again
+2026-12-19 21:30:23.486 [ 44108.571s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 21:30:33.194 [ 44118.279s] PORT3    all 60 sensors received again
+2026-12-19 21:31:03.862 [ 44148.947s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 21:31:13.655 [ 44158.740s] PORT6    all 58 sensors received again
+2026-12-19 21:36:34.153 [ 44479.239s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 21:36:43.789 [ 44488.875s] PORT3    all 60 sensors received again
+2026-12-19 21:40:02.581 [ 44687.666s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 21:40:04.614 [ 44689.699s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 21:40:12.416 [ 44697.501s] PORT1    all 79 sensors received again
+2026-12-19 21:40:14.423 [ 44699.508s] PORT2    all 89 sensors received again
+2026-12-19 21:41:26.737 [ 44771.823s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 21:41:36.509 [ 44781.594s] PORT3    all 60 sensors received again
+2026-12-19 21:42:09.941 [ 44815.027s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:42:19.684 [ 44824.770s] PORT6    all 58 sensors received again
+2026-12-19 21:43:43.294 [ 44908.379s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 21:43:53.067 [ 44918.152s] PORT3    all 60 sensors received again
+2026-12-19 21:47:03.778 [ 45108.864s] PORT6    missing 53 (57 of 58 received)
+2026-12-19 21:47:13.551 [ 45118.636s] PORT6    all 58 sensors received again
+2026-12-19 21:48:06.785 [ 45171.870s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 21:48:16.483 [ 45181.568s] PORT3    all 60 sensors received again
+2026-12-19 21:48:41.701 [ 45206.786s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:48:43.272 [ 45208.357s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 21:48:51.489 [ 45216.574s] PORT6    all 58 sensors received again
+2026-12-19 21:48:53.165 [ 45218.250s] PORT2    all 89 sensors received again
+2026-12-19 21:49:00.651 [ 45225.736s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 21:49:10.418 [ 45235.503s] PORT1    all 79 sensors received again
+2026-12-19 21:49:46.492 [ 45271.577s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 21:49:56.386 [ 45281.472s] PORT4    all 28 sensors received again
+2026-12-19 21:51:18.417 [ 45363.502s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:51:28.206 [ 45373.291s] PORT6    all 58 sensors received again
+2026-12-19 21:51:41.358 [ 45386.443s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 21:51:51.153 [ 45396.238s] PORT3    all 60 sensors received again
+2026-12-19 21:53:09.119 [ 45474.204s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 21:53:18.922 [ 45484.007s] PORT3    all 60 sensors received again
+2026-12-19 21:53:38.505 [ 45503.590s] PORT3    missing 56 (59 of 60 received)
+2026-12-19 21:53:48.192 [ 45513.278s] PORT3    all 60 sensors received again
+2026-12-19 21:54:21.145 [ 45546.230s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 21:54:30.973 [ 45556.058s] PORT4    all 28 sensors received again
+2026-12-19 21:57:50.225 [ 45755.310s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 21:58:00.043 [ 45765.128s] PORT6    all 58 sensors received again
+2026-12-19 21:59:07.351 [ 45832.436s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 21:59:16.968 [ 45842.054s] PORT1    all 79 sensors received again
+2026-12-19 22:02:22.849 [ 46027.935s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 22:02:32.684 [ 46037.769s] PORT1    all 79 sensors received again
+2026-12-19 22:02:35.025 [ 46040.110s] PORT3    missing 57 (59 of 60 received)
+2026-12-19 22:02:44.743 [ 46049.828s] PORT3    all 60 sensors received again
+2026-12-19 22:03:11.935 [ 46077.020s] PORT1    missing 76 (78 of 79 received)
+2026-12-19 22:03:21.577 [ 46086.662s] PORT1    all 79 sensors received again
+2026-12-19 22:05:50.108 [ 46235.194s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 22:05:59.872 [ 46244.958s] PORT3    all 60 sensors received again
+2026-12-19 22:07:15.988 [ 46321.073s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 22:07:25.789 [ 46330.874s] PORT4    all 28 sensors received again
+2026-12-19 22:11:13.384 [ 46558.469s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 22:11:23.190 [ 46568.276s] PORT6    all 58 sensors received again
+2026-12-19 22:12:12.164 [ 46617.249s] PORT6    missing 56 (57 of 58 received)
+2026-12-19 22:12:21.995 [ 46627.081s] PORT6    all 58 sensors received again
+2026-12-19 22:16:24.196 [ 46869.281s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 22:16:33.994 [ 46879.079s] PORT1    all 79 sensors received again
+2026-12-19 22:18:21.290 [ 46986.375s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 22:18:31.044 [ 46996.129s] PORT3    all 60 sensors received again
+2026-12-19 22:23:33.474 [ 47298.559s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 22:23:43.279 [ 47308.364s] PORT3    all 60 sensors received again
+2026-12-19 22:24:35.681 [ 47360.766s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 22:24:45.430 [ 47370.515s] PORT4    all 28 sensors received again
+2026-12-19 22:25:05.074 [ 47390.159s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 22:25:14.877 [ 47399.962s] PORT4    all 28 sensors received again
+2026-12-19 22:30:29.211 [ 47714.296s] PORT6    missing 54 (57 of 58 received)
+2026-12-19 22:30:38.985 [ 47724.070s] PORT6    all 58 sensors received again
+2026-12-19 22:32:20.367 [ 47825.452s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 22:32:30.069 [ 47835.155s] PORT3    all 60 sensors received again
+2026-12-19 22:33:35.338 [ 47900.423s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 22:33:45.092 [ 47910.178s] PORT6    all 58 sensors received again
+2026-12-19 22:35:38.791 [ 48023.877s] PORT1    missing 75 (78 of 79 received)
+2026-12-19 22:35:48.480 [ 48033.566s] PORT1    all 79 sensors received again
+2026-12-19 22:45:30.497 [ 48615.582s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 22:45:40.249 [ 48625.334s] PORT3    all 60 sensors received again
+2026-12-19 22:47:18.076 [ 48723.162s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 22:47:27.855 [ 48732.941s] PORT6    all 58 sensors received again
+2026-12-19 22:49:05.889 [ 48830.974s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 22:49:15.659 [ 48840.744s] PORT6    all 58 sensors received again
+2026-12-19 22:51:22.966 [ 48968.051s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 22:51:32.770 [ 48977.855s] PORT6    all 58 sensors received again
+2026-12-19 22:53:10.731 [ 49075.817s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 22:53:20.504 [ 49085.589s] PORT6    all 58 sensors received again
+2026-12-19 22:54:30.531 [ 49155.616s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 22:54:40.359 [ 49165.444s] PORT4    all 28 sensors received again
+2026-12-19 22:56:53.408 [ 49298.493s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 22:57:03.144 [ 49308.229s] PORT3    all 60 sensors received again
+2026-12-19 22:57:42.844 [ 49347.929s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 22:57:52.660 [ 49357.745s] PORT2    all 89 sensors received again
+2026-12-19 22:58:40.726 [ 49405.811s] PORT3    missing 54 (59 of 60 received)
+2026-12-19 22:58:50.478 [ 49415.563s] PORT3    all 60 sensors received again
+2026-12-19 22:59:34.586 [ 49459.671s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 22:59:44.445 [ 49469.530s] PORT4    all 28 sensors received again
+2026-12-19 23:01:42.073 [ 49587.158s] PORT4    missing 24 (27 of 28 received)
+2026-12-19 23:01:51.887 [ 49596.973s] PORT4    all 28 sensors received again
+2026-12-19 23:05:32.620 [ 49817.705s] PORT2    missing 84 (88 of 89 received)
+2026-12-19 23:05:42.387 [ 49827.472s] PORT2    all 89 sensors received again
+2026-12-19 23:06:43.758 [ 49888.843s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 23:06:53.493 [ 49898.578s] PORT6    all 58 sensors received again
+2026-12-19 23:07:03.277 [ 49908.362s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 23:07:13.072 [ 49918.158s] PORT6    all 58 sensors received again
+2026-12-19 23:07:54.812 [ 49959.898s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 23:08:04.613 [ 49969.698s] PORT4    all 28 sensors received again
+2026-12-19 23:14:36.782 [ 50361.867s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 23:14:46.556 [ 50371.641s] PORT3    all 60 sensors received again
+2026-12-19 23:16:34.670 [ 50479.755s] PORT4    missing 23 (27 of 28 received)
+2026-12-19 23:16:44.467 [ 50489.553s] PORT4    all 28 sensors received again
+2026-12-19 23:19:57.163 [ 50682.248s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 23:20:06.919 [ 50692.004s] PORT6    all 58 sensors received again
+2026-12-19 23:26:38.738 [ 51083.823s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 23:26:48.462 [ 51093.547s] PORT6    all 58 sensors received again
+2026-12-19 23:28:35.803 [ 51200.888s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 23:28:45.587 [ 51210.672s] PORT3    all 60 sensors received again
+2026-12-19 23:33:22.044 [ 51487.129s] PORT1    missing 77 (78 of 79 received)
+2026-12-19 23:33:38.209 [ 51503.295s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 23:33:41.745 [ 51506.830s] PORT1    all 79 sensors received again
+2026-12-19 23:33:48.012 [ 51513.098s] PORT3    all 60 sensors received again
+2026-12-19 23:36:55.842 [ 51700.927s] PORT6    missing 52 (57 of 58 received)
+2026-12-19 23:37:05.610 [ 51710.695s] PORT6    all 58 sensors received again
+2026-12-19 23:42:58.214 [ 52063.299s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 23:43:08.015 [ 52073.100s] PORT6    all 58 sensors received again
+2026-12-19 23:44:55.801 [ 52180.887s] PORT6    missing 55 (57 of 58 received)
+2026-12-19 23:45:05.545 [ 52190.630s] PORT6    all 58 sensors received again
+2026-12-19 23:49:05.521 [ 52430.607s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 23:49:15.336 [ 52440.421s] PORT2    all 89 sensors received again
+2026-12-19 23:51:50.953 [ 52596.038s] PORT3    missing 55 (59 of 60 received)
+2026-12-19 23:52:00.638 [ 52605.723s] PORT3    all 60 sensors received again
+2026-12-19 23:54:18.668 [ 52743.753s] PORT2    missing 87 (88 of 89 received)
+2026-12-19 23:54:28.493 [ 52753.579s] PORT2    all 89 sensors received again
+2026-12-19 23:54:33.794 [ 52758.879s] PORT1    missing 73 (78 of 79 received)
+2026-12-19 23:54:43.601 [ 52768.687s] PORT1    all 79 sensors received again
+2026-12-19 23:57:48.019 [ 52953.104s] PORT5    missing 83 (89 of 90 received)
+2026-12-19 23:57:57.779 [ 52962.864s] PORT5    all 90 sensors received again
+2026-12-19 23:59:00.182 [ 53025.267s] PORT3    missing 58 (59 of 60 received)
+2026-12-19 23:59:09.894 [ 53034.979s] PORT3    all 60 sensors received again
+2026-12-20 00:02:14.032 [ 53219.117s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:02:23.853 [ 53228.938s] PORT6    all 58 sensors received again
+2026-12-20 00:03:51.993 [ 53317.078s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:04:01.803 [ 53326.888s] PORT6    all 58 sensors received again
+2026-12-20 00:05:08.634 [ 53393.719s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 00:05:18.370 [ 53403.456s] PORT5    all 90 sensors received again
+2026-12-20 00:07:17.761 [ 53522.846s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 00:07:27.423 [ 53532.509s] PORT3    all 60 sensors received again
+2026-12-20 00:09:24.482 [ 53649.567s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 00:09:34.252 [ 53659.338s] PORT3    all 60 sensors received again
+2026-12-20 00:10:17.712 [ 53702.797s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 00:10:27.559 [ 53712.644s] PORT2    all 89 sensors received again
+2026-12-20 00:11:11.736 [ 53756.821s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 00:11:21.527 [ 53766.612s] PORT1    all 79 sensors received again
+2026-12-20 00:11:45.793 [ 53790.879s] PORT2    missing 86 (88 of 89 received)
+2026-12-20 00:11:55.612 [ 53800.697s] PORT2    all 89 sensors received again
+2026-12-20 00:12:11.556 [ 53816.641s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:12:21.345 [ 53826.430s] PORT6    all 58 sensors received again
+2026-12-20 00:15:11.293 [ 53996.379s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 00:15:21.092 [ 54006.177s] PORT2    all 89 sensors received again
+2026-12-20 00:15:30.837 [ 54015.922s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 00:15:40.660 [ 54025.745s] PORT2    all 89 sensors received again
+2026-12-20 00:16:55.686 [ 54100.771s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:17:05.443 [ 54110.528s] PORT6    all 58 sensors received again
+2026-12-20 00:17:34.803 [ 54139.888s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:17:44.657 [ 54149.742s] PORT6    all 58 sensors received again
+2026-12-20 00:17:54.370 [ 54159.455s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 00:18:01.608 [ 54166.693s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 00:18:04.175 [ 54169.260s] PORT6    all 58 sensors received again
+2026-12-20 00:18:11.352 [ 54176.437s] PORT3    all 60 sensors received again
+2026-12-20 00:18:13.973 [ 54179.059s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:18:23.813 [ 54188.898s] PORT6    all 58 sensors received again
+2026-12-20 00:19:51.922 [ 54277.008s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:20:01.746 [ 54286.831s] PORT6    all 58 sensors received again
+2026-12-20 00:20:27.905 [ 54312.991s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 00:20:37.678 [ 54322.764s] PORT3    all 60 sensors received again
+2026-12-20 00:22:31.700 [ 54436.785s] PORT2    missing 83 (88 of 89 received)
+2026-12-20 00:22:41.479 [ 54446.564s] PORT2    all 89 sensors received again
+2026-12-20 00:24:06.648 [ 54531.734s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:24:16.402 [ 54541.487s] PORT6    all 58 sensors received again
+2026-12-20 00:24:45.806 [ 54570.891s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 00:24:55.647 [ 54580.732s] PORT6    all 58 sensors received again
+2026-12-20 00:26:02.138 [ 54647.223s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 00:26:11.802 [ 54656.887s] PORT1    all 79 sensors received again
+2026-12-20 00:27:27.394 [ 54732.479s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 00:27:37.149 [ 54742.234s] PORT3    all 60 sensors received again
+2026-12-20 00:29:39.672 [ 54864.757s] PORT6    missing 51 (57 of 58 received)
+2026-12-20 00:29:49.478 [ 54874.563s] PORT6    all 58 sensors received again
+2026-12-20 00:30:13.236 [ 54898.322s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 00:30:22.998 [ 54908.084s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 00:30:32.743 [ 54917.828s] PORT3    all 60 sensors received again
+2026-12-20 00:32:45.332 [ 55050.417s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 00:32:55.182 [ 55060.267s] PORT4    all 28 sensors received again
+2026-12-20 00:33:54.317 [ 55119.403s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:34:04.096 [ 55129.182s] PORT6    all 58 sensors received again
+2026-12-20 00:35:05.957 [ 55191.042s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 00:35:15.704 [ 55200.790s] PORT3    all 60 sensors received again
+2026-12-20 00:35:42.180 [ 55227.266s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 00:35:51.863 [ 55236.948s] PORT6    all 58 sensors received again
+2026-12-20 00:39:07.864 [ 55432.949s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 00:39:17.679 [ 55442.765s] PORT4    all 28 sensors received again
+2026-12-20 00:40:06.600 [ 55491.685s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:40:16.319 [ 55501.405s] PORT6    all 58 sensors received again
+2026-12-20 00:51:52.931 [ 56198.017s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 00:52:02.756 [ 56207.841s] PORT4    all 28 sensors received again
+2026-12-20 00:52:56.279 [ 56261.364s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 00:53:06.084 [ 56271.169s] PORT1    all 79 sensors received again
+2026-12-20 00:57:44.384 [ 56549.470s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:57:54.168 [ 56559.253s] PORT6    all 58 sensors received again
+2026-12-20 00:58:43.176 [ 56608.262s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 00:58:52.944 [ 56618.029s] PORT6    all 58 sensors received again
+2026-12-20 01:04:16.269 [ 56941.355s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 01:04:25.976 [ 56951.061s] PORT6    all 58 sensors received again
+2026-12-20 01:04:40.694 [ 56965.779s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 01:04:50.484 [ 56975.570s] PORT1    all 79 sensors received again
+2026-12-20 01:05:00.401 [ 56985.487s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 01:05:00.978 [ 56986.064s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 01:05:10.143 [ 56995.228s] PORT1    all 79 sensors received again
+2026-12-20 01:05:10.725 [ 56995.811s] PORT3    all 60 sensors received again
+2026-12-20 01:06:38.071 [ 57083.156s] PORT1    missing 73 (78 of 79 received)
+2026-12-20 01:06:47.930 [ 57093.015s] PORT1    all 79 sensors received again
+2026-12-20 01:07:14.939 [ 57120.025s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 01:07:24.744 [ 57129.829s] PORT4    all 28 sensors received again
+2026-12-20 01:17:53.148 [ 57758.233s] PORT1    missing 73 (78 of 79 received)
+2026-12-20 01:18:01.486 [ 57766.571s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 01:18:02.906 [ 57767.991s] PORT1    all 79 sensors received again
+2026-12-20 01:18:11.259 [ 57776.345s] PORT3    all 60 sensors received again
+2026-12-20 01:18:32.287 [ 57797.372s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 01:18:42.198 [ 57807.283s] PORT1    all 79 sensors received again
+2026-12-20 01:19:19.456 [ 57844.541s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 01:19:29.241 [ 57854.327s] PORT3    all 60 sensors received again
+2026-12-20 01:19:46.816 [ 57871.902s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 01:19:56.547 [ 57881.632s] PORT6    all 58 sensors received again
+2026-12-20 01:20:27.739 [ 57912.824s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 01:20:37.530 [ 57922.616s] PORT3    all 60 sensors received again
+2026-12-20 01:24:02.379 [ 58127.464s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 01:24:12.170 [ 58137.256s] PORT3    all 60 sensors received again
+2026-12-20 01:26:58.078 [ 58303.163s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 01:27:07.743 [ 58312.828s] PORT3    all 60 sensors received again
+2026-12-20 01:27:27.156 [ 58332.241s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 01:27:36.956 [ 58342.041s] PORT6    all 58 sensors received again
+2026-12-20 01:30:32.622 [ 58517.707s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 01:30:42.392 [ 58527.477s] PORT3    all 60 sensors received again
+2026-12-20 01:30:52.055 [ 58537.140s] FILE     switched to file number 004
+2026-12-20 01:30:52.643 [ 58537.729s] FILE     writing 04_heating_20261219_091513_displacement_004.csv
+2026-12-20 01:31:01.825 [ 58546.910s] FILE     writing 04_heating_20261219_091513_temperature_004.csv
+2026-12-20 01:31:16.853 [ 58561.938s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 01:31:26.664 [ 58571.749s] PORT4    all 28 sensors received again
+2026-12-20 01:31:40.910 [ 58585.995s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 01:31:50.672 [ 58595.757s] PORT3    all 60 sensors received again
+2026-12-20 01:34:18.556 [ 58743.642s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 01:34:28.387 [ 58753.473s] PORT6    all 58 sensors received again
+2026-12-20 01:35:10.303 [ 58795.388s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 01:35:20.069 [ 58805.154s] PORT1    all 79 sensors received again
+2026-12-20 01:36:43.347 [ 58888.433s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 01:36:53.082 [ 58898.168s] PORT3    all 60 sensors received again
+2026-12-20 01:38:11.122 [ 58976.207s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 01:38:20.876 [ 58985.961s] PORT3    all 60 sensors received again
+2026-12-20 01:41:05.942 [ 59151.028s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 01:41:15.595 [ 59160.680s] PORT5    all 90 sensors received again
+2026-12-20 01:43:58.488 [ 59323.573s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 01:44:08.242 [ 59333.327s] PORT1    all 79 sensors received again
+2026-12-20 01:44:25.905 [ 59350.990s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 01:44:35.709 [ 59360.794s] PORT6    all 58 sensors received again
+2026-12-20 01:47:12.454 [ 59517.540s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 01:47:22.275 [ 59527.360s] PORT6    all 58 sensors received again
+2026-12-20 01:47:43.579 [ 59548.664s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 01:47:53.279 [ 59558.365s] PORT1    all 79 sensors received again
+2026-12-20 01:48:01.427 [ 59566.512s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 01:48:11.225 [ 59576.310s] PORT6    all 58 sensors received again
+2026-12-20 01:48:46.006 [ 59611.091s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 01:48:55.762 [ 59620.847s] PORT5    all 90 sensors received again
+2026-12-20 01:54:49.319 [ 59974.405s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 01:54:59.164 [ 59984.249s] PORT4    all 28 sensors received again
+2026-12-20 01:55:02.648 [ 59987.734s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 01:55:12.420 [ 59997.505s] PORT6    all 58 sensors received again
+2026-12-20 01:56:22.005 [ 60067.091s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 01:56:31.770 [ 60076.855s] PORT1    all 79 sensors received again
+2026-12-20 01:59:24.001 [ 60249.086s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 01:59:33.784 [ 60258.869s] PORT4    all 28 sensors received again
+2026-12-20 02:01:54.056 [ 60399.142s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:02:13.641 [ 60418.727s] PORT6    all 58 sensors received again
+2026-12-20 02:03:41.793 [ 60506.879s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:03:51.585 [ 60516.671s] PORT6    all 58 sensors received again
+2026-12-20 02:04:01.485 [ 60526.570s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 02:04:11.164 [ 60536.249s] PORT6    all 58 sensors received again
+2026-12-20 02:05:58.950 [ 60644.035s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:06:08.731 [ 60653.816s] PORT6    all 58 sensors received again
+2026-12-20 02:07:12.382 [ 60717.467s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 02:07:22.188 [ 60727.274s] PORT5    all 90 sensors received again
+2026-12-20 02:07:46.810 [ 60751.895s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 02:07:56.666 [ 60761.752s] PORT1    all 79 sensors received again
+2026-12-20 02:10:52.064 [ 60937.149s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 02:11:01.879 [ 60946.964s] PORT3    all 60 sensors received again
+2026-12-20 02:11:41.700 [ 60986.785s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 02:11:51.391 [ 60996.476s] PORT1    all 79 sensors received again
+2026-12-20 02:14:06.767 [ 61131.852s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 02:14:16.593 [ 61141.679s] PORT4    all 28 sensors received again
+2026-12-20 02:15:53.080 [ 61238.165s] PORT2    missing 83 (88 of 89 received)
+2026-12-20 02:16:02.763 [ 61247.848s] PORT2    all 89 sensors received again
+2026-12-20 02:17:41.950 [ 61347.035s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 02:17:51.575 [ 61356.661s] PORT3    all 60 sensors received again
+2026-12-20 02:18:08.458 [ 61373.543s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 02:18:18.234 [ 61383.319s] PORT5    all 90 sensors received again
+2026-12-20 02:18:30.605 [ 61395.690s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 02:18:40.358 [ 61405.443s] PORT3    all 60 sensors received again
+2026-12-20 02:19:40.967 [ 61466.052s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 02:19:50.765 [ 61475.850s] PORT1    all 79 sensors received again
+2026-12-20 02:20:01.448 [ 61486.534s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:20:11.221 [ 61496.307s] PORT6    all 58 sensors received again
+2026-12-20 02:20:30.763 [ 61515.848s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:20:40.533 [ 61525.618s] PORT6    all 58 sensors received again
+2026-12-20 02:21:00.237 [ 61545.323s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:21:09.975 [ 61555.060s] PORT6    all 58 sensors received again
+2026-12-20 02:28:06.182 [ 61971.268s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 02:28:15.950 [ 61981.035s] PORT3    all 60 sensors received again
+2026-12-20 02:28:46.119 [ 62011.205s] PORT2    missing 83 (88 of 89 received)
+2026-12-20 02:28:55.876 [ 62020.962s] PORT2    all 89 sensors received again
+2026-12-20 02:30:16.887 [ 62101.972s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 02:30:26.725 [ 62111.811s] PORT1    all 79 sensors received again
+2026-12-20 02:34:33.252 [ 62358.337s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:34:43.006 [ 62368.092s] PORT6    all 58 sensors received again
+2026-12-20 02:38:18.524 [ 62583.609s] PORT6    missing 51 (57 of 58 received)
+2026-12-20 02:38:28.294 [ 62593.379s] PORT6    all 58 sensors received again
+2026-12-20 02:38:59.870 [ 62624.955s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 02:39:09.615 [ 62634.700s] PORT3    all 60 sensors received again
+2026-12-20 02:42:43.051 [ 62848.137s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 02:42:52.751 [ 62857.836s] PORT6    all 58 sensors received again
+2026-12-20 02:43:12.757 [ 62877.843s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 02:43:22.563 [ 62887.648s] PORT4    all 28 sensors received again
+2026-12-20 02:43:42.741 [ 62907.826s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 02:43:52.507 [ 62917.592s] PORT3    all 60 sensors received again
+2026-12-20 02:44:02.238 [ 62927.324s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 02:44:11.584 [ 62936.670s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 02:44:12.039 [ 62937.124s] PORT3    all 60 sensors received again
+2026-12-20 02:44:21.419 [ 62946.505s] PORT4    all 28 sensors received again
+2026-12-20 02:51:01.801 [ 63346.887s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 02:51:11.541 [ 63356.626s] PORT3    all 60 sensors received again
+2026-12-20 02:51:40.838 [ 63385.923s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 02:51:50.579 [ 63395.664s] PORT3    all 60 sensors received again
+2026-12-20 02:56:16.043 [ 63661.128s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:56:25.832 [ 63670.917s] PORT6    all 58 sensors received again
+2026-12-20 02:57:05.033 [ 63710.118s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 02:57:14.813 [ 63719.898s] PORT6    all 58 sensors received again
+2026-12-20 02:57:26.163 [ 63731.248s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 02:57:35.996 [ 63741.082s] PORT4    all 28 sensors received again
+2026-12-20 03:01:19.725 [ 63964.811s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:01:29.515 [ 63974.600s] PORT6    all 58 sensors received again
+2026-12-20 03:01:45.630 [ 63990.715s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 03:01:55.555 [ 64000.641s] PORT3    all 60 sensors received again
+2026-12-20 03:01:58.917 [ 64004.003s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:02:08.688 [ 64013.773s] PORT6    all 58 sensors received again
+2026-12-20 03:03:13.454 [ 64078.539s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 03:03:23.245 [ 64088.331s] PORT3    all 60 sensors received again
+2026-12-20 03:09:19.731 [ 64444.817s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:09:29.544 [ 64454.629s] PORT6    all 58 sensors received again
+2026-12-20 03:09:53.431 [ 64478.517s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 03:10:03.205 [ 64488.290s] PORT3    all 60 sensors received again
+2026-12-20 03:10:57.703 [ 64542.788s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:11:00.262 [ 64545.348s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 03:11:07.496 [ 64552.581s] PORT6    all 58 sensors received again
+2026-12-20 03:11:10.148 [ 64555.233s] PORT4    all 28 sensors received again
+2026-12-20 03:15:15.385 [ 64800.470s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 03:15:25.135 [ 64810.220s] PORT3    all 60 sensors received again
+2026-12-20 03:16:01.449 [ 64846.534s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:16:11.160 [ 64856.245s] PORT6    all 58 sensors received again
+2026-12-20 03:17:31.985 [ 64937.070s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 03:17:41.735 [ 64946.821s] PORT3    all 60 sensors received again
+2026-12-20 03:19:30.333 [ 65055.418s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 03:19:40.132 [ 65065.217s] PORT4    all 28 sensors received again
+2026-12-20 03:21:16.353 [ 65161.438s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 03:21:26.109 [ 65171.194s] PORT3    all 60 sensors received again
+2026-12-20 03:24:11.208 [ 65336.293s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:24:20.982 [ 65346.068s] PORT6    all 58 sensors received again
+2026-12-20 03:24:30.848 [ 65355.934s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:24:40.562 [ 65365.648s] PORT6    all 58 sensors received again
+2026-12-20 03:27:11.408 [ 65516.493s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 03:27:21.202 [ 65526.288s] PORT4    all 28 sensors received again
+2026-12-20 03:29:26.527 [ 65651.612s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 03:29:36.313 [ 65661.399s] PORT2    all 89 sensors received again
+2026-12-20 03:33:47.738 [ 65912.823s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 03:33:49.187 [ 65914.273s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:33:57.361 [ 65922.446s] PORT3    all 60 sensors received again
+2026-12-20 03:33:59.022 [ 65924.107s] PORT6    all 58 sensors received again
+2026-12-20 03:34:57.695 [ 65982.780s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:35:07.471 [ 65992.556s] PORT6    all 58 sensors received again
+2026-12-20 03:37:46.769 [ 66151.855s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 03:37:56.477 [ 66161.562s] PORT5    all 90 sensors received again
+2026-12-20 03:39:32.004 [ 66257.090s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 03:39:41.769 [ 66266.854s] PORT6    all 58 sensors received again
+2026-12-20 03:44:50.999 [ 66576.084s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 03:45:00.797 [ 66585.882s] PORT3    all 60 sensors received again
+2026-12-20 03:45:05.088 [ 66590.173s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:45:14.814 [ 66599.899s] PORT6    all 58 sensors received again
+2026-12-20 03:45:36.777 [ 66621.863s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 03:45:46.531 [ 66631.616s] PORT1    all 79 sensors received again
+2026-12-20 03:46:09.188 [ 66654.273s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 03:46:19.020 [ 66664.106s] PORT4    all 28 sensors received again
+2026-12-20 03:47:22.172 [ 66727.258s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:47:31.953 [ 66737.038s] PORT6    all 58 sensors received again
+2026-12-20 03:48:50.326 [ 66815.412s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:49:00.139 [ 66825.224s] PORT6    all 58 sensors received again
+2026-12-20 03:51:52.518 [ 66997.603s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 03:52:02.313 [ 67007.399s] PORT4    all 28 sensors received again
+2026-12-20 03:52:08.089 [ 67013.174s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 03:52:17.950 [ 67023.035s] PORT1    all 79 sensors received again
+2026-12-20 03:54:34.867 [ 67159.952s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 03:54:44.728 [ 67169.813s] PORT1    all 79 sensors received again
+2026-12-20 03:55:02.606 [ 67187.692s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:55:12.362 [ 67197.447s] PORT6    all 58 sensors received again
+2026-12-20 03:57:35.831 [ 67340.917s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 03:57:45.640 [ 67350.725s] PORT4    all 28 sensors received again
+2026-12-20 03:58:47.950 [ 67413.036s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 03:58:57.649 [ 67422.734s] PORT6    all 58 sensors received again
+2026-12-20 03:59:46.626 [ 67471.711s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 03:59:56.450 [ 67481.535s] PORT6    all 58 sensors received again
+2026-12-20 04:01:45.642 [ 67590.727s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 04:01:55.463 [ 67600.548s] PORT3    all 60 sensors received again
+2026-12-20 04:02:00.656 [ 67605.741s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 04:02:10.494 [ 67615.579s] PORT4    all 28 sensors received again
+2026-12-20 04:06:18.829 [ 67863.914s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 04:06:28.597 [ 67873.682s] PORT3    all 60 sensors received again
+2026-12-20 04:06:47.869 [ 67892.954s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:06:57.631 [ 67902.716s] PORT6    all 58 sensors received again
+2026-12-20 04:09:44.666 [ 68069.752s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 04:09:54.491 [ 68079.576s] PORT1    all 79 sensors received again
+2026-12-20 04:10:13.106 [ 68098.191s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:10:22.870 [ 68107.956s] PORT3    all 60 sensors received again
+2026-12-20 04:10:43.397 [ 68128.482s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 04:10:53.191 [ 68138.276s] PORT1    all 79 sensors received again
+2026-12-20 04:11:11.563 [ 68156.648s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:11:21.314 [ 68166.399s] PORT3    all 60 sensors received again
+2026-12-20 04:12:01.748 [ 68206.833s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 04:12:11.465 [ 68216.550s] PORT1    all 79 sensors received again
+2026-12-20 04:12:50.277 [ 68255.362s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:13:00.057 [ 68265.142s] PORT6    all 58 sensors received again
+2026-12-20 04:17:53.926 [ 68559.011s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:18:03.778 [ 68568.863s] PORT6    all 58 sensors received again
+2026-12-20 04:18:23.369 [ 68588.454s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:18:33.110 [ 68598.196s] PORT6    all 58 sensors received again
+2026-12-20 04:19:31.893 [ 68656.978s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:19:41.692 [ 68666.777s] PORT6    all 58 sensors received again
+2026-12-20 04:20:30.428 [ 68715.513s] PORT1    missing 73 (78 of 79 received)
+2026-12-20 04:20:40.233 [ 68725.319s] PORT1    all 79 sensors received again
+2026-12-20 04:23:07.389 [ 68872.474s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:23:17.199 [ 68882.285s] PORT6    all 58 sensors received again
+2026-12-20 04:24:02.325 [ 68927.410s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:24:12.087 [ 68937.172s] PORT3    all 60 sensors received again
+2026-12-20 04:24:21.846 [ 68946.932s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 04:24:31.579 [ 68956.664s] PORT3    all 60 sensors received again
+2026-12-20 04:25:04.950 [ 68990.035s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:25:14.746 [ 68999.831s] PORT6    all 58 sensors received again
+2026-12-20 04:28:06.368 [ 69171.453s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 04:28:15.982 [ 69181.067s] PORT3    all 60 sensors received again
+2026-12-20 04:29:43.771 [ 69268.856s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 04:29:49.084 [ 69274.169s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:29:53.548 [ 69278.634s] PORT3    all 60 sensors received again
+2026-12-20 04:29:58.889 [ 69283.974s] PORT6    all 58 sensors received again
+2026-12-20 04:31:06.429 [ 69351.515s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 04:31:11.608 [ 69356.693s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 04:31:16.178 [ 69361.264s] PORT1    all 79 sensors received again
+2026-12-20 04:31:21.387 [ 69366.472s] PORT3    all 60 sensors received again
+2026-12-20 04:31:36.137 [ 69381.223s] PORT4    missing 26 (27 of 28 received)
+2026-12-20 04:31:45.999 [ 69391.084s] PORT4    all 28 sensors received again
+2026-12-20 04:34:44.038 [ 69569.123s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 04:34:46.304 [ 69571.389s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:34:53.842 [ 69578.928s] PORT5    all 90 sensors received again
+2026-12-20 04:34:56.007 [ 69581.092s] PORT3    all 60 sensors received again
+2026-12-20 04:36:48.781 [ 69693.867s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 04:36:58.519 [ 69703.604s] PORT1    all 79 sensors received again
+2026-12-20 04:38:55.919 [ 69821.004s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 04:39:05.689 [ 69830.774s] PORT1    all 79 sensors received again
+2026-12-20 04:40:57.040 [ 69942.125s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 04:41:06.756 [ 69951.842s] PORT3    all 60 sensors received again
+2026-12-20 04:44:31.622 [ 70156.707s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:44:41.387 [ 70166.472s] PORT3    all 60 sensors received again
+2026-12-20 04:45:59.428 [ 70244.514s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:46:09.215 [ 70254.301s] PORT3    all 60 sensors received again
+2026-12-20 04:46:28.701 [ 70273.786s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:46:38.463 [ 70283.549s] PORT3    all 60 sensors received again
+2026-12-20 04:47:08.052 [ 70313.137s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 04:47:17.900 [ 70322.985s] PORT4    all 28 sensors received again
+2026-12-20 04:48:25.735 [ 70390.820s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 04:48:35.526 [ 70400.611s] PORT6    all 58 sensors received again
+2026-12-20 04:48:55.953 [ 70421.039s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 04:49:05.715 [ 70430.800s] PORT5    all 90 sensors received again
+2026-12-20 04:51:19.421 [ 70564.507s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 04:51:29.225 [ 70574.310s] PORT1    all 79 sensors received again
+2026-12-20 04:51:40.998 [ 70586.083s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:51:50.663 [ 70595.748s] PORT3    all 60 sensors received again
+2026-12-20 04:52:02.364 [ 70607.449s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 04:52:12.182 [ 70617.268s] PORT4    all 28 sensors received again
+2026-12-20 04:53:37.986 [ 70703.071s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 04:53:47.786 [ 70712.872s] PORT3    all 60 sensors received again
+2026-12-20 04:55:25.406 [ 70810.491s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 04:55:35.073 [ 70820.158s] PORT3    all 60 sensors received again
+2026-12-20 05:01:41.096 [ 71186.181s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 05:01:50.975 [ 71196.060s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 05:02:00.718 [ 71205.803s] PORT4    all 28 sensors received again
+2026-12-20 05:03:09.379 [ 71274.465s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 05:03:19.222 [ 71284.307s] PORT4    all 28 sensors received again
+2026-12-20 05:04:02.570 [ 71327.655s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 05:04:12.425 [ 71337.510s] PORT1    all 79 sensors received again
+2026-12-20 05:04:27.923 [ 71353.008s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 05:04:31.703 [ 71356.789s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 05:04:37.729 [ 71362.814s] PORT4    all 28 sensors received again
+2026-12-20 05:04:41.525 [ 71366.610s] PORT3    all 60 sensors received again
+2026-12-20 05:08:16.073 [ 71581.159s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 05:08:25.833 [ 71590.918s] PORT3    all 60 sensors received again
+2026-12-20 05:08:26.707 [ 71591.792s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 05:08:36.586 [ 71601.671s] PORT1    all 79 sensors received again
+2026-12-20 05:10:03.406 [ 71688.491s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 05:10:13.171 [ 71698.256s] PORT3    all 60 sensors received again
+2026-12-20 05:12:06.082 [ 71811.167s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 05:12:15.896 [ 71820.982s] PORT6    all 58 sensors received again
+2026-12-20 05:18:51.071 [ 72216.156s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 05:19:00.900 [ 72225.986s] PORT4    all 28 sensors received again
+2026-12-20 05:20:57.137 [ 72342.222s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 05:21:06.817 [ 72351.902s] PORT3    all 60 sensors received again
+2026-12-20 05:21:55.646 [ 72400.732s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 05:22:05.393 [ 72410.478s] PORT3    all 60 sensors received again
+2026-12-20 05:23:21.985 [ 72487.070s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 05:23:41.583 [ 72506.669s] PORT6    all 58 sensors received again
+2026-12-20 05:23:51.370 [ 72516.455s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 05:24:01.167 [ 72526.253s] PORT6    all 58 sensors received again
+2026-12-20 05:25:10.826 [ 72595.912s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 05:25:20.522 [ 72605.607s] PORT3    all 60 sensors received again
+2026-12-20 05:27:56.714 [ 72761.799s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 05:28:00.709 [ 72765.795s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 05:28:06.336 [ 72771.422s] PORT3    all 60 sensors received again
+2026-12-20 05:28:10.480 [ 72775.565s] PORT1    all 79 sensors received again
+2026-12-20 05:28:49.616 [ 72814.701s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 05:28:59.406 [ 72824.491s] PORT1    all 79 sensors received again
+2026-12-20 05:30:07.927 [ 72893.013s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 05:30:17.734 [ 72902.819s] PORT4    all 28 sensors received again
+2026-12-20 05:31:46.016 [ 72991.102s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 05:31:55.821 [ 73000.907s] PORT4    all 28 sensors received again
+2026-12-20 05:32:10.324 [ 73015.409s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 05:32:20.008 [ 73025.093s] PORT3    all 60 sensors received again
+2026-12-20 05:34:22.968 [ 73148.053s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 05:34:32.808 [ 73157.893s] PORT4    all 28 sensors received again
+2026-12-20 05:38:30.865 [ 73395.950s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 05:38:40.517 [ 73405.602s] PORT3    all 60 sensors received again
+2026-12-20 05:39:39.064 [ 73464.150s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 05:39:48.817 [ 73473.902s] PORT3    all 60 sensors received again
+2026-12-20 05:41:48.613 [ 73593.699s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 05:41:58.338 [ 73603.423s] PORT5    all 90 sensors received again
+2026-12-20 05:43:36.701 [ 73701.786s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 05:43:46.535 [ 73711.621s] PORT6    all 58 sensors received again
+2026-12-20 05:45:59.559 [ 73844.644s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 05:46:09.322 [ 73854.407s] PORT3    all 60 sensors received again
+2026-12-20 05:48:30.581 [ 73995.667s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 05:48:40.363 [ 74005.448s] PORT6    all 58 sensors received again
+2026-12-20 05:48:45.525 [ 74010.611s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 05:48:55.308 [ 74020.393s] PORT3    all 60 sensors received again
+2026-12-20 05:49:42.950 [ 74068.035s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 05:49:52.925 [ 74078.011s] PORT2    all 89 sensors received again
+2026-12-20 05:50:42.516 [ 74127.602s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 05:50:52.266 [ 74137.351s] PORT3    all 60 sensors received again
+2026-12-20 05:51:00.208 [ 74145.293s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 05:51:10.012 [ 74155.097s] PORT1    all 79 sensors received again
+2026-12-20 05:53:14.653 [ 74279.739s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 05:53:18.589 [ 74283.674s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 05:53:24.455 [ 74289.540s] PORT6    all 58 sensors received again
+2026-12-20 05:53:28.384 [ 74293.470s] PORT3    all 60 sensors received again
+2026-12-20 05:54:17.297 [ 74342.382s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 05:54:26.898 [ 74351.983s] PORT3    all 60 sensors received again
+2026-12-20 05:54:52.614 [ 74377.699s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 05:55:02.414 [ 74387.499s] PORT6    all 58 sensors received again
+2026-12-20 05:59:26.944 [ 74652.029s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 05:59:36.701 [ 74661.786s] PORT6    all 58 sensors received again
+2026-12-20 06:01:26.433 [ 74771.518s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 06:01:36.135 [ 74781.220s] PORT1    all 79 sensors received again
+2026-12-20 06:02:25.074 [ 74830.159s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 06:02:34.831 [ 74839.916s] PORT1    all 79 sensors received again
+2026-12-20 06:04:12.286 [ 74937.371s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 06:04:22.073 [ 74947.159s] PORT3    all 60 sensors received again
+2026-12-20 06:06:08.537 [ 75053.622s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 06:06:18.375 [ 75063.461s] PORT6    all 58 sensors received again
+2026-12-20 06:08:45.377 [ 75210.462s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 06:08:55.059 [ 75220.144s] PORT6    all 58 sensors received again
+2026-12-20 06:11:39.638 [ 75384.724s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 06:11:49.436 [ 75394.521s] PORT4    all 28 sensors received again
+2026-12-20 06:12:51.214 [ 75456.300s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 06:13:00.980 [ 75466.065s] PORT1    all 79 sensors received again
+2026-12-20 06:14:36.217 [ 75561.303s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 06:14:55.839 [ 75580.924s] PORT4    all 28 sensors received again
+2026-12-20 06:14:56.195 [ 75581.280s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 06:15:05.989 [ 75591.075s] PORT3    all 60 sensors received again
+2026-12-20 06:16:45.282 [ 75690.367s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 06:16:55.079 [ 75700.164s] PORT6    all 58 sensors received again
+2026-12-20 06:19:22.571 [ 75847.656s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 06:19:32.355 [ 75857.440s] PORT1    all 79 sensors received again
+2026-12-20 06:21:31.411 [ 75976.496s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 06:21:41.144 [ 75986.230s] PORT2    all 89 sensors received again
+2026-12-20 06:21:55.772 [ 76000.857s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 06:22:05.477 [ 76010.562s] PORT3    all 60 sensors received again
+2026-12-20 06:26:42.827 [ 76287.912s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 06:26:52.672 [ 76297.757s] PORT6    all 58 sensors received again
+2026-12-20 06:30:23.119 [ 76508.204s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:30:32.809 [ 76517.894s] PORT3    all 60 sensors received again
+2026-12-20 06:30:47.736 [ 76532.822s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 06:30:57.517 [ 76542.602s] PORT6    all 58 sensors received again
+2026-12-20 06:32:35.324 [ 76640.409s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 06:32:45.132 [ 76650.217s] PORT4    all 28 sensors received again
+2026-12-20 06:34:44.048 [ 76769.134s] PORT2    missing 86 (88 of 89 received)
+2026-12-20 06:34:53.823 [ 76778.908s] PORT2    all 89 sensors received again
+2026-12-20 06:38:28.199 [ 76993.284s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 06:38:37.949 [ 77003.034s] PORT6    all 58 sensors received again
+2026-12-20 06:41:03.816 [ 77148.901s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 06:41:13.759 [ 77158.845s] PORT1    all 79 sensors received again
+2026-12-20 06:41:16.810 [ 77161.895s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:41:26.536 [ 77171.621s] PORT3    all 60 sensors received again
+2026-12-20 06:41:33.299 [ 77178.384s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 06:41:42.964 [ 77188.050s] PORT1    all 79 sensors received again
+2026-12-20 06:41:55.766 [ 77200.851s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:42:05.534 [ 77210.619s] PORT3    all 60 sensors received again
+2026-12-20 06:44:51.374 [ 77376.460s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:45:01.225 [ 77386.311s] PORT3    all 60 sensors received again
+2026-12-20 06:45:10.926 [ 77396.012s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 06:45:20.699 [ 77405.785s] PORT3    all 60 sensors received again
+2026-12-20 06:45:56.682 [ 77441.768s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 06:46:06.559 [ 77451.644s] PORT5    all 90 sensors received again
+2026-12-20 06:47:08.014 [ 77513.099s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:47:17.758 [ 77522.843s] PORT3    all 60 sensors received again
+2026-12-20 06:48:06.134 [ 77571.219s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 06:48:15.899 [ 77580.985s] PORT6    all 58 sensors received again
+2026-12-20 06:52:11.250 [ 77816.336s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 06:52:18.921 [ 77824.006s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 06:52:21.194 [ 77826.279s] PORT2    all 89 sensors received again
+2026-12-20 06:52:28.706 [ 77833.791s] PORT1    all 79 sensors received again
+2026-12-20 06:55:35.329 [ 78020.414s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:55:45.086 [ 78030.171s] PORT3    all 60 sensors received again
+2026-12-20 06:56:03.952 [ 78049.038s] FILE     switched to file number 005
+2026-12-20 06:56:03.954 [ 78049.039s] FILE     writing 04_heating_20261219_091513_displacement_005.csv
+2026-12-20 06:56:13.691 [ 78058.776s] FILE     writing 04_heating_20261219_091513_temperature_005.csv
+2026-12-20 06:56:24.255 [ 78069.340s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 06:56:33.926 [ 78079.011s] PORT3    all 60 sensors received again
+2026-12-20 06:57:53.917 [ 78159.003s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 06:58:03.673 [ 78168.758s] PORT6    all 58 sensors received again
+2026-12-20 06:58:23.278 [ 78188.363s] PORT6    missing 54 (57 of 58 received)
+2026-12-20 06:58:33.040 [ 78198.125s] PORT6    all 58 sensors received again
+2026-12-20 07:02:25.179 [ 78430.264s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 07:02:34.867 [ 78439.952s] PORT3    all 60 sensors received again
+2026-12-20 07:04:35.581 [ 78560.666s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:04:45.315 [ 78570.400s] PORT6    all 58 sensors received again
+2026-12-20 07:09:34.441 [ 78859.526s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 07:09:44.282 [ 78869.368s] PORT3    all 60 sensors received again
+2026-12-20 07:10:37.977 [ 78923.062s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:10:47.750 [ 78932.836s] PORT6    all 58 sensors received again
+2026-12-20 07:14:07.134 [ 79132.219s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 07:14:17.003 [ 79142.088s] PORT4    all 28 sensors received again
+2026-12-20 07:15:31.857 [ 79216.942s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:15:41.649 [ 79226.735s] PORT6    all 58 sensors received again
+2026-12-20 07:20:32.698 [ 79517.783s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 07:20:42.425 [ 79527.510s] PORT5    all 90 sensors received again
+2026-12-20 07:22:03.793 [ 79608.878s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:22:13.478 [ 79618.564s] PORT6    all 58 sensors received again
+2026-12-20 07:26:18.401 [ 79863.486s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:26:23.686 [ 79868.772s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 07:26:28.205 [ 79873.290s] PORT6    all 58 sensors received again
+2026-12-20 07:26:33.486 [ 79878.572s] PORT1    all 79 sensors received again
+2026-12-20 07:30:33.163 [ 80118.249s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 07:30:42.791 [ 80127.877s] PORT3    all 60 sensors received again
+2026-12-20 07:32:30.114 [ 80235.200s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 07:32:39.862 [ 80244.947s] PORT3    all 60 sensors received again
+2026-12-20 07:38:03.810 [ 80568.895s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:38:13.513 [ 80578.598s] PORT6    all 58 sensors received again
+2026-12-20 07:38:23.312 [ 80588.397s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:38:33.099 [ 80598.184s] PORT6    all 58 sensors received again
+2026-12-20 07:39:19.861 [ 80644.946s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 07:39:29.633 [ 80654.718s] PORT3    all 60 sensors received again
+2026-12-20 07:44:12.304 [ 80937.389s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 07:44:22.140 [ 80947.226s] PORT4    all 28 sensors received again
+2026-12-20 07:44:45.372 [ 80970.457s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:44:55.164 [ 80980.250s] PORT6    all 58 sensors received again
+2026-12-20 07:45:18.636 [ 81003.721s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 07:45:28.306 [ 81013.391s] PORT1    all 79 sensors received again
+2026-12-20 07:46:03.740 [ 81048.825s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:46:13.560 [ 81058.645s] PORT6    all 58 sensors received again
+2026-12-20 07:46:48.647 [ 81093.732s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 07:46:58.454 [ 81103.540s] PORT3    all 60 sensors received again
+2026-12-20 07:50:08.754 [ 81293.840s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 07:50:18.517 [ 81303.602s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:50:28.240 [ 81313.326s] PORT6    all 58 sensors received again
+2026-12-20 07:53:17.944 [ 81483.029s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 07:53:27.744 [ 81492.829s] PORT1    all 79 sensors received again
+2026-12-20 07:54:19.700 [ 81544.786s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 07:54:29.466 [ 81554.552s] PORT5    all 90 sensors received again
+2026-12-20 07:56:20.952 [ 81666.037s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 07:56:30.718 [ 81675.803s] PORT6    all 58 sensors received again
+2026-12-20 07:56:57.535 [ 81702.620s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 07:57:07.373 [ 81712.458s] PORT4    all 28 sensors received again
+2026-12-20 07:57:42.362 [ 81747.447s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 07:57:52.151 [ 81757.236s] PORT3    all 60 sensors received again
+2026-12-20 07:58:21.240 [ 81786.325s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 07:58:31.023 [ 81796.108s] PORT1    all 79 sensors received again
+2026-12-20 07:58:55.269 [ 81820.354s] PORT4    missing 26 (27 of 28 received)
+2026-12-20 07:59:05.105 [ 81830.190s] PORT4    all 28 sensors received again
+2026-12-20 08:00:43.186 [ 81928.271s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 08:00:47.857 [ 81932.942s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 08:00:53.027 [ 81938.113s] PORT4    all 28 sensors received again
+2026-12-20 08:00:57.606 [ 81942.691s] PORT3    all 60 sensors received again
+2026-12-20 08:01:22.426 [ 81967.512s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 08:01:32.297 [ 81977.382s] PORT4    all 28 sensors received again
+2026-12-20 08:04:03.677 [ 82128.762s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 08:04:13.480 [ 82138.566s] PORT1    all 79 sensors received again
+2026-12-20 08:05:15.741 [ 82200.826s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 08:05:25.519 [ 82210.604s] PORT5    all 90 sensors received again
+2026-12-20 08:06:50.021 [ 82295.106s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 08:06:59.878 [ 82304.963s] PORT1    all 79 sensors received again
+2026-12-20 08:07:13.334 [ 82318.420s] PORT2    missing 83 (88 of 89 received)
+2026-12-20 08:07:22.969 [ 82328.054s] PORT2    all 89 sensors received again
+2026-12-20 08:08:55.538 [ 82420.623s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 08:09:05.298 [ 82430.383s] PORT3    all 60 sensors received again
+2026-12-20 08:09:30.329 [ 82455.414s] PORT5    missing 88 (89 of 90 received)
+2026-12-20 08:09:40.130 [ 82465.216s] PORT5    all 90 sensors received again
+2026-12-20 08:10:15.473 [ 82500.558s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 08:10:25.262 [ 82510.348s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 08:10:29.057 [ 82514.143s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 08:10:35.045 [ 82520.130s] PORT1    all 79 sensors received again
+2026-12-20 08:10:38.921 [ 82524.006s] PORT5    all 90 sensors received again
+2026-12-20 08:10:44.842 [ 82529.928s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 08:10:54.591 [ 82539.676s] PORT1    all 79 sensors received again
+2026-12-20 08:13:31.241 [ 82696.327s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 08:13:41.003 [ 82706.088s] PORT1    all 79 sensors received again
+2026-12-20 08:14:38.071 [ 82763.156s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 08:14:47.870 [ 82772.955s] PORT6    all 58 sensors received again
+2026-12-20 08:15:12.736 [ 82797.822s] PORT2    missing 83 (88 of 89 received)
+2026-12-20 08:15:22.509 [ 82807.594s] PORT2    all 89 sensors received again
+2026-12-20 08:17:45.604 [ 82950.689s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 08:17:55.297 [ 82960.383s] PORT1    all 79 sensors received again
+2026-12-20 08:18:03.132 [ 82968.218s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 08:18:12.979 [ 82978.064s] PORT4    all 28 sensors received again
+2026-12-20 08:22:28.320 [ 83233.405s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 08:22:38.100 [ 83243.185s] PORT6    all 58 sensors received again
+2026-12-20 08:26:23.413 [ 83468.498s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 08:26:33.207 [ 83478.292s] PORT6    all 58 sensors received again
+2026-12-20 08:27:37.510 [ 83542.596s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 08:27:47.316 [ 83552.401s] PORT3    all 60 sensors received again
+2026-12-20 08:28:55.581 [ 83620.666s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 08:29:05.345 [ 83630.430s] PORT3    all 60 sensors received again
+2026-12-20 08:30:57.980 [ 83743.065s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 08:31:07.793 [ 83752.878s] PORT1    all 79 sensors received again
+2026-12-20 08:32:40.917 [ 83846.002s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 08:32:50.649 [ 83855.734s] PORT5    all 90 sensors received again
+2026-12-20 08:32:59.502 [ 83864.588s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 08:33:09.273 [ 83874.358s] PORT3    all 60 sensors received again
+2026-12-20 08:33:44.285 [ 83909.371s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 08:33:54.098 [ 83919.183s] PORT1    all 79 sensors received again
+2026-12-20 08:35:12.420 [ 83997.505s] PORT6    missing 54 (57 of 58 received)
+2026-12-20 08:35:22.235 [ 84007.321s] PORT6    all 58 sensors received again
+2026-12-20 08:37:09.982 [ 84115.068s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 08:37:19.783 [ 84124.869s] PORT6    all 58 sensors received again
+2026-12-20 08:40:35.195 [ 84320.280s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 08:40:44.975 [ 84330.060s] PORT1    all 79 sensors received again
+2026-12-20 08:41:17.102 [ 84362.187s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 08:41:26.857 [ 84371.942s] PORT3    all 60 sensors received again
+2026-12-20 08:43:43.456 [ 84508.541s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 08:43:53.212 [ 84518.297s] PORT3    all 60 sensors received again
+2026-12-20 08:46:20.386 [ 84665.472s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 08:46:30.218 [ 84675.303s] PORT4    all 28 sensors received again
+2026-12-20 08:47:07.634 [ 84712.719s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 08:47:17.345 [ 84722.431s] PORT6    all 58 sensors received again
+2026-12-20 08:47:58.511 [ 84763.596s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 08:48:08.321 [ 84773.406s] PORT4    all 28 sensors received again
+2026-12-20 08:51:30.704 [ 84975.789s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 08:51:40.467 [ 84985.552s] PORT1    all 79 sensors received again
+2026-12-20 08:55:07.573 [ 85192.658s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 08:55:17.365 [ 85202.450s] PORT6    all 58 sensors received again
+2026-12-20 08:58:02.026 [ 85367.111s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 08:58:11.798 [ 85376.883s] PORT1    all 79 sensors received again
+2026-12-20 09:00:30.893 [ 85515.978s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 09:00:40.677 [ 85525.762s] PORT6    all 58 sensors received again
+2026-12-20 09:03:23.993 [ 85689.078s] PORT3    missing 53 (59 of 60 received)
+2026-12-20 09:03:33.786 [ 85698.871s] PORT3    all 60 sensors received again
+2026-12-20 09:04:42.125 [ 85767.210s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 09:04:51.800 [ 85776.885s] PORT3    all 60 sensors received again
+2026-12-20 09:04:52.914 [ 85777.999s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 09:05:02.737 [ 85787.822s] PORT1    all 79 sensors received again
+2026-12-20 09:06:23.528 [ 85868.613s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:06:30.747 [ 85875.832s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 09:06:33.315 [ 85878.400s] PORT6    all 58 sensors received again
+2026-12-20 09:06:40.575 [ 85885.660s] PORT1    all 79 sensors received again
+2026-12-20 09:09:44.516 [ 86069.601s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 09:09:54.263 [ 86079.348s] PORT3    all 60 sensors received again
+2026-12-20 09:10:23.557 [ 86108.642s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 09:10:33.316 [ 86118.401s] PORT3    all 60 sensors received again
+2026-12-20 09:11:04.756 [ 86149.841s] PORT1    missing 73 (78 of 79 received)
+2026-12-20 09:11:07.628 [ 86152.713s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:11:14.485 [ 86159.570s] PORT1    all 79 sensors received again
+2026-12-20 09:11:17.520 [ 86162.605s] PORT6    all 58 sensors received again
+2026-12-20 09:11:51.331 [ 86196.417s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 09:12:01.147 [ 86206.232s] PORT3    all 60 sensors received again
+2026-12-20 09:12:30.162 [ 86235.247s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 09:12:30.390 [ 86235.475s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 09:12:39.964 [ 86245.049s] PORT4    all 28 sensors received again
+2026-12-20 09:12:40.114 [ 86245.199s] PORT3    all 60 sensors received again
+2026-12-20 09:14:33.335 [ 86358.420s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:14:43.119 [ 86368.204s] PORT6    all 58 sensors received again
+2026-12-20 09:16:50.481 [ 86495.566s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:17:00.271 [ 86505.356s] PORT6    all 58 sensors received again
+2026-12-20 09:21:11.410 [ 86756.495s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 09:21:21.267 [ 86766.352s] PORT1    all 79 sensors received again
+2026-12-20 09:23:07.878 [ 86872.963s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 09:23:17.682 [ 86882.767s] PORT4    all 28 sensors received again
+2026-12-20 09:23:26.497 [ 86891.583s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 09:23:36.185 [ 86901.270s] PORT5    all 90 sensors received again
+2026-12-20 09:26:18.681 [ 87063.766s] PORT6    missing 51 (57 of 58 received)
+2026-12-20 09:26:28.404 [ 87073.489s] PORT6    all 58 sensors received again
+2026-12-20 09:31:51.432 [ 87396.517s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 09:32:01.203 [ 87406.288s] PORT3    all 60 sensors received again
+2026-12-20 09:32:06.797 [ 87411.883s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 09:32:16.564 [ 87421.649s] PORT1    all 79 sensors received again
+2026-12-20 09:33:49.319 [ 87514.405s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:33:59.030 [ 87524.115s] PORT6    all 58 sensors received again
+2026-12-20 09:34:27.543 [ 87552.629s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 09:34:37.278 [ 87562.363s] PORT3    all 60 sensors received again
+2026-12-20 09:35:51.815 [ 87636.900s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 09:36:01.777 [ 87646.862s] PORT1    all 79 sensors received again
+2026-12-20 09:37:19.861 [ 87724.946s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 09:37:29.672 [ 87734.757s] PORT1    all 79 sensors received again
+2026-12-20 09:38:03.974 [ 87769.059s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 09:38:13.740 [ 87778.825s] PORT6    all 58 sensors received again
+2026-12-20 09:39:19.200 [ 87844.286s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 09:39:28.963 [ 87854.048s] PORT4    all 28 sensors received again
+2026-12-20 09:39:51.802 [ 87876.887s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:40:01.499 [ 87886.584s] PORT6    all 58 sensors received again
+2026-12-20 09:43:46.819 [ 88111.904s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:43:56.707 [ 88121.793s] PORT6    all 58 sensors received again
+2026-12-20 09:48:36.408 [ 88401.493s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 09:48:46.119 [ 88411.204s] PORT3    all 60 sensors received again
+2026-12-20 09:51:07.636 [ 88552.721s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:51:17.458 [ 88562.544s] PORT6    all 58 sensors received again
+2026-12-20 09:53:15.058 [ 88680.143s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 09:53:24.796 [ 88689.881s] PORT6    all 58 sensors received again
+2026-12-20 09:54:46.686 [ 88771.772s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 09:54:56.390 [ 88781.475s] PORT5    all 90 sensors received again
+2026-12-20 09:55:06.612 [ 88791.697s] PORT3    missing 53 (59 of 60 received)
+2026-12-20 09:55:16.393 [ 88801.479s] PORT3    all 60 sensors received again
+2026-12-20 09:57:49.298 [ 88954.384s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 09:57:59.072 [ 88964.157s] PORT6    all 58 sensors received again
+2026-12-20 10:01:24.814 [ 89169.899s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 10:01:34.580 [ 89179.665s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 10:01:44.361 [ 89189.446s] PORT6    all 58 sensors received again
+2026-12-20 10:03:35.402 [ 89300.488s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 10:03:45.193 [ 89310.279s] PORT5    all 90 sensors received again
+2026-12-20 10:06:19.842 [ 89464.928s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 10:06:29.578 [ 89474.663s] PORT3    all 60 sensors received again
+2026-12-20 10:06:37.620 [ 89482.705s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 10:06:47.424 [ 89492.509s] PORT4    all 28 sensors received again
+2026-12-20 10:06:57.214 [ 89502.299s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 10:07:07.056 [ 89512.142s] PORT4    all 28 sensors received again
+2026-12-20 10:08:06.443 [ 89571.528s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 10:08:16.269 [ 89581.355s] PORT6    all 58 sensors received again
+2026-12-20 10:08:19.451 [ 89584.536s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 10:08:29.184 [ 89594.269s] PORT5    all 90 sensors received again
+2026-12-20 10:10:04.021 [ 89689.106s] PORT6    missing 54 (57 of 58 received)
+2026-12-20 10:10:13.840 [ 89698.926s] PORT6    all 58 sensors received again
+2026-12-20 10:11:41.751 [ 89786.836s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 10:11:41.958 [ 89787.043s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:11:51.578 [ 89796.663s] PORT4    all 28 sensors received again
+2026-12-20 10:11:51.797 [ 89796.883s] PORT6    all 58 sensors received again
+2026-12-20 10:14:08.897 [ 89933.982s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 10:14:18.731 [ 89943.816s] PORT6    all 58 sensors received again
+2026-12-20 10:16:05.199 [ 90050.284s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 10:16:14.989 [ 90060.074s] PORT3    all 60 sensors received again
+2026-12-20 10:23:43.793 [ 90508.878s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 10:23:53.527 [ 90518.613s] PORT3    all 60 sensors received again
+2026-12-20 10:23:56.684 [ 90521.769s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 10:24:06.485 [ 90531.570s] PORT6    all 58 sensors received again
+2026-12-20 10:25:06.242 [ 90591.327s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 10:25:16.099 [ 90601.184s] PORT4    all 28 sensors received again
+2026-12-20 10:25:50.581 [ 90635.666s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 10:26:00.359 [ 90645.444s] PORT3    all 60 sensors received again
+2026-12-20 10:28:31.060 [ 90796.145s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 10:28:40.773 [ 90805.858s] PORT6    all 58 sensors received again
+2026-12-20 10:30:48.128 [ 90933.214s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:30:57.971 [ 90943.056s] PORT6    all 58 sensors received again
+2026-12-20 10:32:23.052 [ 91028.138s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 10:32:32.806 [ 91037.892s] PORT2    all 89 sensors received again
+2026-12-20 10:35:22.497 [ 91207.583s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:35:32.214 [ 91217.299s] PORT6    all 58 sensors received again
+2026-12-20 10:40:26.123 [ 91511.208s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 10:40:35.933 [ 91521.018s] PORT6    all 58 sensors received again
+2026-12-20 10:42:06.255 [ 91611.340s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 10:42:16.056 [ 91621.141s] PORT3    all 60 sensors received again
+2026-12-20 10:45:20.119 [ 91805.204s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:45:29.826 [ 91814.911s] PORT6    all 58 sensors received again
+2026-12-20 10:46:21.687 [ 91866.772s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 10:46:30.848 [ 91875.933s] PORT5    missing 88 (89 of 90 received)
+2026-12-20 10:46:31.536 [ 91876.621s] PORT4    all 28 sensors received again
+2026-12-20 10:46:40.652 [ 91885.737s] PORT5    all 90 sensors received again
+2026-12-20 10:48:55.544 [ 92020.629s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:49:05.311 [ 92030.396s] PORT6    all 58 sensors received again
+2026-12-20 10:51:22.508 [ 92167.593s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:51:32.307 [ 92177.392s] PORT6    all 58 sensors received again
+2026-12-20 10:54:18.836 [ 92343.922s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 10:54:28.656 [ 92353.741s] PORT6    all 58 sensors received again
+2026-12-20 10:56:08.582 [ 92453.667s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 10:56:18.381 [ 92463.467s] PORT5    all 90 sensors received again
+2026-12-20 10:57:23.358 [ 92528.443s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 10:57:33.130 [ 92538.215s] PORT3    all 60 sensors received again
+2026-12-20 10:59:34.263 [ 92659.348s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 10:59:44.034 [ 92669.119s] PORT5    all 90 sensors received again
+2026-12-20 11:01:39.686 [ 92784.771s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 11:01:49.476 [ 92794.561s] PORT6    all 58 sensors received again
+2026-12-20 11:03:02.420 [ 92867.505s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 11:03:12.247 [ 92877.333s] PORT4    all 28 sensors received again
+2026-12-20 11:05:44.635 [ 93029.720s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 11:05:54.383 [ 93039.469s] PORT6    all 58 sensors received again
+2026-12-20 11:05:56.249 [ 93041.334s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 11:06:05.939 [ 93051.025s] PORT5    all 90 sensors received again
+2026-12-20 11:07:20.442 [ 93125.528s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 11:07:22.583 [ 93127.669s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 11:07:30.293 [ 93135.378s] PORT1    all 79 sensors received again
+2026-12-20 11:07:32.386 [ 93137.471s] PORT6    all 58 sensors received again
+2026-12-20 11:10:26.304 [ 93311.389s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 11:10:36.270 [ 93321.355s] PORT1    all 79 sensors received again
+2026-12-20 11:12:11.860 [ 93416.945s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 11:12:21.637 [ 93426.723s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 11:12:31.482 [ 93436.567s] PORT4    all 28 sensors received again
+2026-12-20 11:22:06.346 [ 94011.431s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 11:22:16.190 [ 94021.276s] PORT3    all 60 sensors received again
+2026-12-20 11:23:42.255 [ 94107.340s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 11:23:52.124 [ 94117.209s] PORT6    all 58 sensors received again
+2026-12-20 11:25:36.404 [ 94221.489s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 11:25:46.174 [ 94231.259s] PORT4    all 28 sensors received again
+2026-12-20 11:26:00.511 [ 94245.597s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 11:26:10.269 [ 94255.354s] PORT3    all 60 sensors received again
+2026-12-20 11:27:28.307 [ 94333.392s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 11:27:38.070 [ 94343.155s] PORT3    all 60 sensors received again
+2026-12-20 11:33:06.152 [ 94671.238s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 11:33:16.058 [ 94681.143s] PORT1    all 79 sensors received again
+2026-12-20 11:33:19.537 [ 94684.622s] PORT3    missing 56 (59 of 60 received)
+2026-12-20 11:33:29.306 [ 94694.391s] PORT3    all 60 sensors received again
+2026-12-20 11:34:09.237 [ 94734.322s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 11:34:12.110 [ 94737.195s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 11:34:19.099 [ 94744.184s] PORT6    all 58 sensors received again
+2026-12-20 11:34:21.876 [ 94746.961s] PORT2    all 89 sensors received again
+2026-12-20 11:34:57.245 [ 94782.330s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 11:35:06.942 [ 94792.027s] PORT3    all 60 sensors received again
+2026-12-20 11:38:04.367 [ 94969.452s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 11:38:14.183 [ 94979.268s] PORT6    all 58 sensors received again
+2026-12-20 11:38:33.858 [ 94998.943s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 11:38:43.584 [ 95008.670s] PORT6    all 58 sensors received again
+2026-12-20 11:40:46.035 [ 95131.121s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 11:40:55.783 [ 95140.868s] PORT1    all 79 sensors received again
+2026-12-20 11:41:37.250 [ 95182.336s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 11:41:46.883 [ 95191.969s] PORT3    all 60 sensors received again
+2026-12-20 11:43:12.813 [ 95277.898s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 11:43:22.624 [ 95287.709s] PORT1    all 79 sensors received again
+2026-12-20 11:47:07.615 [ 95512.700s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 11:47:17.368 [ 95522.453s] PORT1    all 79 sensors received again
+2026-12-20 11:53:54.635 [ 95919.720s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 11:54:04.566 [ 95929.652s] PORT6    all 58 sensors received again
+2026-12-20 11:58:51.996 [ 96217.081s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 11:59:01.794 [ 96226.879s] PORT1    all 79 sensors received again
+2026-12-20 12:00:16.716 [ 96301.801s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:00:26.520 [ 96311.605s] PORT6    all 58 sensors received again
+2026-12-20 12:01:28.649 [ 96373.734s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 12:01:38.346 [ 96383.432s] PORT1    all 79 sensors received again
+2026-12-20 12:04:51.076 [ 96576.161s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:05:00.824 [ 96585.909s] PORT6    all 58 sensors received again
+2026-12-20 12:05:33.128 [ 96618.213s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 12:05:42.916 [ 96628.002s] PORT1    all 79 sensors received again
+2026-12-20 12:06:38.800 [ 96683.885s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:06:48.586 [ 96693.672s] PORT6    all 58 sensors received again
+2026-12-20 12:07:28.066 [ 96733.151s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 12:07:37.833 [ 96742.919s] PORT5    all 90 sensors received again
+2026-12-20 12:07:38.232 [ 96743.317s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 12:07:47.923 [ 96753.009s] PORT3    all 60 sensors received again
+2026-12-20 12:11:32.714 [ 96977.800s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:11:42.445 [ 96987.530s] PORT6    all 58 sensors received again
+2026-12-20 12:17:05.756 [ 97310.841s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:17:15.546 [ 97320.631s] PORT6    all 58 sensors received again
+2026-12-20 12:18:51.441 [ 97416.526s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 12:19:01.155 [ 97426.240s] PORT3    all 60 sensors received again
+2026-12-20 12:21:12.431 [ 97557.516s] FILE     switched to file number 006
+2026-12-20 12:21:13.336 [ 97558.422s] FILE     writing 04_heating_20261219_091513_displacement_006.csv
+2026-12-20 12:21:22.192 [ 97567.277s] FILE     writing 04_heating_20261219_091513_temperature_006.csv
+2026-12-20 12:24:07.116 [ 97732.202s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:24:16.827 [ 97741.912s] PORT6    all 58 sensors received again
+2026-12-20 12:24:46.215 [ 97771.300s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 12:24:56.015 [ 97781.100s] PORT6    all 58 sensors received again
+2026-12-20 12:27:42.546 [ 97947.631s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:27:52.338 [ 97957.423s] PORT6    missing 51 (57 of 58 received)
+2026-12-20 12:28:02.175 [ 97967.260s] PORT6    all 58 sensors received again
+2026-12-20 12:31:22.640 [ 98167.725s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 12:31:32.381 [ 98177.466s] PORT3    all 60 sensors received again
+2026-12-20 12:34:34.093 [ 98359.179s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:34:43.837 [ 98368.922s] PORT6    all 58 sensors received again
+2026-12-20 12:35:16.792 [ 98401.878s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 12:35:26.553 [ 98411.638s] PORT3    all 60 sensors received again
+2026-12-20 12:35:31.953 [ 98417.038s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 12:35:41.759 [ 98426.844s] PORT2    all 89 sensors received again
+2026-12-20 12:37:01.014 [ 98506.099s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:37:10.816 [ 98515.901s] PORT6    all 58 sensors received again
+2026-12-20 12:45:04.960 [ 98990.045s] PORT4    missing 24 (27 of 28 received)
+2026-12-20 12:45:10.887 [ 98995.972s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 12:45:14.807 [ 98999.892s] PORT4    all 28 sensors received again
+2026-12-20 12:45:20.631 [ 99005.716s] PORT6    all 58 sensors received again
+2026-12-20 12:46:49.569 [ 99094.654s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 12:46:59.285 [ 99104.370s] PORT3    all 60 sensors received again
+2026-12-20 12:49:05.949 [ 99231.034s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:49:15.725 [ 99240.810s] PORT6    all 58 sensors received again
+2026-12-20 12:53:20.665 [ 99485.751s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:53:30.469 [ 99495.554s] PORT6    all 58 sensors received again
+2026-12-20 12:53:40.271 [ 99505.357s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:53:50.082 [ 99515.167s] PORT6    all 58 sensors received again
+2026-12-20 12:53:57.959 [ 99523.045s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 12:54:07.768 [ 99532.853s] PORT2    all 89 sensors received again
+2026-12-20 12:54:58.632 [ 99583.718s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 12:55:08.424 [ 99593.509s] PORT6    all 58 sensors received again
+2026-12-20 12:59:50.028 [ 99875.113s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 12:59:59.815 [ 99884.900s] PORT3    all 60 sensors received again
+2026-12-20 13:05:33.628 [100218.714s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 13:05:43.593 [100228.678s] PORT1    all 79 sensors received again
+2026-12-20 13:07:52.567 [100357.652s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:08:02.369 [100367.455s] PORT6    all 58 sensors received again
+2026-12-20 13:09:59.940 [100485.025s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:10:09.799 [100494.884s] PORT6    all 58 sensors received again
+2026-12-20 13:13:23.354 [100688.439s] PORT1    missing 73 (78 of 79 received)
+2026-12-20 13:13:33.073 [100698.158s] PORT1    all 79 sensors received again
+2026-12-20 13:15:52.631 [100837.717s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:16:02.452 [100847.537s] PORT6    all 58 sensors received again
+2026-12-20 13:20:29.150 [101114.235s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 13:20:38.892 [101123.977s] PORT3    all 60 sensors received again
+2026-12-20 13:21:25.716 [101170.801s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:21:35.534 [101180.619s] PORT6    all 58 sensors received again
+2026-12-20 13:22:14.769 [101219.854s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:22:24.516 [101229.601s] PORT6    all 58 sensors received again
+2026-12-20 13:26:20.373 [101465.458s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 13:26:30.132 [101475.217s] PORT3    all 60 sensors received again
+2026-12-20 13:28:05.797 [101570.882s] PORT4    missing 22 (27 of 28 received)
+2026-12-20 13:28:15.589 [101580.675s] PORT4    all 28 sensors received again
+2026-12-20 13:29:53.337 [101678.423s] PORT5    missing 83 (89 of 90 received)
+2026-12-20 13:30:03.169 [101688.254s] PORT5    all 90 sensors received again
+2026-12-20 13:32:27.886 [101832.971s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 13:32:37.609 [101842.694s] PORT2    all 89 sensors received again
+2026-12-20 13:33:19.922 [101885.007s] PORT3    missing 53 (59 of 60 received)
+2026-12-20 13:33:29.688 [101894.773s] PORT3    all 60 sensors received again
+2026-12-20 13:35:46.248 [102031.333s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 13:35:56.176 [102041.261s] PORT3    all 60 sensors received again
+2026-12-20 13:36:15.296 [102060.382s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 13:36:25.048 [102070.133s] PORT5    all 90 sensors received again
+2026-12-20 13:41:01.361 [102346.446s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:41:11.172 [102356.258s] PORT6    all 58 sensors received again
+2026-12-20 13:42:54.180 [102459.266s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 13:43:03.954 [102469.039s] PORT2    all 89 sensors received again
+2026-12-20 13:45:25.922 [102611.008s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:45:35.796 [102620.881s] PORT6    all 58 sensors received again
+2026-12-20 13:47:48.237 [102753.322s] PORT3    missing 53 (59 of 60 received)
+2026-12-20 13:47:58.006 [102763.091s] PORT3    all 60 sensors received again
+2026-12-20 13:51:28.374 [102973.460s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 13:51:38.214 [102983.299s] PORT6    all 58 sensors received again
+2026-12-20 13:52:11.669 [103016.754s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 13:52:21.451 [103026.536s] PORT3    all 60 sensors received again
+2026-12-20 13:57:21.052 [103326.137s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 13:57:30.975 [103336.060s] PORT6    all 58 sensors received again
+2026-12-20 13:57:38.190 [103343.275s] PORT5    missing 84 (89 of 90 received)
+2026-12-20 13:57:47.919 [103353.005s] PORT5    all 90 sensors received again
+2026-12-20 14:01:09.367 [103553.357s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 14:01:19.108 [103563.098s] PORT3    all 60 sensors received again
+2026-12-20 14:04:33.212 [103757.201s] PORT6    missing 54 (57 of 58 received)
+2026-12-20 14:04:43.035 [103767.024s] PORT6    all 58 sensors received again
+2026-12-20 14:05:53.649 [103837.639s] PORT4    missing 25 (27 of 28 received)
+2026-12-20 14:06:03.476 [103847.466s] PORT4    all 28 sensors received again
+2026-12-20 14:07:32.619 [103936.609s] PORT1    missing 75 (78 of 79 received)
+2026-12-20 14:07:33.228 [103937.217s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 14:07:42.521 [103946.511s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 14:07:43.001 [103946.991s] PORT2    all 89 sensors received again
+2026-12-20 14:07:52.208 [103956.198s] PORT1    all 79 sensors received again
+2026-12-20 14:08:08.917 [103972.907s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 14:08:18.618 [103982.608s] PORT3    all 60 sensors received again
+2026-12-20 14:10:08.818 [104092.808s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 14:10:18.615 [104102.604s] PORT4    all 28 sensors received again
+2026-12-20 14:18:06.293 [104570.283s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 14:18:16.117 [104580.107s] PORT6    all 58 sensors received again
+2026-12-20 14:22:07.913 [104811.903s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 14:22:17.712 [104821.702s] PORT3    all 60 sensors received again
+2026-12-20 14:27:20.149 [105124.139s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 14:27:29.923 [105133.912s] PORT3    all 60 sensors received again
+2026-12-20 14:27:49.561 [105153.550s] PORT3    missing 54 (59 of 60 received)
+2026-12-20 14:27:59.176 [105163.166s] PORT3    all 60 sensors received again
+2026-12-20 14:28:52.868 [105216.858s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 14:29:02.902 [105226.892s] PORT6    all 58 sensors received again
+2026-12-20 14:29:56.284 [105280.274s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 14:30:06.034 [105290.024s] PORT3    all 60 sensors received again
+2026-12-20 14:30:30.838 [105314.828s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 14:30:40.635 [105324.624s] PORT6    all 58 sensors received again
+2026-12-20 14:31:31.896 [105375.886s] PORT2    missing 85 (88 of 89 received)
+2026-12-20 14:31:41.638 [105385.627s] PORT2    all 89 sensors received again
+2026-12-20 14:33:27.296 [105491.286s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 14:33:36.964 [105500.953s] PORT6    all 58 sensors received again
+2026-12-20 14:34:19.686 [105543.675s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 14:34:29.421 [105553.410s] PORT3    all 60 sensors received again
+2026-12-20 14:35:44.347 [105628.337s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 14:35:47.531 [105631.521s] PORT3    missing 55 (59 of 60 received)
+2026-12-20 14:35:54.150 [105638.139s] PORT6    all 58 sensors received again
+2026-12-20 14:35:57.323 [105641.312s] PORT3    all 60 sensors received again
+2026-12-20 14:36:07.061 [105651.051s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 14:36:16.778 [105660.768s] PORT3    all 60 sensors received again
+2026-12-20 14:37:14.383 [105718.372s] PORT2    missing 85 (88 of 89 received)
+2026-12-20 14:37:22.293 [105726.283s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 14:37:24.228 [105728.218s] PORT2    all 89 sensors received again
+2026-12-20 14:37:32.100 [105736.089s] PORT6    all 58 sensors received again
+2026-12-20 14:38:01.486 [105765.475s] PORT6    missing 56 (57 of 58 received)
+2026-12-20 14:38:11.311 [105775.301s] PORT6    all 58 sensors received again
+2026-12-20 14:38:16.488 [105780.477s] PORT4    missing 23 (27 of 28 received)
+2026-12-20 14:38:26.315 [105790.305s] PORT4    all 28 sensors received again
+2026-12-20 14:41:09.455 [105953.445s] PORT3    missing 58 (59 of 60 received)
+2026-12-20 14:41:17.432 [105961.422s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 14:41:19.188 [105963.178s] PORT3    all 60 sensors received again
+2026-12-20 14:41:27.209 [105971.199s] PORT6    all 58 sensors received again
+2026-12-20 14:42:27.597 [106031.587s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 14:42:37.364 [106041.354s] PORT2    all 89 sensors received again
+2026-12-20 14:46:01.497 [106245.487s] PORT6    missing 52 (57 of 58 received)
+2026-12-20 14:46:11.294 [106255.284s] PORT6    all 58 sensors received again
+2026-12-20 14:46:27.218 [106271.208s] PORT5    missing 85 (89 of 90 received)
+2026-12-20 14:46:37.103 [106281.093s] PORT5    all 90 sensors received again
+2026-12-20 14:49:38.228 [106462.218s] PORT2    missing 84 (88 of 89 received)
+2026-12-20 14:49:47.977 [106471.967s] PORT2    all 89 sensors received again
+2026-12-20 14:50:06.258 [106490.248s] PORT1    missing 77 (78 of 79 received)
+2026-12-20 14:50:16.026 [106500.016s] PORT1    all 79 sensors received again
+2026-12-20 14:50:25.699 [106509.688s] PORT3    missing 53 (59 of 60 received)
+2026-12-20 14:50:35.382 [106519.371s] PORT3    all 60 sensors received again
+2026-12-20 14:54:21.109 [106745.098s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 14:54:30.890 [106754.879s] PORT6    all 58 sensors received again
+2026-12-20 14:55:00.303 [106784.293s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 14:55:10.092 [106794.082s] PORT6    all 58 sensors received again
+2026-12-20 14:55:18.241 [106802.231s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 14:55:28.020 [106812.010s] PORT3    all 60 sensors received again
+2026-12-20 14:57:56.609 [106960.598s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 14:58:06.431 [106970.420s] PORT6    all 58 sensors received again
+2026-12-20 14:58:26.702 [106990.692s] PORT2    missing 87 (88 of 89 received)
+2026-12-20 14:58:36.499 [107000.489s] PORT2    all 89 sensors received again
+2026-12-20 15:00:13.763 [107097.753s] PORT6    missing 53 (57 of 58 received)
+2026-12-20 15:00:23.570 [107107.560s] PORT6    all 58 sensors received again
+2026-12-20 15:00:32.501 [107116.491s] PORT1    missing 72 (78 of 79 received)
+2026-12-20 15:00:42.175 [107126.165s] PORT1    all 79 sensors received again
+2026-12-20 15:02:47.085 [107251.075s] PORT3    missing 53 (59 of 60 received)
+2026-12-20 15:02:56.843 [107260.832s] PORT3    all 60 sensors received again
+2026-12-20 15:03:28.485 [107292.474s] PORT1    missing 76 (78 of 79 received)
+2026-12-20 15:03:38.321 [107302.311s] PORT1    all 79 sensors received again
+2026-12-20 15:04:28.451 [107352.441s] PORT6    missing 55 (57 of 58 received)
+2026-12-20 15:04:38.261 [107362.251s] PORT6    all 58 sensors received again
+2026-12-20 15:05:03.675 [107387.665s] PORT3    missing 57 (59 of 60 received)
+2026-12-20 15:05:13.417 [107397.406s] PORT3    all 60 sensors received again
+2026-12-20 15:06:58.789 [107502.779s] PORT5    closed
+2026-12-20 15:06:59.274 [107503.263s] PORT3    closed
+2026-12-20 15:06:59.274 [107503.263s] PORT2    closed
+2026-12-20 15:06:59.274 [107503.263s] PORT1    closed
+2026-12-20 15:06:59.274 [107503.263s] PORT4    closed
+2026-12-20 15:06:59.274 [107503.263s] PORT6    closed
+2026-12-20 15:06:59.274 [107503.264s] DAQ      closed
+2026-12-20 15:06:59.277 [107503.266s] STOP     measurement stopped after 107503.3 s
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  Port1 (COM5): 10988 cycles (0 did not reach ROOT), 79 sensors (positions 1-79), lines ok 867885 / rejected 0, dropped by sequence 0, values rejected: range 0, sudden change 0, ID conflict 0, reconnects 0
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  Port2 (COM15): 10984 cycles (0 did not reach ROOT), 89 sensors (positions 1-89), lines ok 977473 / rejected 2, dropped by sequence 0, values rejected: range 0, sudden change 0, ID conflict 0, reconnects 0
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  Port3 (COM12): 11019 cycles (0 did not reach ROOT), 60 sensors (positions 1-60), lines ok 660830 / rejected 0, dropped by sequence 0, values rejected: range 0, sudden change 0, ID conflict 0, reconnects 0
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  Port4 (COM16): 10959 cycles (0 did not reach ROOT), 28 sensors (positions 1-28), lines ok 306764 / rejected 0, dropped by sequence 0, values rejected: range 0, sudden change 0, ID conflict 0, reconnects 0
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  Port5 (COM13): 10980 cycles (0 did not reach ROOT), 90 sensors (positions 1-90), lines ok 988287 / rejected 0, dropped by sequence 0, values rejected: range 0, sudden change 0, ID conflict 0, reconnects 0
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  Port6 (COM14): 10975 cycles (0 did not reach ROOT), 58 sensors (positions 1-58), lines ok 636209 / rejected 0, dropped by sequence 0, values rejected: range 0, sudden change 0, ID conflict 0, reconnects 0
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  temperature: 11019 rows, 404 sensors, 6 file(s)
+2026-12-20 15:06:59.277 [107503.267s] SUMMARY  displacement: 106075 rows, 6 file(s)

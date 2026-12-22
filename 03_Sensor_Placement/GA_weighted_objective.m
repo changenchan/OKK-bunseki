@@ -12,7 +12,7 @@
 % 入力:
 %   ../00_Core_Data/ModelInfo.mat
 %   ../00_Core_Data/distance_rank_3d_from_ModelInfo.csv
-%   ../00_Core_Data/sensor_coordinates.csv
+%   ../00_FEM_Export/ttt_mm.csv
 %
 % 出力:
 %   Results/weighted_objective/GA_x_センサ数40.csv
@@ -34,7 +34,7 @@ clear functions;
 
 % 最適化対象の変位方向
 % 'x', 'y', 'z' のいずれか
-selected_axis = 'y';
+selected_axis = 'z';
 
 selected_axis = lower(char(selected_axis));
 
@@ -65,7 +65,7 @@ distanceFile = fullfile( ...
     coreDataDir, 'distance_rank_3d_from_ModelInfo.csv');
 
 sensorFile = fullfile( ...
-    coreDataDir, 'sensor_coordinates.csv');
+    projectDir, '00_FEM_Export', 'ttt_mm.csv');
 
 outputDir = fullfile( ...
     scriptDir, 'Results', 'weighted_objective');
@@ -90,7 +90,7 @@ if ~isfile(distanceFile)
 end
 
 if ~isfile(sensorFile)
-    error('sensor_coordinates.csv が見つかりません: %s', sensorFile);
+    error('ttt_mm.csv が見つかりません: %s', sensorFile);
 end
 
 %% =========================================================
@@ -98,7 +98,7 @@ end
 % ==========================================================
 
 % 重心計算は行わない。
-% sensor_coordinates.csv を既存の候補点座標として使用する。
+% ttt_mm.csv を既存の候補点座標として使用する。
 
 Tloc = readtable( ...
     sensorFile, 'VariableNamingRule', 'preserve');
@@ -183,7 +183,7 @@ fprintf('%s-axis sensitivity loaded.\n', ...
 %  6. GA設定（元コード維持）
 % ==========================================================
 
-sensor_numbers = [40];
+sensor_numbers = [20 40];
 
 % w1を21パターン
 w1_patterns = linspace(0,1,21);

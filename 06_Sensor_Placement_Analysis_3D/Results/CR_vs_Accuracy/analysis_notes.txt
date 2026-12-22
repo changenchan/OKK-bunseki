@@ -1,5 +1,0 @@
-08: C/R versus estimation accuracy
-Best measured-reference lambda = 0.30, RMSE3D = 24.64246 um
-Best all398-reference lambda = 0.80, RMSE3D = 14.64721 um
-Pearson/Spearman are associations, not causal proof.
-R is a noise-robustness index; assess it using 09 as well.
