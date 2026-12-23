@@ -1,0 +1,4 @@
+Type,MeasuredRow,PredictedRow,DelaySamples,DelaySeconds
+Maximum,378,386,8,478.028999999999
+Maximum,610,550,-60,-3599.624
+Minimum,490,489,-1,-58.5329999999994

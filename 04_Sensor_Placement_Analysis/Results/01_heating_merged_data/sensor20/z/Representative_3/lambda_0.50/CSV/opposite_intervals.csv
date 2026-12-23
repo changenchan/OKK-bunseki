@@ -1,0 +1,2 @@
+IntervalID,StartRow,EndRow,StartTimeSec,EndTimeSec,MeasuredChange,PredictedChange,ChangeDifference
+1,384,392,22983.811,23461.775,-0.936807999999985,1.76626817002775,2.70307617002773
