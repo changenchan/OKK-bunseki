@@ -3,3 +3,12 @@
 00_Core_Data/Kt.mat
 00_Core_Data/Ku.mat
 00_FEM_Export/stiff_coupled_mmf.txt
+# 大きい行列ファイル（GitHub に上げない）
+00_Core_Data/OLD*/
+00_Core_Data/Ku.mat
+00_Core_Data/Kc.mat
+00_Core_Data/Kt.mat
+00_FEM_Export/stiff_coupled*
+00_FEM_Export/damp_coupled*
+00_FEM_Export/mass_coupled*
+00_FEM_Export/*.zip
