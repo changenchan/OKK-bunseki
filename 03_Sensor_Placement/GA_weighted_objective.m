@@ -34,7 +34,7 @@ clear functions;
 
 % 最適化対象の変位方向
 % 'x', 'y', 'z' のいずれか
-selected_axis = 'x';
+selected_axis = 'z';
 
 selected_axis = lower(char(selected_axis));
 
@@ -183,7 +183,7 @@ fprintf('%s-axis sensitivity loaded.\n', ...
 %  6. GA設定（元コード維持）
 % ==========================================================
 
-sensor_numbers = [20 40];
+sensor_numbers = [10 20 40 80 120 160 200 300];
 
 % w1を21パターン
 w1_patterns = linspace(0,1,21);
@@ -326,9 +326,12 @@ function y = calc_sensitivity_norm( ...
 
     denomC = (s_a_abs - abs(s_a)) + eps;
 
+    % Γmin = |S_sum|/√N（N：選んだセンサの数．安藤 式(2.22)）
+    N_select = numel(sensor_num);
+
     denomR = ...
         (sqrt((s_a^2 + s_a_abs^2)/2) ...
-        - abs(s_a)/sqrt(N_sensor)) + eps;
+        - abs(s_a)/sqrt(N_select)) + eps;
 
     C_a = (sigma - abs(s_a))/denomC;
 
@@ -367,9 +370,12 @@ function y = calc_sent_3d_norm( ...
 
     denomC = (s_a_abs - abs(s_a)) + eps;
 
+    % Γmin = |S_sum|/√N（N：選んだセンサの数．安藤 式(2.22)）
+    N_select = numel(sensor_num);
+
     denomR = ...
         (sqrt((s_a^2 + s_a_abs^2)/2) ...
-        - abs(s_a)/sqrt(N_sensor)) + eps;
+        - abs(s_a)/sqrt(N_select)) + eps;
 
     C_a = (sigma - abs(s_a))/denomC;
 
@@ -487,12 +493,15 @@ function children = customCrossover( ...
     fitnessValues = scores(parents);
     fitnessValues = fitnessValues(:).';
 
-    fitnessShift = ...
-        fitnessValues-min(fitnessValues)+eps;
+    % 順位に比例した確率で親を選ぶ（scores は -J なので小さいほど良い）
+    % 最良の個体の重み = numParents，最悪の個体の重み = 1
+    % （旧：1/(f-min+eps) では最良の個体の重みが 1/eps となり，
+    %   確率がほぼ 1 に集中して交叉が機能しなかった）
+    [~,order] = sort(fitnessValues,'ascend');
+    rankWeight = zeros(1,numParents);
+    rankWeight(order) = numParents:-1:1;
 
-    invFit = 1./fitnessShift;
-
-    probability = invFit/sum(invFit);
+    probability = rankWeight/sum(rankWeight);
 
     cumulativeProb = cumsum(probability);
 

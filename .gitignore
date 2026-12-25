@@ -12,3 +12,5 @@
 00_FEM_Export/damp_coupled*
 00_FEM_Export/mass_coupled*
 00_FEM_Export/*.zip
+
+stiff_coupled_mmf*.txt

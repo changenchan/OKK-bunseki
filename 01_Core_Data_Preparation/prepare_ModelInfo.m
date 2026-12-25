@@ -9,7 +9,10 @@
 % 入力:
 %   ../00_FEM_Export/gcoord.csv
 %   ../00_Core_Data/DO.mat, Node.mat
-%   ../00_Core_Data/Sd_X_lower.mat, Sd_X_higher.mat, Sd_Y_lower.mat, Sd_Y_higher.mat, Sd_Z.mat
+%   ../00_Core_Data/ に，次のどちらか一方の形式の Sd ファイル（混在は不可）
+%     従来形式：Sd_X_lower.mat, Sd_X_higher.mat, Sd_Y_lower.mat, Sd_Y_higher.mat, Sd_Z.mat（変数 Sd）
+%     split 形式：Sd_split_X_lower.mat, ..., Sd_split_Z.mat（変数 Sd_rel を使う）
+%   どちらの形式かはファイル名から自動で判定する．Sd_rel は従来形式の Sd と同じもの
 %
 % 出力:
 %   ../00_Core_Data/ModelInfo_lower.mat
@@ -46,11 +49,15 @@ NodeFile   = fullfile(coreDir, 'Node.mat');
 
 assert(isfolder(coreDir), '00_Core_Data フォルダが見つかりません: %s', coreDir);
 
+% Sd ファイルの形式を判定（'plain'：Sd_X_lower.mat など／'split'：Sd_split_X_lower.mat など）
+sdMode = detectSdMode(coreDir);
+
 fprintf('========================================\n');
 fprintf('prepare_ModelInfo.m（lower / higher / all）\n');
 fprintf('========================================\n');
 fprintf('FEM input : %s\n', femDir);
-fprintf('Core data : %s\n\n', coreDir);
+fprintf('Core data : %s\n', coreDir);
+fprintf('Sd 形式    : %s\n\n', sdMode);
 
 %% ============================================================
 % 2) gcoord: NodeID と座標
@@ -102,17 +109,17 @@ fprintf('XYZ_TE size = %d x %d\n', size(XYZ_TE,1), size(XYZ_TE,2));
 % 5) lower / higher ごとに ModelInfo を作成・保存（all 用にも集めておく）
 % ============================================================
 
-[Sd_z_row, unitZ] = loadSdRowFromMat(fullfile(coreDir, 'Sd_Z.mat'), N);
+fz = sdFileName('Z', sdMode);
+[Sd_z_row, unitZ] = loadSdRowFromMat(fullfile(coreDir, fz), N, sdMode);
 allSd = struct(); allUnit = struct(); allSrc = struct();
 
 for L = 1:numel(levels)
     lv = levels{L};
-    fx = ['Sd_X_' lv '.mat'];
-    fy = ['Sd_Y_' lv '.mat'];
-    fz = 'Sd_Z.mat';
+    fx = sdFileName(['X_' lv], sdMode);
+    fy = sdFileName(['Y_' lv], sdMode);
 
-    [Sd_x_row, unitX] = loadSdRowFromMat(fullfile(coreDir, fx), N);
-    [Sd_y_row, unitY] = loadSdRowFromMat(fullfile(coreDir, fy), N);
+    [Sd_x_row, unitX] = loadSdRowFromMat(fullfile(coreDir, fx), N, sdMode);
+    [Sd_y_row, unitY] = loadSdRowFromMat(fullfile(coreDir, fy), N, sdMode);
 
     fprintf('\n---------- %s ----------\n', lv);
     fprintf('X: %-16s ||Rel_X|| = %.6g, min = %.6g, max = %.6g, sum = %.6g\n', fx, norm(Sd_x_row), min(Sd_x_row), max(Sd_x_row), sum(Sd_x_row));
@@ -176,7 +183,7 @@ ModelInfo.Sd_unit   = struct( ...
     'y_lower', allUnit.y_lower, 'y_higher', allUnit.y_higher, 'z', unitZ);
 ModelInfo.Sd_source = struct( ...
     'x_lower', allSrc.x_lower, 'x_higher', allSrc.x_higher, ...
-    'y_lower', allSrc.y_lower, 'y_higher', allSrc.y_higher, 'z', 'Sd_Z.mat');
+    'y_lower', allSrc.y_lower, 'y_higher', allSrc.y_higher, 'z', fz);
 
 outFile = fullfile(coreDir, 'ModelInfo_all.mat');
 save(outFile, 'ModelInfo', '-v7.3');
@@ -195,12 +202,43 @@ fprintf('========================================\n');
 % 補助関数
 % ============================================================
 
-function [Sd_row, unitStr] = loadSdRowFromMat(filename, N)
+function [Sd_row, unitStr] = loadSdRowFromMat(filename, N, sdMode)
+    % 従来形式は変数 Sd，split 形式は変数 Sd_rel（＝従来の Sd と同じもの）を読む
     assert(isfile(filename), '%s が見つかりません', filename);
     S = load(filename);
-    assert(isfield(S, 'Sd'), '%s 内に変数 Sd が見つかりません', filename);
-    Sd = double(S.Sd);
-    assert(numel(Sd) == N, '%s の Sd サイズ（%d 個）が N=%d と一致しません', filename, numel(Sd), N);
+    if strcmp(sdMode, 'split'), varName = 'Sd_rel'; else, varName = 'Sd'; end
+    assert(isfield(S, varName), '%s 内に変数 %s が見つかりません', filename, varName);
+    Sd = double(S.(varName));
+    assert(numel(Sd) == N, '%s の %s サイズ（%d 個）が N=%d と一致しません', filename, varName, numel(Sd), N);
     Sd_row = reshape(Sd, 1, []);
     if isfield(S, 'Sd_unit'), unitStr = char(S.Sd_unit); else, unitStr = 'um/K'; end
+end
+
+function fname = sdFileName(target, sdMode)
+    % target：'X_lower', 'X_higher', 'Y_lower', 'Y_higher', 'Z'
+    if strcmp(sdMode, 'split')
+        fname = ['Sd_split_' target '.mat'];
+    else
+        fname = ['Sd_' target '.mat'];
+    end
+end
+
+function sdMode = detectSdMode(coreDir)
+    targets = {'X_lower', 'X_higher', 'Y_lower', 'Y_higher', 'Z'};
+    hasPlain = false(1, numel(targets));
+    hasSplit = false(1, numel(targets));
+    for k = 1:numel(targets)
+        hasPlain(k) = isfile(fullfile(coreDir, ['Sd_' targets{k} '.mat']));
+        hasSplit(k) = isfile(fullfile(coreDir, ['Sd_split_' targets{k} '.mat']));
+    end
+    assert(~(any(hasPlain) && any(hasSplit)), ...
+        '00_Core_Data に従来形式（Sd_X_lower.mat など）と split 形式（Sd_split_X_lower.mat など）が混在しています．どちらか一方にしてください');
+    if all(hasSplit)
+        sdMode = 'split';
+    elseif all(hasPlain)
+        sdMode = 'plain';
+    else
+        error(['Sd ファイルがそろっていません（5 個必要：X_lower, X_higher, Y_lower, Y_higher, Z）．' ...
+               ' 従来形式 %d 個，split 形式 %d 個'], sum(hasPlain), sum(hasSplit));
+    end
 end
